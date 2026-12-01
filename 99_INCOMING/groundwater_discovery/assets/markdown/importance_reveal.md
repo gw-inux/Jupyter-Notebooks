@@ -1,3 +1,3 @@
-**About 99%** is groundwater in the rounded global estimate used by The Groundwater Project. This is a statement about **stored liquid freshwater**, not annual supply or water ready to drink. Ice contains most of Earth's total freshwater.
+**About 99%** of liquid fresh water on Earth is groundwater as estimated by The Groundwater Project. This is a statement about **stored *liquid* freshwater**. Ice contains most of Earth's total freshwater.
 
-Why does this hidden store matter? It supplies wells and can sustain rivers and wetlands between rainfall events. Its large volume does **not** mean unlimited usable water: some is inaccessible, poorly replenished or contaminated. Protecting groundwater also protects connected surface waters. [S1, S3]
+Why does this hidden store of water matter? It supplies wells and sustains rivers and wetlands between rainfall events. Its large volume does **not** mean that there is unlimited usable water: some groundwater is inaccessible, some is poorly replenished, and some is contaminated. Protecting groundwater also protects surface water. [S1, S3]

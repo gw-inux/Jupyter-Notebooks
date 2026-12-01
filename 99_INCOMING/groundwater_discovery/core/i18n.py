@@ -330,7 +330,7 @@ TEXT = {
         "it": "Aria nei pori",
     },
     "pore_caption": {
-        "en": "Illustrative grain section; areas are not a measurement of 3D porosity.",
+        "en": "Illustrative grain section; areas do not reflect the magnitude of three-dimensional porosity.",
         "de": "Schematischer Kornschnitt; Flächen sind keine Messung der 3D-Porosität.",
         "pl": "Schemat ziaren; pola powierzchni nie mierzą porowatości 3D.",
         "fr": "Coupe schématique ; les surfaces ne mesurent pas la porosité en 3D.",
@@ -397,7 +397,7 @@ TEXT = {
         "totale.",
     },
     "end_volume": {
-        "en": "This endpoint is mathematically possible but is not a realistic "
+        "en": "This result is mathematically possible but is not a realistic "
         "packed-grain sample.",
         "de": "Dieser Grenzwert ist mathematisch möglich, aber keine realistische "
         "Kornpackung.",
@@ -483,7 +483,7 @@ TEXT = {
         "it": "Buca di osservazione",
     },
     "water_found": {
-        "en": "Water collects in the hole after equilibration.",
+        "en": "Water collects in the hole, rising until it equilibrates with the water tale elevation.",
         "de": "Nach dem Ausgleich sammelt sich Wasser in der Mulde.",
         "pl": "Po wyrównaniu poziomów w dołku zbiera się woda.",
         "fr": "L’eau s’accumule après équilibrage.",
@@ -983,7 +983,7 @@ TEXT = {
         "it": "Il volume solido non può superare il volume totale del campione.",
     },
     "cup_caption": {
-        "en": "The whole cup grows with sample volume; its colored areas represent solids "
+        "en": "The whole cup grows with sample volume; its coloured areas represent solids "
         "and pores. These are volume shares, not real layers. Cup dimensions are "
         "illustrative.",
         "de": "Der ganze Becher wächst mit dem Probenvolumen; seine Farbflächen stellen "
@@ -1008,7 +1008,7 @@ TEXT = {
         "sono illustrative.",
     },
     "hands_on": {
-        "en": "Try the real cup experiment",
+        "en": "Try the experiment using a real cup",
         "de": "Das echte Becherexperiment",
         "pl": "Wykonaj doświadczenie z kubkiem",
         "fr": "Essayer avec un vrai gobelet",
@@ -1038,9 +1038,9 @@ TEXT = {
         "it": "Nessun flusso attraverso questo limite",
     },
     "cycle_boundary": {
-        "en": "The left edge is an ideal groundwater divide: no water crosses it "
-        "sideways. On this side of the divide, the water table slopes gently "
-        "toward the surface-water sink. This is a selected pathway, not the "
+        "en": "The left edge is an ideal groundwater divide: no water crosses the "
+        "vertical dashed line. On this side of the divide, the water table slopes gently "
+        "toward the surface-water sink. This image illustrates a selected pathway, not the "
         "whole water cycle.",
         "de": "Links liegt eine ideale Grundwasserscheide: Seitlich strömt kein Wasser "
         "darüber. Auf dieser Seite der Scheide fällt der Grundwasserspiegel "
@@ -1101,7 +1101,7 @@ TEXT = {
         "it": "Livello massimo dell’acqua dolce sopra il mare",
     },
     "interface_depth": {
-        "en": "Interface depth below sea level at the island centre",
+        "en": "Interface depth at the island centre",
         "de": "Grenzflächentiefe unter dem Meeresspiegel in der Inselmitte",
         "pl": "Głębokość granicy pod poziomem morza w środku wyspy",
         "fr": "Profondeur de l’interface sous la mer au centre de l’île",
@@ -1175,7 +1175,7 @@ TEXT = {
         "it": "Dove si trova la nostra riserva d’acqua dolce?",
     },
     "meaning_heading": {
-        "en": "What this store means for us",
+        "en": "What this stored groundwater means for us",
         "de": "Was dieser Speicher für uns bedeutet",
         "pl": "Co ten zasób oznacza dla nas",
         "fr": "Ce que cette réserve représente pour nous",
@@ -1205,7 +1205,7 @@ TEXT = {
         "it": "Dalla pioggia al flusso sotterraneo",
     },
     "lens_heading": {
-        "en": "Reading a freshwater lens",
+        "en": "A freshwater lens",
         "de": "Eine Süßwasserlinse verstehen",
         "pl": "Jak odczytać soczewkę wody słodkiej",
         "fr": "Comprendre une lentille d’eau douce",
@@ -1356,9 +1356,9 @@ TEXT = {
     },
     "river_caption": {
         "en": "The dotted line extends the surface-water level inland as a visual "
-        "reference; it is not water inside the ground. The blue curve marks the "
-        "groundwater table when revealed. Ideal connected aquifer; vertical scale "
-        "enlarged, no site measurements.",
+        "reference; it is not water in the ground. The blue curve marks the "
+        "groundwater table when revealed. This illustrates and ideal connected aquifer; "
+        "with the vertical scale enlarged, not with site measurements.",
         "de": "Die gepunktete Linie verlängert den Gewässerstand ins Land als "
         "Orientierung; sie stellt kein Wasser im Untergrund dar. Die blaue Kurve "
         "zeigt den eingeblendeten Grundwasserspiegel. Idealisierter verbundener "
@@ -1421,8 +1421,8 @@ TEXT = {
     },
     "river_explain_losing": {
         "en": "River water enters the aquifer. The groundwater level is lower "
-        "inland. A hole ending just below river level may still be dry "
-        "there: it has not reached the local water table.",
+        "inland. A hole with a bottom just below river level may still be dry "
+        "inland because it has not reached the local water table.",
         "de": "Flusswasser gelangt in den Aquifer. Der Grundwasserspiegel liegt "
         "im Landesinneren tiefer. Ein Loch bis knapp unter den "
         "Flussspiegel kann dort trocken bleiben: Es erreicht den örtlichen "
@@ -1451,7 +1451,7 @@ TEXT = {
         "locale.",
     },
     "reflection_guidance": {
-        "en": "Discuss, then compare with these explanations",
+        "en": "After discussing the above topics, compare with these explanations",
         "de": "Erst diskutieren, dann mit diesen Erklärungen vergleichen",
         "pl": "Najpierw porozmawiaj, potem porównaj wyjaśnienia",
         "fr": "Discutez, puis comparez avec ces explications",

@@ -2,10 +2,10 @@
   {
     "id": "stores",
     "source": "S1",
-    "question": "What does the approximate 99% refer to?",
+    "question": "Groundwater constitutes 99% of what water?",
     "options": {
       "All water on Earth": false,
-      "Liquid freshwater stored on Earth": true,
+      "Liquid freshwater on Earth": true,
       "All water we can safely drink": false
     },
     "success": "The denominator is liquid freshwater storage. Saltwater and ice are excluded; not all groundwater is usable.",

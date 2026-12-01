@@ -1,3 +1,3 @@
-Read the two columns from left to right. **Freshwater is about 2.5% of all water on Earth.** Of that freshwater, about 68.7% is in glaciers and ice caps, 30.1% is groundwater and 1.2% is surface or other freshwater. The figures are rounded. [S4]
+All water on Earth is shown in the left column and **freshwater is about 2.5% of all water on Earth.** That freshwater is shown in the right column with about 68.7% in glaciers and ice caps, 30.1% in groundwater and the remaining 1.2% in surface water and the atmosphere. The percentages are rounded. [S4]
 
-**The total being compared matters.** Here, 30.1% refers to *all freshwater, including ice*. The earlier ≈99% estimate refers to *liquid freshwater*. These are different totals; neither percentage tells us how much water is readily available or safe to drink. [S1]
+**The total being considered matters.** Here, 30.1% refers to the percentage of groundwater in *all freshwater, including ice*. The ≈99% estimate mentioned earlier referred to the percentage of groundwater in ** *liquid freshwater*.** These are different totals; neither percentage tells us how much water is readily available or safe to drink. [S1]
