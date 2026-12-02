@@ -815,154 +815,6 @@ def lens(peak_head, t, pumping=0.0, pumping_scenario=False):
     return fig
 
 
-
-
-#def lens(peak_head, t, pumping=0.0, pumping_scenario=False):
-#    """Fixed-scale centerline section of the circular island (core.coastal)."""
-#    from core.coastal import ISLAND, island_profile, freshwater_volume
-#
-#    radius = ISLAND.radius_m
-#    r = np.unique(np.r_[0, np.geomspace(ISLAND.well_radius_m, radius, 450)])
-#    x = np.r_[-r[:0:-1], r]
-#    h, z = island_profile(x, peak_head, pumping)
-#    natural_h, natural_z = island_profile(x, peak_head)
-#    ground = island_surface(x, radius)
-#    fig, ax = axes((10, 5.6))
-#    bottom = -61
-#    ax.fill_between(
-#        x, bottom, -z, color="#689FC8", hatch="//", edgecolor="#5589B1", linewidth=0
-#    )
-#    ax.fill_between(x, -z, h, color="#B8E5EB")
-#    ax.fill_between(x, h, ground, color="#EBDDCA")
-#    for lo, hi in [(-1.3 * radius, -radius), (radius, 1.3 * radius)]:
-#        sx = np.linspace(lo, hi, 100)
-#        bed = -0.04 * (np.abs(sx) - radius)
-#        ax.fill_between(
-#            sx,
-#            bottom,
-#            bed,
-#            color="#689FC8",
-#            hatch="//",
-#            edgecolor="#5589B1",
-#            linewidth=0,
-#        )
-#        ax.fill_between(sx, bed, 0, color="#8DC7E4")
-#        ax.plot(sx, bed, color="#806B4A", lw=1.5)
-#    ax.axhline(0, color=BLUE, ls=":", lw=1.2, label=plot_text(t("sea")))
-#    ax.plot(x, ground, color="#806B4A", lw=2, label=plot_text(t("land_surface")))
-#    if pumping_scenario:
-#        ax.plot(
-#            x,
-#            natural_h,
-#            color="#75818A",
-#            ls="--",
-#            lw=1.4,
-#            label=plot_text(t("without_pumping")),
-#        )
-#        ax.plot(x, -natural_z, color="#75818A", ls="--", lw=1.4)
-#    ax.plot(x, h, color="#16888F", lw=2.3, label=plot_text(t("water_table")))
-#    ax.plot(x, -z, color="#215780", lw=2.3, label=plot_text(t("interface")))
-#    # Natural reference values move into a compact lower-right legend. The
-#    # lower margin is reserved below the deepest interface (40 m), so this
-#    # panel never hides the fresh/saltwater boundary. Pumping comparisons
-#    # remain available as native Streamlit metrics below the figure.
-#    values = (
-#        plot_text(t("without_pumping"))
-#        + "\n"
-#        + plot_text(t("legend_head"))
-#        + f": {peak_head:.1f} m\n"
-#        + plot_text(t("legend_depth"))
-#        + f": {peak_head * ISLAND.alpha:.1f} m\n"
-#        + plot_text(t("legend_volume"))
-#        + f": {freshwater_volume(peak_head):,.0f} m³"
-#    )
-#    ax.text(
-#        0.98,
-#        0.025,
-#        values,
-#        transform=ax.transAxes,
-#        ha="right",
-#        va="bottom",
-#        fontsize=11,
-#        linespacing=1.2,
-#        color=INK,
-#        bbox={
-#            "facecolor": "white",
-#            "edgecolor": "#9DB8C7",
-#            "alpha": 0.96,
-#            "boxstyle": "round,pad=0.45",
-#        },
-#        gid="lens_reference_values",
-#    )
-#    ax.text(
-#        0.98,
-#        0.97,
-#        plot_text(t("island_area")) + "\n1 km²",
-#        transform=ax.transAxes,
-#        ha="right",
-#        va="top",
-#        fontsize=13,
-#        color=INK,
-#    )
-#    ax.annotate(
-#        plot_text(t("freshwater")),
-#        xy=(
-#            -0.5 * radius,
-#            -float(island_profile([0.5 * radius], peak_head, pumping)[1][0]) / 2,
-#        ),
-#        xytext=(-0.9 * radius, -19),
-#        ha="center",
-#        fontsize=13,
-#        color=INK,
-#        bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.9},
-#        arrowprops={"arrowstyle": "->", "color": INK},
-#    )
-#    ax.text(
-#        -0.75 * radius,
-#        -53,
-#        plot_text(t("saltwater")),
-#        ha="center",
-#        fontsize=13,
-#        color="#123753",
-#    )
-#    if pumping_scenario:
-#        # A symbolic well, not a representation of screen depth or construction.
-#        ax.plot([0, 0], [5, -1.6], color=INK, lw=4)
-#        ax.annotate(
-#            "",
-#            xy=(0.22 * radius, 7),
-#            xytext=(0, 5),
-#            arrowprops={"arrowstyle": "-|>", "color": ORANGE, "lw": 2.5},
-#        )
-#        ax.text(
-#            0,
-#            9,
-#            plot_text(t("pumping_well")) + f" · {pumping:.2f} m³/d",
-#            ha="center",
-#            fontsize=13,
-#            color=INK,
-#        )
-#    else:
-#        ax.annotate(
-#            plot_text(t("land_surface")),
-#            xy=(0, 3),
-#            xytext=(0, 9),
-#            ha="center",
-#            fontsize=13,
-#            arrowprops={"arrowstyle": "->", "color": INK},
-#        )
-#    ax.set(xlim=(-1.3 * radius, 1.3 * radius), ylim=(bottom, 18))
-#    ax.axis("off")
-#    ax.legend(
-#        loc="upper center",
-#        bbox_to_anchor=(0.5, -0.01),
-#        frameon=False,
-#        ncol=2,
-#        fontsize=12,
-#    )
-#    return fig
-
-
 def head_detail(peak_head, t):
     """Enlarged natural water-table detail, in metres, with the lens colours.
 
@@ -1228,6 +1080,41 @@ def _pine_tree(ax, x, ground, scale=1.0):
             )
         )
 
+def _broadleaf_tree(ax, x, ground, scale=1.0):
+    """Small broadleaf tree; decorative only."""
+    # Trunk and branches.
+    ax.plot(
+        [x, x],
+        [ground, ground + 0.30 * scale],
+        color="#766044", lw=2, zorder=4,
+    )
+    ax.plot(
+        [x - 0.65 * scale, x, x + 0.65 * scale],
+        [
+            ground + 0.27 * scale,
+            ground + 0.18 * scale,
+            ground + 0.27 * scale,
+        ],
+        color="#766044", lw=1.4, zorder=4,
+    )
+
+    # Rounded crown.
+    for dx, dy, width, height in [
+        (-1.2, 0.32, 3.0, 0.30),
+        (1.2, 0.32, 3.0, 0.30),
+        (0.0, 0.43, 3.6, 0.36),
+    ]:
+        ax.add_patch(
+            Ellipse(
+                (x + dx * scale, ground + dy * scale),
+                width=width * scale,
+                height=height * scale,
+                facecolor="#63875B",
+                edgecolor="#486648",
+                lw=0.7,
+                zorder=4,
+            )
+        )
 
 def river(x_hole, depth, regime, reveal, t):
     """Wide connected-river cross section and one hypothetical observation.
@@ -1286,11 +1173,32 @@ def river(x_hole, depth, regime, reveal, t):
             )
     ax.fill_between(x, ground - 0.09, ground, color="#B6A080", alpha=0.8, zorder=3)
     ax.plot(x, ground, color="#718557", lw=2, label=plot_text(t("land_surface")))
-    for tree_x, scale in [(10, 1.05), (39, 1.0), (61, 0.95)]:
-        # New intermediate stops must not put a decorative tree over the hole.
-        if abs(tree_x - x_hole) < 3.5:
-            tree_x -= 4
+    
+    #Plot trees
+    
+        # Fixed forest group; draw the taller central tree last.
+    for tree_x, scale in [
+        (6.0, 0.85),
+        (13.0, 0.95),
+        (9.5, 1.10),
+    ]:
         _pine_tree(ax, tree_x, float(river_ground(tree_x)), scale)
+
+    # Two separate trees at fixed positions.
+    _pine_tree(
+        ax, 36.5, float(river_ground(36.5)), scale=1.0
+    )
+    _broadleaf_tree(
+        ax, 61.5, float(river_ground(61.5)), scale=0.95
+    )
+    
+    
+    
+#    for tree_x, scale in [(10, 1.05), (39, 1.0), (61, 0.95)]:
+#        # New intermediate stops must not put a decorative tree over the hole.
+#        if abs(tree_x - x_hole) < 3.5:
+#            tree_x -= 4
+#        _pine_tree(ax, tree_x, float(river_ground(tree_x)), scale)
     ax.plot(sx, riverbed, color="#93743F", lw=2)
     ax.plot([RIVER_BANK, 100], [0, 0], color=BLUE, lw=2.4, gid="surface_water_level")
 
