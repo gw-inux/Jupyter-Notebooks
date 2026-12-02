@@ -32,7 +32,7 @@
   "at_pumping_well": "With pumping (levels relative to sea level)",
   "well_head": "Freshwater level at the well",
   "pumping_range": "The maximum pumping rate on the slider changes with the natural level to keep it below the level where the interface intercepts the well.",
-  "pumping_change_note": "Changes are relative to the unpumped state. A negative depth change means that the interface has risen toward sea level. The well symbol does not specify a screen depth.",
+  "pumping_change_note": "Changes are relative to the unpumped state. A negative depth change means that the interface has risen toward sea level.",
   "model_assumptions": "How the island model works",
   "density_caption": "Idealised coastal section. The connected water columns illustrate equal pressure at the interface. h and z use different vertical scales.",
   "back_reflect": "Back to Reflect & explore",

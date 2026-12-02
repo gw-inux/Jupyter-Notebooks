@@ -230,7 +230,7 @@ TEXT = {
         "it": "Riflessione · Verifica ciò che hai capito",
     },
     "guess": {
-        "en": "What percentage of liquid freshwater is groundwater?",
+        "en": ":blue[**Roughly what percentage of Earth's liquid freshwater is stored as groundwater?**]",
         "de": "Wie viel Prozent des flüssigen Süßwassers ist Grundwasser?",
         "pl": "Jaki procent ciekłej wody słodkiej stanowią wody podziemne?",
         "fr": "Quel pourcentage de l’eau douce liquide est souterrain ?",
@@ -542,6 +542,22 @@ TEXT = {
         "cs": "Idealizované rozhraní",
         "it": "Interfaccia idealizzata",
     },
+    
+    "interface_without_pumping": {
+        "en": "Idealized interface without pumping",
+        "de": "Idealisierte Grenzfläche ohne Förderung",
+        "pl": "Idealizowana granica bez pompowania",
+        "fr": "Interface idéalisée sans pompage",
+        "es": "Interfaz idealizada sin bombeo",
+        "ar": "حد فاصل مثالي دون ضخ",
+        "cs": "Idealizované rozhraní bez čerpání",
+        "it": "Interfaccia idealizzata senza pompaggio",
+        "pt": "Interface idealizada sem bombagem",
+        "zh": "未抽水时的理想化界面",
+        "hi": "पंपिंग के बिना आदर्शीकृत अंतरापृष्ठ",
+        "fa": "مرز آرمانی بدون پمپاژ",
+    },
+    
     "freshwater": {
         "en": "Freshwater",
         "de": "Süßwasser",
@@ -1586,6 +1602,26 @@ TEXT = {
         "ar": "حصة المياه الجوفية أكبر بكثير من تقديرك.",
         "cs": "Podíl podzemní vody je mnohem větší než váš odhad.",
         "it": "La quota di acqua sotterranea è molto più grande della tua stima.",
+    },
+    "guess_good": {
+        "en": "**Good rough estimate!** Groundwater accounts for almost all of Earth's liquid freshwater.",
+        "de": "**Gut geschätzt!** Grundwasser macht fast das gesamte flüssige Süßwasser der Erde aus.",
+        "pl": "**Dobre przybliżenie!** Wody podziemne stanowią niemal całość słodkiej wody w stanie ciekłym na Ziemi.",
+        "fr": "**Bonne approximation !** Les eaux souterraines représentent la quasi-totalité de l'eau douce liquide sur Terre.",
+        "es": "**¡Buena estimación!** El agua subterránea constituye casi toda el agua dulce en estado líquido de la Tierra.",
+        "ar": "**تقدير تقريبي جيد!** تشكّل المياه الجوفية تقريبًا كل المياه العذبة السائلة على الأرض.",
+        "cs": "**Dobrý odhad!** Podzemní voda tvoří téměř veškerou sladkou vodu v kapalném skupenství na Zemi.",
+        "it": "**Buona stima!** Le acque sotterranee costituiscono quasi tutta l'acqua dolce allo stato liquido presente sulla Terra.",
+    },
+    "guess_retry": {
+        "en": "Try again",
+        "de": "Noch einmal",
+        "pl": "Spróbuj ponownie",
+        "fr": "Réessayer",
+        "es": "Intentar de nuevo",
+        "ar": "حاول مرة أخرى",
+        "cs": "Zkusit znovu",
+        "it": "Riprova",
     },
     "scroll_result": {
         "en": "(Scroll down to see the result.)",

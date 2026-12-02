@@ -36,5 +36,5 @@ else:
     st.caption(tr("cycle_caption"))
 source_links("S1", "S2")
 next_page("importance")
-with expander(tr("facilitator")):
-    md("facilitator")
+#with expander(tr("facilitator")):
+#    md("facilitator")

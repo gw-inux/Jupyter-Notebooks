@@ -80,8 +80,8 @@ with expander(tr("cherry_talk")):
 with expander(tr("all_sources"), "sources"):
     for id, (title, url) in SOURCES.items():
         st.markdown(f"**[{id}]** [{title}]({url})")
-with expander(tr("facilitator")):
-    md("facilitator")
+#with expander(tr("facilitator")):
+#    md("facilitator")
 st.subheader(tr("extra"), divider="violet")
 md("go_deeper_intro")
 next_page("lab")

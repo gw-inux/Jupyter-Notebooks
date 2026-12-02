@@ -540,11 +540,39 @@ def beach(x_hole, depth, reveal, t):
 
 def cycle(t):
     """Selected pathway in the global water cycle; not a full water budget."""
+    from matplotlib.patches import FancyArrowPatch
+    from matplotlib.path import Path as MplPath
+
     fig, ax = axes((9, 6.3))
     ax.set(xlim=(0, 10), ylim=(0, 5))
     ax.axis("off")
-    land_x = np.array([0, 2, 4, 6, 7, 8, 10])
-    land_z = np.array([2.3, 2.3, 2.05, 1.65, 1.4, 1.12, 0.75])
+    #land_x = np.array([0, 2, 4, 6, 7, 8, 10])
+    
+    # Smooth surface: horizontal at the divide, passing through the
+    # existing shoreline (7, 1.4) and right endpoint (10, 0.75).
+    land_x = np.linspace(0, 10, 401)
+    c2, c3 = np.linalg.solve(
+        [[7**2, 7**3], [10**2, 10**3]],
+        [1.4 - 2.3, 0.75 - 2.3],
+    )
+    land_z = 2.3 + c2 * land_x**2 + c3 * land_x**3
+    
+    # Make the shaded regions follow the same smooth surface.
+    submerged = land_x >= 7
+    ax.fill_between(land_x, 0, land_z, color="#F1E8D5")
+    ax.fill_between(
+        land_x[submerged], land_z[submerged], 1.4,
+        color="#96D6E5",
+    )
+    
+    x = np.linspace(0, 7, 281)
+    head = cycle_head(x)
+    ax.fill_between(x, 0, head, color="#A2D0DF")
+    ax.fill_between(
+        land_x[submerged], 0, land_z[submerged],
+        color="#A2D0DF",
+    )
+    
     ax.fill_between(land_x, 0, land_z, color="#F1E8D5")
     ax.fill_between([7, 8, 10], [1.4, 1.12, 0.75], 1.4, color="#96D6E5")
     x = np.linspace(0, 7, 281)
@@ -555,39 +583,65 @@ def cycle(t):
     # Hydraulic divide, not an impermeable wall. The head profile is flat here.
     ax.plot([0, 0], [0, 2.5], ls="--", color=INK, lw=2, clip_on=False)
     ax.plot(land_x, land_z, color="#93743F", lw=1.5)
-    for cx, cy, r in [(3.1, 4, 0.38), (3.5, 4.2, 0.48), (4, 4.1, 0.42), (4.4, 4, 0.32)]:
-        ax.add_patch(Circle((cx, cy), r, facecolor="#DCE6EB", edgecolor="none"))
+
+    # Retain the original cloud and add a matching, 20% smaller cloud on the left.
+    cloud_parts = [(-0.6, 0.0, 0.38), (-0.2, 0.2, 0.48),
+                   (0.3, 0.1, 0.42), (0.7, 0.0, 0.32)]
+    for cloud_x, cloud_y, scale in [(3.7, 4.0, 1.0), (0.85, 4.0, 0.8)]:
+        for dx, dy, radius in cloud_parts:
+            ax.add_patch(Circle(
+                (cloud_x + scale * dx, cloud_y + scale * dy),
+                scale * radius, facecolor="#DCE6EB", edgecolor="none",
+            ))
+
+    arrow_style = {
+        "arrowstyle": "-|>", "color": BLUE, "lw": 2.8, "mutation_scale": 16,
+    }
 
     def arrow(start, end, rad=0):
         ax.annotate(
-            "",
-            xy=end,
-            xytext=start,
-            arrowprops={
-                "arrowstyle": "-|>",
-                "color": BLUE,
-                "lw": 2.8,
-                "mutation_scale": 16,
-                "connectionstyle": f"arc3,rad={rad}",
-            },
+            "", xy=end, xytext=start,
+            arrowprops={**arrow_style, "connectionstyle": f"arc3,rad={rad}"},
         )
 
     arrow((8.6, 1.42), (4.9, 4.1), 0.32)
-    for xx in [3.1, 3.7, 4.3]:
+    # Two precipitation arrows beneath the new cloud; the original three remain.
+    for xx in [0.5, 1.1, 3.1, 3.7, 4.3]:
         arrow((xx, 3.5), (xx, 2.5))
-    for xx in [3.1, 4.3]:
+    # Leave enough space between recharge arrows for longer translated labels.
+    left_recharge_x = 0.35
+    for xx in [left_recharge_x, 3.1, 4.3]:
         # Percolation arrows cross the unsaturated zone and end at its base:
         # groundwater recharge occurs when the water reaches the water table.
         ground = np.interp(xx, land_x, land_z)
         arrow((xx, ground + 0.12), (xx, float(cycle_head(xx))))
     arrow((4.7, 2.08), (6.8, 1.55), -0.08)
-    arrow((3.5, 0.8), (7.8, 1.25), 0.1)
-    arrow((0.65, 0.65), (2.6, 0.65))
+
+    # A short raised tail bends gently into a horizontal flow segment.
+    # Its endpoint and the start of the continuing arrow share this elevation.
+    flow_level = 0.8
+    bend_height = 0.18
+    flow_paths = [
+        MplPath(
+            [(0.65, flow_level + bend_height), (0.65, flow_level + 0.055),
+             (0.9, flow_level), (1.2, flow_level), (2.6, flow_level)],
+            [MplPath.MOVETO, MplPath.CURVE4, MplPath.CURVE4,
+             MplPath.CURVE4, MplPath.LINETO],
+        ),
+        MplPath(
+            [(3.5, flow_level), (5.1, flow_level),
+             (6.3, flow_level + 0.03), (7.8, 1.25)],
+            [MplPath.MOVETO, MplPath.CURVE4, MplPath.CURVE4, MplPath.CURVE4],
+        ),
+    ]
+    for path in flow_paths:
+        ax.add_patch(FancyArrowPatch(path=path, **arrow_style))
+
     for xx, yy, key in [
         (8.2, 3.0, "evaporation"),
         (5.5, 4.65, "clouds"),
-        (2.0, 3.45, "rain"),
-        (1.6, 1.95, "recharge_simple"),
+        (2.1, 3.45, "rain"),
+        ((left_recharge_x + 3.1) / 2, 1.95, "recharge_simple"),
         (6.2, 2.55, "runoff"),
         (5.0, 0.4, "flow"),
         (8.7, 1.2, "surface_water"),
@@ -608,6 +662,7 @@ def cycle(t):
 
 def lens(peak_head, t, pumping=0.0, pumping_scenario=False):
     """Fixed-scale centerline section of the circular island (core.coastal)."""
+    from matplotlib.lines import Line2D
     from core.coastal import ISLAND, island_profile, freshwater_volume
 
     radius = ISLAND.radius_m
@@ -637,20 +692,21 @@ def lens(peak_head, t, pumping=0.0, pumping_scenario=False):
         )
         ax.fill_between(sx, bed, 0, color="#8DC7E4")
         ax.plot(sx, bed, color="#806B4A", lw=1.5)
-    ax.axhline(0, color=BLUE, ls=":", lw=1.2, label=plot_text(t("sea")))
-    ax.plot(x, ground, color="#806B4A", lw=2, label=plot_text(t("land_surface")))
+    sea_line = ax.axhline(0, color=BLUE, ls=":", lw=1.2, label=plot_text(t("sea")))
+    land_line, = ax.plot(x, ground, color="#806B4A", lw=2, label=plot_text(t("land_surface")))
     if pumping_scenario:
         ax.plot(
             x,
             natural_h,
             color="#75818A",
-            ls="--",
-            lw=1.4,
-            label=plot_text(t("without_pumping")),
+            lw=2.3,
         )
-        ax.plot(x, -natural_z, color="#75818A", ls="--", lw=1.4)
-    ax.plot(x, h, color="#16888F", lw=2.3, label=plot_text(t("water_table")))
-    ax.plot(x, -z, color="#215780", lw=2.3, label=plot_text(t("interface")))
+        natural_interface_line, = ax.plot(
+            x, -natural_z, color="#3DBDB0", lw=2.3,
+            label=plot_text(t("interface_without_pumping")),
+        )
+    water_table_line, = ax.plot(x, h, color="#16888F", lw=2.3, label=plot_text(t("water_table")))
+    interface_line, = ax.plot(x, -z, color="#215780", lw=2.3, label=plot_text(t("interface")))
     # Natural reference values move into a compact lower-right legend. The
     # lower margin is reserved below the deepest interface (40 m), so this
     # panel never hides the fresh/saltwater boundary. Pumping comparisons
@@ -742,7 +798,14 @@ def lens(peak_head, t, pumping=0.0, pumping_scenario=False):
         )
     ax.set(xlim=(-1.3 * radius, 1.3 * radius), ylim=(bottom, 18))
     ax.axis("off")
+    legend_handles = [sea_line, land_line, water_table_line, interface_line]
+    if pumping_scenario:
+        # Matplotlib fills legend columns vertically. An empty third row in
+        # column one places the reference interface last in column two.
+        legend_handles.insert(2, Line2D([], [], linestyle="none", label=""))
+        legend_handles.append(natural_interface_line)
     ax.legend(
+        handles=legend_handles,
         loc="upper center",
         bbox_to_anchor=(0.5, -0.01),
         frameon=False,
@@ -750,6 +813,154 @@ def lens(peak_head, t, pumping=0.0, pumping_scenario=False):
         fontsize=12,
     )
     return fig
+
+
+
+
+#def lens(peak_head, t, pumping=0.0, pumping_scenario=False):
+#    """Fixed-scale centerline section of the circular island (core.coastal)."""
+#    from core.coastal import ISLAND, island_profile, freshwater_volume
+#
+#    radius = ISLAND.radius_m
+#    r = np.unique(np.r_[0, np.geomspace(ISLAND.well_radius_m, radius, 450)])
+#    x = np.r_[-r[:0:-1], r]
+#    h, z = island_profile(x, peak_head, pumping)
+#    natural_h, natural_z = island_profile(x, peak_head)
+#    ground = island_surface(x, radius)
+#    fig, ax = axes((10, 5.6))
+#    bottom = -61
+#    ax.fill_between(
+#        x, bottom, -z, color="#689FC8", hatch="//", edgecolor="#5589B1", linewidth=0
+#    )
+#    ax.fill_between(x, -z, h, color="#B8E5EB")
+#    ax.fill_between(x, h, ground, color="#EBDDCA")
+#    for lo, hi in [(-1.3 * radius, -radius), (radius, 1.3 * radius)]:
+#        sx = np.linspace(lo, hi, 100)
+#        bed = -0.04 * (np.abs(sx) - radius)
+#        ax.fill_between(
+#            sx,
+#            bottom,
+#            bed,
+#            color="#689FC8",
+#            hatch="//",
+#            edgecolor="#5589B1",
+#            linewidth=0,
+#        )
+#        ax.fill_between(sx, bed, 0, color="#8DC7E4")
+#        ax.plot(sx, bed, color="#806B4A", lw=1.5)
+#    ax.axhline(0, color=BLUE, ls=":", lw=1.2, label=plot_text(t("sea")))
+#    ax.plot(x, ground, color="#806B4A", lw=2, label=plot_text(t("land_surface")))
+#    if pumping_scenario:
+#        ax.plot(
+#            x,
+#            natural_h,
+#            color="#75818A",
+#            ls="--",
+#            lw=1.4,
+#            label=plot_text(t("without_pumping")),
+#        )
+#        ax.plot(x, -natural_z, color="#75818A", ls="--", lw=1.4)
+#    ax.plot(x, h, color="#16888F", lw=2.3, label=plot_text(t("water_table")))
+#    ax.plot(x, -z, color="#215780", lw=2.3, label=plot_text(t("interface")))
+#    # Natural reference values move into a compact lower-right legend. The
+#    # lower margin is reserved below the deepest interface (40 m), so this
+#    # panel never hides the fresh/saltwater boundary. Pumping comparisons
+#    # remain available as native Streamlit metrics below the figure.
+#    values = (
+#        plot_text(t("without_pumping"))
+#        + "\n"
+#        + plot_text(t("legend_head"))
+#        + f": {peak_head:.1f} m\n"
+#        + plot_text(t("legend_depth"))
+#        + f": {peak_head * ISLAND.alpha:.1f} m\n"
+#        + plot_text(t("legend_volume"))
+#        + f": {freshwater_volume(peak_head):,.0f} m³"
+#    )
+#    ax.text(
+#        0.98,
+#        0.025,
+#        values,
+#        transform=ax.transAxes,
+#        ha="right",
+#        va="bottom",
+#        fontsize=11,
+#        linespacing=1.2,
+#        color=INK,
+#        bbox={
+#            "facecolor": "white",
+#            "edgecolor": "#9DB8C7",
+#            "alpha": 0.96,
+#            "boxstyle": "round,pad=0.45",
+#        },
+#        gid="lens_reference_values",
+#    )
+#    ax.text(
+#        0.98,
+#        0.97,
+#        plot_text(t("island_area")) + "\n1 km²",
+#        transform=ax.transAxes,
+#        ha="right",
+#        va="top",
+#        fontsize=13,
+#        color=INK,
+#    )
+#    ax.annotate(
+#        plot_text(t("freshwater")),
+#        xy=(
+#            -0.5 * radius,
+#            -float(island_profile([0.5 * radius], peak_head, pumping)[1][0]) / 2,
+#        ),
+#        xytext=(-0.9 * radius, -19),
+#        ha="center",
+#        fontsize=13,
+#        color=INK,
+#        bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.9},
+#        arrowprops={"arrowstyle": "->", "color": INK},
+#    )
+#    ax.text(
+#        -0.75 * radius,
+#        -53,
+#        plot_text(t("saltwater")),
+#        ha="center",
+#        fontsize=13,
+#        color="#123753",
+#    )
+#    if pumping_scenario:
+#        # A symbolic well, not a representation of screen depth or construction.
+#        ax.plot([0, 0], [5, -1.6], color=INK, lw=4)
+#        ax.annotate(
+#            "",
+#            xy=(0.22 * radius, 7),
+#            xytext=(0, 5),
+#            arrowprops={"arrowstyle": "-|>", "color": ORANGE, "lw": 2.5},
+#        )
+#        ax.text(
+#            0,
+#            9,
+#            plot_text(t("pumping_well")) + f" · {pumping:.2f} m³/d",
+#            ha="center",
+#            fontsize=13,
+#            color=INK,
+#        )
+#    else:
+#        ax.annotate(
+#            plot_text(t("land_surface")),
+#            xy=(0, 3),
+#            xytext=(0, 9),
+#            ha="center",
+#            fontsize=13,
+#            arrowprops={"arrowstyle": "->", "color": INK},
+#        )
+#    ax.set(xlim=(-1.3 * radius, 1.3 * radius), ylim=(bottom, 18))
+#    ax.axis("off")
+#    ax.legend(
+#        loc="upper center",
+#        bbox_to_anchor=(0.5, -0.01),
+#        frameon=False,
+#        ncol=2,
+#        fontsize=12,
+#    )
+#    return fig
 
 
 def head_detail(peak_head, t):

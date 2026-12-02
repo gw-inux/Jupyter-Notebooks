@@ -19,16 +19,40 @@ from core.coastal import ISLAND, island_profile, pumping_limit, freshwater_volum
 
 heading("lab")
 st.subheader(tr("lens_heading"), divider="violet")
-md("lens")
+
 responsive_image(str(ROOT / "assets/images/island_corn.jpg"))
+
 md("island_photo")
+
+md("lens")
+
 with expander(tr("controls"), "controls", expanded=True):
-    scenario_labels = {value: tr(value) for value in ("natural", "pumping")}
+    scenario_options = ("natural", "pumping")
+    saved_scenario = activity_value("lens_scenario", "natural")
+    selected_scenario = st.session_state.get(
+        "lens_scenario", saved_scenario
+    )
+
+    # Restore a valid choice before creating the radio widget.
+    if selected_scenario not in scenario_options:
+        selected_scenario = (
+            saved_scenario
+            if saved_scenario in scenario_options
+            else "natural"
+        )
+
+    st.session_state["lens_scenario"] = selected_scenario
+    st.session_state["activity_values"]["lens_scenario"] = selected_scenario
+
+    scenario_labels = {
+        value: tr(value) for value in scenario_options
+    }
+
     scenario = st.radio(
         tr("scenario"),
-        ("natural", "pumping"),
+        scenario_options,
         horizontal=True,
-        index=("natural", "pumping").index(activity_value("lens_scenario", "natural")),
+        index=None,
         format_func=scenario_labels.__getitem__,
         key="lens_scenario",
         on_change=remember_activity,

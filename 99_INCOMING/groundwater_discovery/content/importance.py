@@ -13,10 +13,43 @@ from core.ui import (
 )
 from core.figures import water_store
 
+DEFAULT_GUESS = 50
+
+
+def _reveal_store():
+    """Keep the submitted prediction until the user reveals or retries again."""
+    st.session_state["store_revealed"] = True
+    st.session_state["revealed_guess"] = st.session_state["freshwater_guess"]
+
+
+def _retry_store():
+    """Reset this prediction before Streamlit redraws the slider."""
+    st.session_state["freshwater_guess"] = DEFAULT_GUESS
+    st.session_state["store_revealed"] = False
+    st.session_state.pop("revealed_guess", None)
+
+
 heading("importance")
 st.subheader(tr("freshwater_heading"), divider="blue")
 md("importance")
-guess = st.slider(tr("guess"), 0, 100, 50, 5, key="freshwater_guess", format="%d%%")
+
+st.markdown(tr("guess"))
+
+# Set the initial value through Session State so the retry callback can also
+# reset it without conflicting with a widget-level default.
+if "freshwater_guess" not in st.session_state:
+    st.session_state["freshwater_guess"] = DEFAULT_GUESS
+
+guess = st.slider(
+    tr("guess"),
+    0,
+    100,
+    step=10,
+    key="freshwater_guess",
+    format="%d%%",
+    label_visibility="collapsed",
+)
+
 # A dedicated container keeps this action centered even when columns stack on
 # phones. The scoped amber style distinguishes discovery from teal navigation.
 st.markdown(
@@ -32,20 +65,40 @@ st.markdown(
 </style>""",
     unsafe_allow_html=True,
 )
+
 with st.container(key="reveal_action"):
-    if st.button("💡 " + tr("reveal"), key="reveal_store"):
-        st.session_state["store_revealed"] = True
-        st.session_state["revealed_guess"] = guess
+    # Base the action on the submitted prediction, not later slider movement.
+    retry_available = (
+        st.session_state.get("store_revealed", False)
+        and st.session_state.get("revealed_guess", guess) < 90
+    )
+
+    st.button(
+        "↻ " + tr("guess_retry")
+        if retry_available
+        else "💡 " + tr("reveal"),
+        key="reveal_store",
+        on_click=_retry_store if retry_available else _reveal_store,
+    )
+
 if st.session_state.get("store_revealed", False):
     # Feedback refers to the prediction submitted with the reveal, not a slider
     # value reset by page cleanup. Seventy percent begins the encouraging band.
     submitted_guess = st.session_state.get("revealed_guess", guess)
-    feedback = tr("guess_close" if submitted_guess >= 70 else "guess_far")
+
+    if submitted_guess in (90, 100):
+        feedback = tr("guess_good")
+    elif submitted_guess >= 70:
+        feedback = tr("guess_close")
+    else:
+        feedback = tr("guess_far")
+
     st.info("**" + feedback + "** " + tr("scroll_result"))
     show(water_store(tr))
     st.caption(tr("waffle"))
     st.subheader(tr("meaning_heading"), divider="blue")
     md("importance_reveal")
+
     # Keep the prediction first; the wider inventory uses a different denominator.
     with expander(tr("distribution_heading")):
         md("water_distribution")
@@ -53,6 +106,8 @@ if st.session_state.get("store_revealed", False):
             str(ROOT / "assets/images/water_distribution_usgs.png"),
             caption=tr("distribution_credit"),
         )
+
     quiz_group("stores", "role", "limits")
+
 source_links("S1", "S3", "S2", "S4")
 next_page("pores")

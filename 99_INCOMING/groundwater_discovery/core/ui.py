@@ -190,7 +190,7 @@ def quiz(qid):
 
 
 def quiz_group(*ids):
-    with expander("👉 " + tr("quiz") + f" · {len(ids)}", "reflection"):
+    with expander("👉 " + tr("quiz"), "reflection"):
         for qid in ids:
             quiz(qid)
 
