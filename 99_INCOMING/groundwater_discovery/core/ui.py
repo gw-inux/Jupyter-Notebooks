@@ -228,12 +228,14 @@ def centered_link(label, url, key):
     with action_box(key):
         st.link_button(label, url)
 
-
 def next_page(page, label=None):
     with action_box("next_" + page):
-        if st.button(label or (tr("next") + " → " + tr(page)), key="next_" + page):
-            st.switch_page(st.session_state["_pages"][page])
-
+        with st.container(horizontal=True, horizontal_alignment="center"):
+            if st.button(
+                label or (tr("next") + " → " + tr(page)),
+                key="next_" + page,
+            ):
+                st.switch_page(st.session_state["_pages"][page])
 
 def reset_button():
     """Restart learning activities while retaining language and layout."""
