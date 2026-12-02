@@ -86,10 +86,10 @@
   {
     "id": "beach",
     "source": "S5",
-    "question": "Uma cova na praia tem água perto do nível do mar. O que se conclui?",
+    "question": "Uma cavidade na praia tem água perto do nível do mar. O que se conclui?",
     "options": {
       "É segura para beber": false,
-      "A cova expôs água no sedimento; a salinidade continua desconhecida": true,
+      "A cavidade expôs água no sedimento; a salinidade continua desconhecida": true,
       "Todas as praias têm o mesmo nível freático": false
     },
     "success": "Observamos água nos poros, mas o nível não determina salinidade. Os níveis locais variam.",
