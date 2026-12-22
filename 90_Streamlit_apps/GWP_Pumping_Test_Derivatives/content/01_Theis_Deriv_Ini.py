@@ -6,8 +6,9 @@ import math
 import streamlit as st
 from pathlib import Path
 import pandas as pd
-from GWP_Pumping_Test_Derivatives_utils import load_css
+from lesson_ui import topic_tabs
 from GWP_Pumping_Test_Derivatives_utils import load_md
+from fracture_text import labels_for
 from GWP_Pumping_Test_Derivatives_utils import ui_text
 
 # ------------------------------------------------------------
@@ -265,10 +266,10 @@ def update_S(v):
 # Streamlit page
 # --------------------------------------------------
 
+_lesson_label = labels_for(st.session_state.language, "aquifer_ui")
 MD_DIR  = Path("90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/md")
 CSS_DIR = Path("90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/css")
 
-load_css(CSS_DIR, "segment_control_Theis_Deriv_Ini.css")
 
 #st.title("Pumping Test Evaluation with :blue[Derivatives]")
 
@@ -292,7 +293,7 @@ st.header(
 
 st.markdown(load_md(MD_DIR, "theis_deriv_ini_01.md", st.session_state.language))
 
-st.subheader("Introduction", divider="blue")
+st.subheader(_lesson_label("Introduction"), divider="blue")
 
 st.markdown(load_md(MD_DIR, "theis_deriv_ini_02.md", st.session_state.language))
 
@@ -317,7 +318,7 @@ with st.expander(":blue[**Show/Hide the initial assessment**]"):
 # Theory
 # --------------------------------------------------
 st.subheader(
-    "Underlying Theory - :blue[Drawdown derivatives]",
+    _lesson_label("Underlying Theory - :blue[Drawdown derivatives]"),
     divider="blue",
 )
 
@@ -965,6 +966,7 @@ def inverse(v):
                 t,
                 s,
                 linewidth=2,
+                color="#1764b0" if len(parameter_sets) == 1 else None,
                 label="_nolegend_",
             )
     
@@ -976,8 +978,10 @@ def inverse(v):
         # --------------------------------------------------
         if show_derivative:
     
-            # Use the same color as the corresponding Theis curve
-            if line is not None:
+            # A single case uses blue drawdown / red derivative; studies use colour pairs.
+            if len(parameter_sets) == 1:
+                derivative_color = "#c9343a"
+            elif line is not None:
                 derivative_color = line.get_color()
             else:
                 derivative_color = None
@@ -1083,7 +1087,7 @@ def inverse(v):
 # --------------------------------------------------
 # Interactive plot
 # --------------------------------------------------
-st.subheader("Investigate :blue[Theis drawdown] and the :blue[drawdown derivative]", divider="blue")
+st.subheader(_lesson_label("Investigate :blue[Theis drawdown] and the :blue[drawdown derivative]"), divider="blue")
 
 st.markdown(load_md(MD_DIR, "theis_deriv_ini_05.md", st.session_state.language))
 
@@ -1096,8 +1100,8 @@ with cent_co:
         ),
     )
     
-active_tab = st.segmented_control(
-    "Select topic",
+active_tab = topic_tabs(
+    _lesson_label("Select topic"),
     options=[
         "01: A First Look on Derivatives",
         "02: A Short Pumping Test",
@@ -1105,12 +1109,9 @@ active_tab = st.segmented_control(
         "04: A Different Well",
     ],
     default="01: A First Look on Derivatives",
-    label_visibility="collapsed",
+    format_func=_lesson_label, key="deriv_intro_topic",
+    color="blue",
 )
-
-if active_tab is None:
-    st.info("Please select one topic to continue.")
-    st.stop()
 
 if active_tab.startswith("01"):
     st.markdown(load_md(MD_DIR, "theis_deriv_ini_06.md", st.session_state.language))
@@ -1131,7 +1132,7 @@ elif active_tab.startswith("04"):
 # --------------------------------------------------
 # References
 # --------------------------------------------------
-with st.expander("**Click here for references**"):
+with st.expander(_lesson_label("**Click here for references**")):
     st.markdown(load_md(MD_DIR, "theis_deriv_ini_ref.md", st.session_state.language))
 
 # --------------------------------------------------

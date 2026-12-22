@@ -1,0 +1,46 @@
+[
+  {
+    "question": "¿Qué función tienen las fracturas y los bloques de roca en el modelo de doble porosidad? (Seleccione TODAS las respuestas correctas.)",
+    "options": {
+      "A) Las fracturas conectadas conducen el agua al pozo.": true,
+      "B) La matriz transmite el flujo regional.": false,
+      "C) Los bloques pueden almacenar la mayor parte del agua que se puede liberar.": true,
+      "D) Ambos dominios deben tener igual conductividad hidráulica.": false
+    },
+    "success": "✅ Las fracturas forman una red de flujo conectada. Una matriz menos conductora puede aportar un gran volumen de agua a la red.",
+    "error": "❌ Piense por dónde circula el agua y dónde estaba almacenada. Un bloque puede almacenar mucha agua aunque la ceda lentamente."
+  },
+  {
+    "question": "El descenso $s$ aumenta linealmente con $\\ln t$. ¿Qué se deduce para $d=ds/d\\ln t$? (Seleccione TODAS las respuestas correctas.)",
+    "options": {
+      "A) La derivada se duplica en cada ciclo logarítmico decimal.": false,
+      "B) La derivada es constante.": true,
+      "C) La derivada tiene unidades de longitud.": true,
+      "D) Al multiplicar el tiempo por diez, el descenso aumenta en $d\\ln 10$.": true
+    },
+    "success": "✅ La recta frente a $\\ln t$ tiene pendiente constante $d$. Al pasar de $t$ a $10t$, el incremento de $\\ln t$ es $\\ln 10$ y el del descenso es $d\\ln 10$.",
+    "error": "❌ Utilice $s=c+d\\ln t$. Compare $s(10t)$ con $s(t)$ y recuerde que el logaritmo de un cociente de tiempos es adimensional."
+  },
+  {
+    "question": "Una red de fracturas tiene $K=0.01$ m/s y espesor saturado $b=10$ m. ¿Cuánto vale su transmisividad $T$? (Seleccione UNA respuesta correcta.)",
+    "options": {
+      "A) 0.001 m²/s": false,
+      "B) 0.01 m²/s": false,
+      "C) 0.1 m²/s": true,
+      "D) 1 m²/s": false
+    },
+    "success": "✅ $T=Kb=0.01\\times10=0.1$ m²/s. Integrar una conductividad uniforme a lo largo del espesor añade un factor de longitud.",
+    "error": "❌ Revise las unidades. ¿Cómo puede combinar la conductividad en m/s con el espesor en m para obtener m²/s?"
+  },
+  {
+    "question": "¿Cuál es la unidad del SI del almacenamiento específico de la matriz $S_{s,m}$? (Seleccione UNA respuesta correcta.)",
+    "options": {
+      "A) m⁻¹": true,
+      "B) s⁻¹": false,
+      "C) 1": false,
+      "D) m/s": false
+    },
+    "success": "✅ El producto $S_m=bS_{s,m}$ es adimensional. El almacenamiento específico tiene dimensiones de longitud inversa.",
+    "error": "❌ Divida el coeficiente de almacenamiento adimensional $S_m$ por el espesor saturado en metros."
+  }
+]

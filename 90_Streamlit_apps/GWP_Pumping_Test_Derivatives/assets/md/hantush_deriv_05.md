@@ -1,9 +1,10 @@
-With the following interactive investigations, we explore drawdown and drawdown derivatives for pumping tests in confined aquifers. All examples are based on the Theis solution and illustrate the influence of transmissivity and storativity on aquifer response.
+Use the Hantush–Jacob solution to investigate how leakage through a semi-confining layer changes drawdown and its derivative. Keep the observation distance and pumping rate fixed when comparing scenarios.
 
-The derivative provides an additional diagnostic view of the pumping test. Under ideal Theis conditions, it approaches a constant plateau that represents infinite-acting radial flow.
+:green[**Tab 1 – Hantush–Jacob derivatives**]  
+Change $T$, $S$ and $r/B$ separately. Compare the response with the Theis reference.
 
-:blue[**Tab 1 – Variation of Transmissivity**]: Explore how transmissivity influences drawdown and derivative responses.
+:green[**Tab 2 – Variation of $r/B$**]  
+Compare three leakage ratios at the same transmissivity and storativity.
 
-:blue[**Tab 2 – Variation of Storativity**]: Investigate how storativity affects the timing of drawdown and derivative behavior.
-
-:blue[**Tab 3 – Parameter Estimation**]: Fit a Theis solution to synthetic pumping-test data and estimate transmissivity and storativity.
+:green[**Tab 3 – Parameter estimation**]  
+Estimate $T$, $S$ and $r/B$ by matching the model to synthetic pumping-test data.

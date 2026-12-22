@@ -1,0 +1,3 @@
+A solução de Hantush–Jacob amplia a solução de Theis ao considerar a drenança através de uma camada semiconfinante para o aquífero bombeado. Assim, a água captada pelo poço pode vir tanto do armazenamento do próprio aquífero quanto do fluxo vertical proveniente de formações adjacentes.
+
+Nesta seção, vamos investigar como a drenança influencia o rebaixamento e sua derivada e aplicar esses conceitos à interpretação de dados sintéticos de testes de bombeamento. Vamos dar atenção especial ao parâmetro $r/B$, que controla a intensidade dos efeitos da drenança e os desvios resultantes em relação ao comportamento ideal de Theis.

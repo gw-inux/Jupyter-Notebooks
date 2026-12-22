@@ -1,11 +1,9 @@
-#### Variation of Transmissivity
+#### Hantush–Jacob drawdown and derivative
 
-In this investigation, storativity remains constant while transmissivity is varied. Explore how drawdown and derivative responses change and identify which characteristics of the pumping-test response are controlled by transmissivity.
+Begin with a small leakage ratio $r/B$. Increase it while holding $T$ and $S$ fixed, then explore each aquifer parameter separately.
 
 **Questions to consider**
-- How does transmissivity affect drawdown?
-- How does transmissivity affect the derivative plateau?
-- Which parts of the response are most sensitive to changes in transmissivity?
-- Why does the derivative plateau provide information about transmissivity?
 
-The goal of this exercise is to develop an intuitive understanding of how transmissivity influences drawdown and derivative behavior.
+- When do the Hantush–Jacob and Theis responses begin to diverge?
+- How does leakage affect the late derivative?
+- Can the radial-flow plateau be identified before leakage becomes important?

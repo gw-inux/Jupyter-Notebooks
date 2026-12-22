@@ -5,8 +5,9 @@ import math
 import streamlit as st
 from pathlib import Path
 import pandas as pd
-from GWP_Pumping_Test_Derivatives_utils import load_css
+from lesson_ui import topic_tabs
 from GWP_Pumping_Test_Derivatives_utils import load_md
+from fracture_text import labels_for
 
 # Authors, institutions, and year
 year = 2026 
@@ -230,13 +231,13 @@ def reset_inverse_state(v):
 # Streamlit page
 # --------------------------------------------------
 
+_lesson_label = labels_for(st.session_state.language, "aquifer_ui")
 MD_DIR  = Path("90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/md")
 CSS_DIR = Path("90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/css")
 
-load_css(CSS_DIR, "segment_control_Theis_Deriv.css")
 
 # st.title("Pumping Test Evaluation with Drawdown Derivatives")
-st.header("Understanding :blue[**Drawdown Derivatives**] with the :blue[**Theis**] base model for :blue[**confined aquifers**]", divider = 'blue')
+st.header(_lesson_label("Understanding :blue[**Drawdown Derivatives**] with the :blue[**Theis**] base model for :blue[**confined aquifers**]"), divider = 'blue')
 
 # --------------------------------------------------
 # Orientation/Explanation
@@ -245,7 +246,7 @@ st.header("Understanding :blue[**Drawdown Derivatives**] with the :blue[**Theis*
 
 st.markdown(load_md(MD_DIR, "theis_deriv_01.md", st.session_state.language))
 
-st.subheader("Introduction", divider="blue")
+st.subheader(_lesson_label("Introduction"), divider="blue")
 
 st.markdown(load_md(MD_DIR, "theis_deriv_02.md", st.session_state.language))
 
@@ -272,7 +273,7 @@ with st.expander(":blue[**Show/Hide the initial assessment**]"):
 # Theory
 # --------------------------------------------------
 st.subheader(
-    ":blue-background[Underlying Theory] - Theis Solution and Drawdown Derivatives",
+    _lesson_label(":blue-background[Underlying Theory] - Theis Solution and Drawdown Derivatives"),
     divider="blue",
 )
 
@@ -817,6 +818,7 @@ def inverse(v):
                 t,
                 s,
                 linewidth=2,
+                color="#1764b0" if len(parameter_sets) == 1 else None,
                 label="_nolegend_",
             )
     
@@ -836,8 +838,10 @@ def inverse(v):
             derivative_time = t
             plateau_d = Qs / (4.0 * np.pi * T)
     
-            # Use the same color as the corresponding Theis curve
-            if line is not None:
+            # A single case uses blue drawdown / red derivative; studies use colour pairs.
+            if len(parameter_sets) == 1:
+                derivative_color = "#c9343a"
+            elif line is not None:
                 derivative_color = line.get_color()
             else:
                 derivative_color = None
@@ -857,7 +861,7 @@ def inverse(v):
                     [],
                     linestyle="--",
                     linewidth=2,
-                    color="0.2",
+                    color=derivative_color if len(parameter_sets) == 1 else "0.2",
                 )
     
             #derivative_handles.append(derivative_line)
@@ -1010,26 +1014,23 @@ def inverse(v):
 # First interactive plot
 # --------------------------------------------------
 st.subheader(
-    "Investigate :blue[Theis drawdown] and the :blue[drawdown derivative]",
+    _lesson_label("Investigate :blue[Theis drawdown] and the :blue[drawdown derivative]"),
     divider="blue",
 )
 
 st.markdown(load_md(MD_DIR, "theis_deriv_05.md", st.session_state.language))
 
-active_tab = st.segmented_control(
-    "Select topic",
+active_tab = topic_tabs(
+    _lesson_label("Select topic"),
     options=[
         "01: Variation of T",
         "02: Variation of S",
         "03: Data Fitting",
     ],
     default="01: Variation of T",
-    label_visibility="collapsed",
+    format_func=_lesson_label, key="deriv_theis_topic",
+    color="blue",
 )
-
-if active_tab is None:
-    st.info("Please select one topic to continue.")
-    st.stop()
 
 if active_tab.startswith("01"):
     st.markdown(load_md(MD_DIR, "theis_deriv_06.md", st.session_state.language))
@@ -1046,7 +1047,7 @@ elif active_tab.startswith("03"):
 # --------------------------------------------------
 # References
 # --------------------------------------------------
-with st.expander("**Click here for references**"):
+with st.expander(_lesson_label("**Click here for references**")):
     st.markdown(load_md(MD_DIR, "theis_deriv_ref.md", st.session_state.language))
 
 # --------------------------------------------------

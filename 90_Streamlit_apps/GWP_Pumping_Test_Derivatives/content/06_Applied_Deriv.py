@@ -12,6 +12,8 @@ import pandas as pd
 import streamlit as st
 
 from GWP_Pumping_Test_Derivatives_utils import load_css
+from fractured_aquifer import NETWORK, VERTICAL, min_boundary_distance
+from applied_parameter_help import parameter_help, log_parameter_help
 from applied_derivative_utils import (
     clean_time_drawdown,
     conceptual_model_response,
@@ -81,7 +83,7 @@ DERIVATIVE_METHODS = {
     "Spane & Wurstner (1993)": "spane_wurstner1993",
 }
 
-SOLUTIONS = ["Theis", "Hantush-Jacob", "Neuman delayed yield"]
+SOLUTIONS = ["Theis", "Hantush-Jacob", "Neuman delayed yield", NETWORK, VERTICAL]
 BOUNDARIES = ["No boundary", "Specified-head boundary", "No-flow boundary"]
 INNER_EFFECTS = ["None", "Skin", "Wellbore storage", "Wellbore storage + skin"]
 DATA_LOCATIONS = ["Observation well", "Pumping well"]
@@ -92,6 +94,8 @@ OBSERVATION_GEOMETRIES = [
 ]
 
 SOLUTION_EXPLANATIONS = {
+    NETWORK: "Transient matrix diffusion. Fit T, fracture and matrix storativity and the block diffusion time.",
+    VERTICAL: "Uniform-flux segment. Fit T and S conditional on the specified geometry.",
     "Theis": "Confined, homogeneous aquifer response; T and S are fitted.",
     "Hantush-Jacob": "Leaky confined response; T, S, and leakage factor B are fitted.",
     "Neuman delayed yield": "Unconfined delayed-yield response; T, elastic storativity Sₐ, specific yield Sᵧ, and β are fitted.",
@@ -211,9 +215,10 @@ def _log_range_slider(label: str, t: np.ndarray, default=None, key=None):
             )
             if stored[0] > stored[1]:
                 stored = (stored[1], stored[0])
-            st.session_state[key] = stored
+            if stored != tuple(st.session_state[key]):
+                st.session_state[key] = stored
 
-    values = st.slider(label, lo, hi, default, 0.05, key=key)
+    values = st.slider(label, lo, hi, default, 0.05, key=key, help=parameter_help("fit_window"))
     return 10.0 ** values[0], 10.0 ** values[1]
 
 
@@ -562,7 +567,7 @@ def _diagnostic_hints(t, s, td, d, plateau) -> list[str]:
             hints.append("The late derivative approaches roughly twice the selected plateau, which is characteristic of one no-flow boundary.")
         min_ratio = float(np.nanmin(d2) / dp)
         if min_ratio < 0.55 and 0.65 <= late_ratio <= 1.4:
-            hints.append("A derivative depression followed by a return toward the plateau can be compatible with delayed yield or another dual-storage process.")
+            hints.append("Check for an interior minimum and a renewed rise. Delayed yield and matrix drainage into fractures can both produce this pattern.")
 
     if not hints:
         hints.append("No single diagnostic signature is sufficiently strong for an automatic conclusion. Test alternative conceptual models and use site information.")
@@ -570,13 +575,14 @@ def _diagnostic_hints(t, s, td, d, plateau) -> list[str]:
 
 
 def _manual_log_slider(label, key, lo, hi, default, unit=""):
-    default_log = float(np.log10(default))
+    default_log = float(np.clip(np.log10(default), lo, hi))
     # A key can persist while the selected conceptual model changes. Clamp a
     # previously stored value before rendering the slider so switching models
     # cannot leave Session State outside the new physical parameter bounds.
     if key in st.session_state:
-        st.session_state[key] = float(np.clip(st.session_state[key], float(lo), float(hi)))
-    log_value = st.slider(label, float(lo), float(hi), default_log, 0.05, key=key)
+        if not lo <= st.session_state[key] <= hi:
+            st.session_state[key] = float(np.clip(st.session_state[key], float(lo), float(hi)))
+    log_value = st.slider(label, float(lo), float(hi), default_log, 0.05, key=key, help=log_parameter_help(key))
     value = 10.0 ** log_value
     st.caption(f"Current value: **{value:.4g}{(' ' + unit) if unit else ''}**")
     return value
@@ -598,9 +604,65 @@ def _manual_parameter_controls(
 
     c1, c2, c3 = st.columns(3)
     with c1:
+        fracture = solution in (NETWORK, VERTICAL)
+        t_key = f"applied_manual_logT_{solution}" if fracture else "applied_manual_logT"
         params["T"] = _manual_log_slider(
-            "log₁₀ T [m²/s]", "applied_manual_logT", -8.0, -1.0, initial["T"], "m²/s"
+            "log₁₀ T [m²/s]", t_key, -8.0, 0.0 if fracture else -1.0, initial["T"], "m²/s"
         )
+
+    if solution == NETWORK:
+        with c2:
+            params["S_fr"] = _manual_log_slider(
+                "log₁₀ S_fr [–]", "applied_fr_Sfr", -10., -1., initial["S_fr"])
+        with c3:
+            params["S_m"] = _manual_log_slider(
+                "log₁₀ S_m [–]", "applied_fr_Sm", -7., 0., initial["S_m"])
+        a, b, c = st.columns(3)
+        params["tau"] = a.number_input("Diffusion time τ [s]", 1e-5, 1e10, initial["tau"],
+                                        format="%.7g", help=parameter_help("tau"), key="applied_fr_tau")
+        params["f_skin"] = b.number_input("Fracture skin [–]", 0., 1e6, initial["f_skin"],
+                                           format="%.6g", help=parameter_help("f_skin"), key="applied_fr_skin")
+        params["sphere"] = float(c.selectbox("Matrix blocks", ["Spheres", "Slabs"],
+                                               help=parameter_help("shape"), key="applied_fr_shape") == "Spheres")
+        st.caption("Use dimensionless storativities S_fr and S_m, each equal to specific storage × thickness. "
+                   "τ = a² Sₛ,ₘ / Kₘ, where a is block radius or half-thickness. "
+                   "The fit holds fracture skin and block shape fixed. Vary them to check non-uniqueness.")
+        if observation_position != "At pumping well":
+            finite = st.toggle("Include storage in the pumping well", key="applied_fr_finite",
+                               help="Use known well dimensions to model delayed inflow at the source.")
+            if finite:
+                a, b, c = st.columns(3)
+                params["rw_src"] = a.number_input("Screen radius [m]", 0.005, 5., 0.1, 0.01,
+                                                  format="%.3f", help=parameter_help("rw"), key="applied_fr_rw")
+                params["rc_src"] = b.number_input("Casing radius [m]", 0.005, 5., 0.1, 0.01,
+                                                  format="%.3f", help=parameter_help("rc"), key="applied_fr_rc")
+                params["skin_src"] = c.number_input("Well skin [–]", 0., 100., 0., 0.5,
+                                                    help=parameter_help("skin"), key="applied_fr_source_skin")
+                st.caption("The fit holds these source-well properties fixed. Well skin affects the timing "
+                           "of flow from the aquifer. There is no local skin drop at the observer.")
+        if boundary != "No boundary" and (params.get("rw_src") or observation_position == "At pumping well"):
+            st.caption("The finite-well image is an approximation. The minimum boundary distance is ten screen radii.")
+        st.info("A dip can also reflect delayed yield or well storage. Check site evidence and the full time series "
+                "before interpreting τ. One test cannot separate block size and matrix conductivity.")
+
+    if solution == VERTICAL:
+        with c2:
+            params["S"] = _manual_log_slider("log₁₀ S [–]", "applied_vf_S", -8., float(np.log10(.5)), initial["S"])
+        params["L"] = c3.number_input("Half-length L′ [m]", .01, 1e4, 5., .1, format="%.4g", help=parameter_help("L"), key="applied_vf_L")
+        pumping = observation_position == "At pumping well"
+        if not pumping or boundary != "No boundary":
+            direction = "outward boundary normal" if pumping else "pump-to-observer direction"
+            params["theta"] = st.slider(f"Strike counterclockwise from the {direction} [°]",
+                                        0., 180., 0., 1., help=parameter_help("theta"), key="applied_vf_theta")
+            if observation_position == "Parallel to boundary":
+                st.caption("The pump-to-observer direction is 90° counterclockwise from the outward normal.")
+        else:
+            params["theta"] = 0.
+        st.caption("Hold the segment geometry fixed using independent information. A pumping-well curve in an "
+                   "unbounded aquifer constrains S × L′². Repeat the fit for plausible lengths. "
+                   "The uniform-flux model excludes additional casing storage and well skin.")
+        if not pumping and r <= params["L"] and params["theta"] in (0., 180.):
+            st.info("The observation point lies on the fracture trace. Check that this matches the field geometry.")
 
     if solution in {"Theis", "Hantush-Jacob"}:
         with c2:
@@ -663,7 +725,7 @@ def _manual_parameter_controls(
                         100.0,
                         max(skin_default, skin_min),
                         0.5,
-                        key="applied_manual_skin",
+                        help=parameter_help("skin"), key="applied_manual_skin",
                     )
                     if inner_effects == "Wellbore storage + skin":
                         st.caption(
@@ -677,6 +739,11 @@ def _manual_parameter_controls(
                 dmin = max(float(r) * 1.001, 0.5)
             else:
                 dmin = 0.5
+            if fracture:
+                dmin = min_boundary_distance(solution, r, observation_position, params)
+            if dmin >= 1e6:
+                st.error("This geometry exceeds the supported boundary distance. Check distances in metres.")
+                st.stop()
             d0 = max(initial["D"], dmin * 1.01)
             log_min = float(np.log10(dmin))
             log_default = float(np.log10(d0))
@@ -690,7 +757,7 @@ def _manual_parameter_controls(
                 6.0,
                 float(np.clip(log_default, log_min, 6.0)),
                 0.05,
-                key="applied_manual_logD",
+                help=parameter_help("D") + "\n\n" + parameter_help("log_scale"), key="applied_manual_logD",
             )
             params["D"] = 10.0 ** log_D
             st.caption(f"Current outer-boundary distance: **{params['D']:.4g} m**")
@@ -708,7 +775,7 @@ def _model_effect_note(
     inner_effects="None",
 ):
     params = result["params"]
-    notes = []
+    notes = list(result.get("fit_notes", []))
     if boundary != "No boundary":
         p0 = dict(params)
         p0.pop("D", None)
@@ -850,37 +917,67 @@ with st.expander("**Data source and test information**", expanded=True):
             st.metric("Observation distance r", f"{r:.4g} m")
 
     else:
-        template = pd.DataFrame(
-            {
-                "time": [1, 2, 5, 10, 20, 50, 100],
-                "drawdown": [0.002, 0.006, 0.015, 0.028, 0.043, 0.065, 0.082],
-            }
+        from pumping_test_upload import MIN_DISTANCE, MIN_RATE, read_test_csv, upload_template
+
+        st.markdown(
+            "Use one **constant-rate pumping phase** and one measurement location per file. "
+            "Supply at least eight distinct positive elapsed times and measurements in **metres**. "
+            "Use a comma-separated UTF-8 file with a header and decimal points."
         )
-        st.download_button(
-            "Download a minimal CSV template",
-            data=_to_csv_bytes(template),
-            file_name="pumping_test_template.csv",
-            mime="text/csv",
+        st.caption(
+            "Optional columns are `test_id`, `Q_m3s` (positive abstraction rate in m³/s), "
+            "`r_m` (distance between wells in m) and `site_notes`. Enter each once or "
+            "repeat the same value. Enclose text containing commas in double quotes."
         )
+        example_file = "fractured_network.csv"
+        examples = _read_example_metadata()
+        example_info = examples.loc[examples["file"] == example_file]
+        if not example_info.empty and (APPLIED_DATA_DIR / example_file).is_file():
+            template = upload_template(_read_csv(str(APPLIED_DATA_DIR / example_file)), example_info.iloc[0])
+            st.download_button(
+                "Download CSV template with synthetic fractured-aquifer data",
+                data=_to_csv_bytes(template),
+                file_name="pumping_test_template.csv",
+                mime="text/csv",
+            )
+
+        def _reset_upload_fields():
+            # Never carry a previous test's rate, geometry or baseline into
+            # another file. Keep the processing preferences and current step.
+            for field in ("time_col", "time_unit", "value_col", "values_are",
+                          "Q", "r", "test_id", "site_notes", "baseline", "head_direction"):
+                st.session_state.pop("applied_" + field, None)
+
         uploaded = st.file_uploader(
             "**Upload CSV**",
             type=["csv", "txt"],
             key="applied_upload",
             help="Use elapsed time since pumping started plus drawdown, water level, or head.",
+            on_change=_reset_upload_fields,
         )
         if uploaded is None:
             st.info("Upload a CSV to continue with your own data, or switch back to an example dataset.")
             st.stop()
         try:
-            raw_df = pd.read_csv(uploaded)
-        except Exception as exc:
+            raw_df, test_info = read_test_csv(uploaded.getvalue())
+        except ValueError as exc:
             st.error(f"The CSV could not be read: {exc}")
             st.stop()
-        if raw_df.shape[1] < 2:
-            st.error("The uploaded file must contain at least two columns.")
-            st.stop()
 
-        st.dataframe(raw_df.head(12), use_container_width=True, hide_index=True)
+        id_col, notes_col = st.columns((1, 2))
+        id_col.text_input("Test ID (optional)", value=test_info.get("test_id", ""), key="applied_test_id")
+        notes_col.text_input(
+            "Site and well notes (optional)", value=test_info.get("site_notes", ""),
+            key="applied_site_notes", help="For reference during this session. Choose the model and boundaries in Step 4.",
+        )
+        st.dataframe(raw_df.head(12), width="stretch", hide_index=True)
+        if "Q_m3s" not in test_info or "r_m" not in test_info:
+            st.caption(
+                "Check Q and r before fitting. Missing entries start at 0.001 m³/s and 30 m. "
+                "For pumping-well data, select Pumping well in Step 4 and enter the screen radius there instead of r."
+            )
+        else:
+            st.caption("Q and r were loaded from the CSV. You can edit both values below.")
         c1, c2, c3 = st.columns(3)
         with c1:
             time_col = st.selectbox("**Time column**", raw_df.columns.tolist(), index=0, key="applied_time_col")
@@ -897,18 +994,25 @@ with st.expander("**Data source and test information**", expanded=True):
         with c3:
             Q = st.number_input(
                 "**Pumping rate Q [m³/s]**",
-                min_value=1e-10,
-                value=0.001,
+                min_value=MIN_RATE,
+                value=test_info.get("Q_m3s", 0.001),
                 format="%.6g",
-                key="applied_Q",
+                key="applied_Q", help=parameter_help("Q"),
             )
             r = st.number_input(
                 "**Observation distance r [m]**",
-                min_value=1e-6,
-                value=30.0,
+                min_value=MIN_DISTANCE,
+                value=test_info.get("r_m", 30.0),
                 format="%.6g",
-                key="applied_r",
+                key="applied_r", help=parameter_help("r"),
             )
+        if not np.isfinite(Q) or not np.isfinite(r):
+            st.error("Enter finite values for Q and r.")
+            st.stop()
+        st.caption(
+            "In Step 4, choose the aquifer solution, measurement location and any boundary conditions. "
+            "Test ID and notes are for reference and do not determine the fitted model."
+        )
 
     time_raw_numeric = pd.to_numeric(raw_df[time_col], errors="coerce").to_numpy(dtype=float) * time_factor
     value_raw_numeric = pd.to_numeric(raw_df[value_col], errors="coerce").to_numpy(dtype=float)
@@ -922,10 +1026,11 @@ with st.expander("**Data source and test information**", expanded=True):
         c1, c2 = st.columns((1, 2))
         with c1:
             baseline = st.number_input(
-                "**Reference water level/head before pumping**",
+                "**Reference water level/head before pumping [m]**",
                 value=baseline_default,
                 format="%.8g",
                 key="applied_baseline",
+                help=parameter_help("baseline"),
             )
         with c2:
             direction = st.radio(
@@ -958,10 +1063,8 @@ source_id = metadata_row["file"] if metadata_row is not None else getattr(upload
 dataset_signature = _data_signature(
     source,
     source_id,
-    len(clean_t),
-    float(clean_t[0]),
-    float(clean_t[-1]),
-    float(np.round(np.nansum(clean_s), 10)),
+    # Equal endpoints and sums do not imply identical measurement series.
+    hashlib.sha256(clean_t.tobytes() + clean_s.tobytes()).hexdigest(),
     float(Q),
     float(r),
 )
@@ -1043,7 +1146,7 @@ if workflow_active[0]:
         if show_flags:
             st.caption("Review the marked candidates against field notes or logger behavior before excluding anything.")
         with st.expander("**Show/hide the measurement table**", expanded=False):
-            st.dataframe(review, use_container_width=True, hide_index=True)
+            st.dataframe(review, width="stretch", hide_index=True)
 
         nonpositive_drawdown = int(np.sum(~np.isfinite(clean_s) | (clean_s <= 0)))
         if nonpositive_drawdown:
@@ -1070,7 +1173,7 @@ if workflow_active[1]:
                 use_reduction = st.toggle(
                     "Reduce data in log-time",
                     value=bool(saved_cfg["use_reduction"]),
-                    key="applied_use_reduction",
+                    key="applied_use_reduction", help=parameter_help("reduction"),
                 )
                 st.slider(
                     "Points per log-decade",
@@ -1078,7 +1181,7 @@ if workflow_active[1]:
                     50,
                     int(saved_cfg["points_per_decade"]),
                     1,
-                    key="applied_points_per_decade",
+                    key="applied_points_per_decade", help=parameter_help("points_per_decade"),
                     disabled=not use_reduction,
                 )
             with col2:
@@ -1089,7 +1192,7 @@ if workflow_active[1]:
                     "Smoothing method",
                     smoothing_options,
                     index=smoothing_options.index(saved_smoothing),
-                    key="applied_smoothing",
+                    key="applied_smoothing", help=parameter_help("smoothing"),
                 )
                 if smoothing == "Moving average":
                     st.slider(
@@ -1098,7 +1201,7 @@ if workflow_active[1]:
                         31,
                         int(np.clip(saved_cfg["smooth_window"], 1, 31)),
                         2,
-                        key="applied_moving_window",
+                        key="applied_moving_window", help=parameter_help("moving_window"),
                     )
                 elif smoothing == "Savitzky-Golay (advanced)":
                     st.slider(
@@ -1107,7 +1210,7 @@ if workflow_active[1]:
                         31,
                         int(np.clip(saved_cfg["smooth_window"], 5, 31)),
                         2,
-                        key="applied_savgol_window",
+                        key="applied_savgol_window", help=parameter_help("savgol_window"),
                     )
             with col3:
                 st.markdown("##### C. Derivative")
@@ -1117,7 +1220,7 @@ if workflow_active[1]:
                     "Derivative method",
                     derivative_options,
                     index=derivative_options.index(saved_derivative),
-                    key="applied_derivative_label",
+                    key="applied_derivative_label", help=parameter_help("derivative_method"),
                 )
                 method = DERIVATIVE_METHODS[derivative_label]
                 if method in {"bourdet1989", "spane_wurstner1993"}:
@@ -1127,7 +1230,7 @@ if workflow_active[1]:
                         1.0,
                         float(np.clip(saved_cfg["L"], 0.05, 1.0)),
                         0.05,
-                        key="applied_L",
+                        key="applied_L", help=parameter_help("derivative_spacing"),
                     )
                 elif method == "neighboring_points":
                     st.slider(
@@ -1136,7 +1239,7 @@ if workflow_active[1]:
                         12,
                         int(np.clip(saved_cfg["n_neighbors"], 1, 12)),
                         1,
-                        key="applied_neighbors",
+                        key="applied_neighbors", help=parameter_help("derivative_neighbors"),
                     )
 
         _persist_processing_config()
@@ -1306,13 +1409,14 @@ if workflow_active[2]:
             data_table["derivative_ds_dln_t_m"] = np.nan
 
         st.markdown("##### Data with the selected period")
-        st.dataframe(data_table, use_container_width=True, hide_index=True)
+        st.dataframe(data_table, width="stretch", hide_index=True)
 
         if plateau_selected:
             st.session_state["applied_plateau_summary"] = {
                 **plateau_selected,
                 "T": T_plateau,
                 "dataset_signature": dataset_signature,
+                "processing": dict(processed["config"]),
             }
         else:
             st.session_state.pop("applied_plateau_summary", None)
@@ -1333,7 +1437,7 @@ if workflow_active[3]:
     with step4:
         st.subheader(":blue[Step 4 — Manually pre-fit, then refine the selected model]")
         st.markdown(
-            "Choose the underlying aquifer solution, then add an **outer boundary** if required. For pumping-well data you can additionally activate **wellbore storage**, **well skin**, or both as inner boundaries. First adjust all parameters manually and inspect drawdown and derivative; the automatic fit then starts from exactly these manual values."
+            "Select an aquifer model and measurement location. Add one straight **outer boundary** if appropriate. Adjust the starting values and inspect drawdown and derivative together. The optimizer fits drawdown. Use the derivative to check which flow regimes the model captures."
         )
 
         processed = _process_data(clean_t, clean_s, flags)
@@ -1345,7 +1449,8 @@ if workflow_active[3]:
         st.caption(_processing_caption(cfg))
 
         plateau_summary = st.session_state.get("applied_plateau_summary")
-        if plateau_summary and plateau_summary.get("dataset_signature") == dataset_signature:
+        if (plateau_summary and plateau_summary.get("dataset_signature") == dataset_signature
+                and plateau_summary.get("processing") == cfg):
             selected_period = (plateau_summary["t_start"], plateau_summary["t_end"])
             T_hint = float(plateau_summary["T"]) if plateau_summary.get("T") else None
         else:
@@ -1358,7 +1463,7 @@ if workflow_active[3]:
                 "**Underlying aquifer solution**",
                 SOLUTIONS,
                 index=0,
-                key="applied_fit_solution",
+                help=parameter_help("solution"), key="applied_fit_solution",
             )
             st.caption(SOLUTION_EXPLANATIONS[solution])
         with c2:
@@ -1366,7 +1471,7 @@ if workflow_active[3]:
                 "**Outer boundary**",
                 BOUNDARIES,
                 index=0,
-                key="applied_fit_boundary",
+                help=parameter_help("boundary"), key="applied_fit_boundary",
             )
         with c3:
             data_location = st.selectbox(
@@ -1374,7 +1479,7 @@ if workflow_active[3]:
                 DATA_LOCATIONS,
                 index=0,
                 key="applied_data_location",
-                help="Wellbore storage and well skin are inner boundaries of the pumping well and should only be activated for pumping-well measurements.",
+                help="For a fracture network, specified source-well storage can also affect the response at an observer.",
             )
 
         if data_location == "Observation well":
@@ -1392,7 +1497,8 @@ if workflow_active[3]:
                 observation_position = "Between pumping well and boundary"
                 st.caption(
                     f"Observation-well analysis uses the supplied distance r = **{model_r:.4g} m**. "
-                    "Wellbore storage and skin are not applied to observation-well data."
+                    + ("You can specify known storage at the pumping well below." if solution == NETWORK
+                       else "No wellbore storage or skin is applied at the observation point.")
                 )
         else:
             observation_position = "At pumping well"
@@ -1408,25 +1514,27 @@ if workflow_active[3]:
                         step=0.01,
                         format="%.3f",
                         key="applied_pumping_rw",
-                        help="For pumping-well evaluation this radius replaces the observation-well distance r.",
+                        help=parameter_help("rw"),
                     )
                 with p2:
-                    storage_on = st.radio(
+                    storage_on = solution != VERTICAL and st.radio(
                         "Wellbore storage",
                         options=["Off", "On"],
                         index=0,
                         horizontal=True,
-                        key="applied_inner_storage_on",
+                        key="applied_inner_storage_on", help=parameter_help("rc"),
                     ) == "On"
                 with p3:
-                    skin_on = st.radio(
+                    skin_on = solution != VERTICAL and st.radio(
                         "Well skin",
                         options=["Off", "On"],
                         index=0,
                         horizontal=True,
-                        key="applied_inner_skin_on",
+                        key="applied_inner_skin_on", help=parameter_help("skin"),
                     ) == "On"
 
+                if solution == VERTICAL:
+                    st.caption("The observation is at the segment midpoint. Screen radius is used only for alternative well models.")
                 if storage_on and skin_on:
                     inner_effects = "Wellbore storage + skin"
                 elif storage_on:
@@ -1436,14 +1544,11 @@ if workflow_active[3]:
                 else:
                     inner_effects = "None"
 
-                st.caption(
-                    f"Active inner boundaries: **{inner_effects}**. "
-                    + (
-                        "The supplied example datasets were created as observation-well examples; use pumping-well mode for your own pumping-well data or for deliberate sensitivity exploration."
-                        if source == "Example dataset"
-                        else "The pumping-well radius and selected inner boundaries are used consistently for manual and automatic fitting."
-                    )
-                )
+                if source == "Example dataset":
+                    st.caption("The examples represent observation wells. Use pumping-well mode for your own "
+                               "pumping-well series or for a sensitivity exercise.")
+                if solution != VERTICAL:
+                    st.caption(f"Selected pumping-well effects · **{inner_effects}**")
 
             if solution == "Neuman delayed yield" and storage_on:
                 st.warning(
@@ -1452,6 +1557,7 @@ if workflow_active[3]:
                 )
 
         st.markdown("##### Manual pre-fit parameters")
+        st.caption(parameter_help("fitting"))
         manual_params = _manual_parameter_controls(
             solution,
             boundary,
@@ -1480,6 +1586,8 @@ if workflow_active[3]:
                 observation_position=observation_position,
                 inner_effects=inner_effects,
             )
+            if solution == NETWORK and np.any(manual_s < 0):
+                st.warning("The negative well skin produces negative drawdown at some times. Check the fit window and well model.")
             model_label = f"{solution} + {boundary}"
             if inner_effects != "None":
                 model_label += f" + {inner_effects}"
@@ -1599,15 +1707,26 @@ if workflow_active[3]:
 
         if fit_result:
             st.markdown("##### Automatic-fit result")
-            pcols = st.columns(min(5, len(fit_result["params"])))
-            for i, (name, value) in enumerate(fit_result["params"].items()):
+            free = fit_result["free_parameters"]
+            fixed = {k: v for k, v in fit_result["params"].items() if k not in free}
+            if fixed:
+                st.caption("Held fixed during fitting · " + format_parameter_summary(fixed))
+            if solution in (NETWORK, VERTICAL):
+                st.caption(f"Fit uses {len(fit_result['time_fit'])} observations. For more than 80 eligible "
+                           "values the optimizer samples approximately 14 observations per log cycle. "
+                           "The export identifies the observations used.")
+            pcols = st.columns(min(5, len(free)))
+            for i, name in enumerate(free):
+                value = fit_result["params"][name]
                 if name == "T":
                     text = f"{value:.4g} m²/s"
+                elif name == "tau":
+                    text = f"{value:.4g} s"
                 elif name in {"B", "D", "rc"}:
                     text = f"{value:.4g} m"
                 else:
                     text = f"{value:.4g}"
-                pcols[i % len(pcols)].metric(name, text)
+                pcols[i % len(pcols)].metric("τ" if name == "tau" else name, text)
             st.caption(
                 f"RMSE = {fit_result['rmse']:.4g} m; MAE = {fit_result['mae']:.4g} m; AICc = {fit_result['aicc']:.2f}; nonlinear evaluations = {fit_result['nfev']}."
             )
@@ -1633,7 +1752,12 @@ if workflow_active[3]:
                 "This retains the earlier model-comparison functionality, but it is intentionally secondary to the manual conceptual-model choice. "
                 "The selected measurement location and inner-boundary assumption are held fixed while the aquifer solution and outer boundary are screened. Select only hydrogeologically plausible alternatives."
             )
-            combo_options = [f"{sol} | {bnd}" for sol in SOLUTIONS for bnd in BOUNDARIES]
+            candidates = [sol for sol in SOLUTIONS if sol != VERTICAL or inner_effects == "None"]
+            combo_options = [f"{sol} | {bnd}" for sol in candidates for bnd in BOUNDARIES]
+            st.caption("For the active fracture model, screening uses its manual settings. Otherwise it assumes "
+                       "spherical blocks, fracture skin 10 and a line source at an observer, or a 5 m half-length "
+                       "and 0° strike for the vertical fracture. Select a model above to adjust its fixed assumptions. "
+                       "The segment is excluded when pumping-well storage or skin is active.")
             default_compare = [
                 "Theis | No boundary",
                 "Theis | Specified-head boundary",
@@ -1651,6 +1775,7 @@ if workflow_active[3]:
                 fit_start,
                 fit_end,
                 compare_choices,
+                solution, manual_params,
                 data_location,
                 model_r,
                 observation_position,
@@ -1673,6 +1798,7 @@ if workflow_active[3]:
                             fit_s,
                             Q,
                             model_r,
+                            initial=manual_params if sol == solution and sol in (NETWORK, VERTICAL) else None,
                             T_hint=T_hint,
                             observation_position=observation_position,
                             inner_effects=inner_effects,
@@ -1735,9 +1861,10 @@ if workflow_active[3]:
                         "ΔAICc",
                         comparison["AICc"] - aicc_min,
                     )
-                st.dataframe(comparison, use_container_width=True, hide_index=True)
+                st.dataframe(comparison, width="stretch", hide_index=True)
                 st.caption(
-                    "Numerical ranking does not resolve conceptual non-uniqueness. Reject alternatives that conflict with stratigraphy, well construction, or known hydraulic boundaries."
+                    "AICc here is a screening aid based on unweighted residuals after a weighted drawdown fit. "
+                    "Compare the same observations and processing. Check convergence, well construction, stratigraphy and known boundaries."
                 )
                 st.download_button(
                     "Download alternative-fit comparison as CSV",
@@ -1762,6 +1889,13 @@ if workflow_active[3]:
                 export_df["derivative_ds_dln_t_m"] = np.nan
         else:
             export_df["derivative_ds_dln_t_m"] = np.nan
+        if solution in (NETWORK, VERTICAL) and manual_curve is not None:
+            export_df["manual_drawdown_m"] = manual_s
+            export_df["manual_ds_dln_t_m"] = manual_d
+            if fit_result:
+                export_df["fitted_drawdown_m"] = fitted_s
+                export_df["fitted_ds_dln_t_m"] = fitted_d
+                export_df["used_in_fit"] = np.isin(proc_t, fit_result["time_fit"])
         if selected_period:
             export_df["in_step3_selected_period"] = (
                 (proc_t >= selected_period[0]) & (proc_t <= selected_period[1])
@@ -1807,9 +1941,11 @@ if workflow_active[3]:
 with st.expander("**References and data provenance used for this section**", expanded=False):
     st.markdown(
         """
-- Hekel, U., Englert, A., Gaißer, J., Landig, F., Maier, R., Neukum, C. & Leven, C. *Pumpversuchsauswertung mittels Diagnostischer Plots – Ein Leitfaden für Praxis und Lehre* (final draft supplied with this module development).
+- Hekel, U., Englert, A., Gaißer, J., Landig, F., Maier, R., Neukum, C. & Leven, C. (2027). *Pumpversuchsauswertung mittels Diagnostischer Plots – Ein Leitfaden für Praxis und Lehre* (final draft supplied with this module development).
 - Theis, C. V. (1935). The relation between the lowering of the piezometric surface and the rate and duration of discharge of a well using groundwater storage.
 - Hantush, M. S. & Jacob, C. E. (1955). Non-steady radial flow in an infinite leaky aquifer.
+- Moench, A. F. (1984). [Double-porosity models for a fissured groundwater reservoir with fracture skin](https://doi.org/10.1029/WR020i007p00831).
+- Gringarten, A. C. & Witherspoon, P. A. (1972). [Vertical plane fracture, uniform-flux formulation](https://www.aqtesolv.com/grinv.htm).
 - Neuman, S. P. (1972, 1974, 1975). Delayed-response solutions for unconfined aquifers.
 - Bourdet, D., Ayoub, J. A. & Pirard, Y. M. (1989). Use of pressure derivative in well-test interpretation.
 - Spane, F. A. & Wurstner, S. K. (1993). DERIV: A computer program for calculating pressure derivatives for use in hydraulic test analysis.

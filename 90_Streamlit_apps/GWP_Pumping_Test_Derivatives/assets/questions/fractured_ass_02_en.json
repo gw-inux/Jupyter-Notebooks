@@ -1,0 +1,46 @@
+[
+  {
+    "question": "How does the matrix diffusion time $\\tau=a^2 S_{s,m}/K_m$ change when one parameter varies at a time? (Select ALL correct answers.)",
+    "options": {
+      "A) Doubling $K_m$ doubles $\\tau$.": false,
+      "B) Doubling the block radius $a$ quadruples $\\tau$.": true,
+      "C) Halving $a$ doubles $\\tau$.": false,
+      "D) Doubling $S_{s,m}$ doubles $\\tau$.": true
+    },
+    "success": "✅ The diffusion time scales with the square of the radius and linearly with specific storage. Doubling matrix conductivity halves the time.",
+    "error": "❌ Use the factor by which each term changes. The radius is squared, specific storage enters once and conductivity is in the denominator."
+  },
+  {
+    "question": "How do the two skin effects act in a fracture network? (Select ALL correct answers.)",
+    "options": {
+      "A) A resistant block surface delays exchange.": true,
+      "B) Sealed blocks supply water after a long delay.": false,
+      "C) Well skin changes the transmissivity of the entire network.": false,
+      "D) At constant inflow, steady well skin adds a constant drawdown at the well.": true
+    },
+    "success": "✅ A coating restricts transfer across the block surface. A sealed block supplies no water. For constant inflow, a fixed resistance at the well adds a constant head loss.",
+    "error": "❌ Locate each resistance. One acts at the block surface and one at the well screen. A finite delay and complete hydraulic isolation have different consequences."
+  },
+  {
+    "question": "For $a=0.25$ m, $S_{s,m}=0.01$ m⁻¹ and $K_m=10^{-5}$ m/s, what is the matrix diffusion time? (Select ONE correct answer.)",
+    "options": {
+      "A) 6.25 s": false,
+      "B) 25 s": false,
+      "C) 250 s": false,
+      "D) 62.5 s": true
+    },
+    "success": "✅ $\\tau=0.25^2\\times0.01/10^{-5}=62.5$ s. This scale alone cannot predict the exact time of the minimum.",
+    "error": "❌ Use $\\tau=a^2S_{s,m}/K_m$. Square the radius given here, keeping every input in SI units."
+  },
+  {
+    "question": "During constant-rate pumping, casing storage initially supplies almost all the water. What is the approximate ratio $d/s$ at the well? (Select ONE correct answer.)",
+    "options": {
+      "A) 0": false,
+      "B) 1": true,
+      "C) 1/2": false,
+      "D) 2": false
+    },
+    "success": "✅ With $s\\propto t$, the derivative $d=t\\,ds/dt$ equals $s$. Both curves have unit slope on logarithmic axes.",
+    "error": "❌ Take $s=Qt/(\\pi r_c^2)$ and calculate $t\\,ds/dt$. Compare this result with the drawdown itself."
+  }
+]

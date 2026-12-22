@@ -7,8 +7,9 @@ from functools import lru_cache
 import streamlit as st
 from pathlib import Path
 import pandas as pd
-from GWP_Pumping_Test_Derivatives_utils import load_css
+from lesson_ui import topic_tabs
 from GWP_Pumping_Test_Derivatives_utils import load_md
+from fracture_text import labels_for
 
 # Authors, institutions, and year
 year = 2026
@@ -488,13 +489,13 @@ def reset_inverse_state(v):
 # Streamlit page
 # --------------------------------------------------
 
+_lesson_label = labels_for(st.session_state.language, "aquifer_ui")
 MD_DIR  = Path("90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/md")
 CSS_DIR = Path("90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/css")
 
-load_css(CSS_DIR, "segment_control_Theis_Deriv_Ini.css")
 
 # st.title("Pumping test evaluation with :green[Drawdown Derivatives]")
-st.header("Understanding :green[**Drawdown Derivatives**] with the :green[**Hantush-Jacob**] model for :green[**semi-confined aquifers**]", divider = 'green')
+st.header(_lesson_label("Understanding :green[**Drawdown Derivatives**] with the :green[**Hantush-Jacob**] model for :green[**semi-confined aquifers**]"), divider = 'green')
 
 # --------------------------------------------------
 # Orientation/Explanation
@@ -502,7 +503,7 @@ st.header("Understanding :green[**Drawdown Derivatives**] with the :green[**Hant
 st.markdown(load_md(MD_DIR, "hantush_deriv_01.md", st.session_state.language))
 
 
-st.subheader("Introduction", divider="green")
+st.subheader(_lesson_label("Introduction"), divider="green")
 
 st.markdown(load_md(MD_DIR, "hantush_deriv_02.md", st.session_state.language))
 
@@ -579,7 +580,7 @@ with st.expander(":green[**Show/Hide the initial assessment**]"):
 # --------------------------------------------------
 # Theory
 # --------------------------------------------------
-st.subheader("Underlying Theory - :green[Hantush-Jacob] Solution and :green[Drawdown Derivatives]", divider="green")
+st.subheader(_lesson_label("Underlying Theory - :green[Hantush-Jacob] Solution and :green[Drawdown Derivatives]"), divider="green")
 
 st.markdown(load_md(MD_DIR, "hantush_deriv_04.md", st.session_state.language))
 
@@ -1162,7 +1163,7 @@ def inverse(v, r, Qs):
     plot_colors = plt.rcParams["axes.prop_cycle"].by_key()["color"]
     
     for curve_index, par in enumerate(parameter_sets):
-        curve_color = plot_colors[curve_index % len(plot_colors)]
+        curve_color = "#1764b0" if len(parameter_sets) == 1 else plot_colors[curve_index % len(plot_colors)]
     
         T = par["T"]
         S = par["S"]
@@ -1265,7 +1266,7 @@ def inverse(v, r, Qs):
     
             valid_hantush = derivative_hantush > 0
     
-            derivative_color = curve_color
+            derivative_color = "#c9343a" if len(parameter_sets) == 1 else curve_color
     
             ax.plot(
                 t_plot[valid_hantush],
@@ -1282,7 +1283,7 @@ def inverse(v, r, Qs):
                     [],
                     linestyle="--",
                     linewidth=2,
-                    color="0.2",
+                    color=derivative_color if len(parameter_sets) == 1 else "0.2",
                 )
     
             # Theis derivative / plateau as reference
@@ -1444,7 +1445,7 @@ def inverse(v, r, Qs):
 # First interactive plot
 # --------------------------------------------------
 st.subheader(
-    "Investigate :green[Hantush-Jacob drawdown] and the :green[drawdown derivative]",
+    _lesson_label("Investigate :green[Hantush-Jacob drawdown] and the :green[drawdown derivative]"),
     divider="green",
 )
 
@@ -1485,20 +1486,17 @@ with st.expander(":green[**General hydraulic setup**]", expanded=False):
         "For a selected r/B, the leakage factor is B = r / (r/B)."
     )
 
-active_tab = st.segmented_control(
-    "Select topic",
+active_tab = topic_tabs(
+    _lesson_label("Select topic"),
     options=[
         "01: Understanding Hantush derivatives",
         "02: Variation of r/B",
         "03: Data Fitting",
     ],
     default="01: Understanding Hantush derivatives",
-    label_visibility="collapsed",
+    format_func=_lesson_label, key="deriv_hantush_topic",
+    color="green",
 )
-
-if active_tab is None:
-    st.info("Please select one topic to continue.")
-    st.stop()
 
 if active_tab.startswith("01"):
     st.markdown(load_md(MD_DIR, "hantush_deriv_06.md", st.session_state.language))
@@ -1515,7 +1513,7 @@ elif active_tab.startswith("03"):
 # --------------------------------------------------
 # References
 # --------------------------------------------------
-with st.expander("**Click here for references**"):
+with st.expander(_lesson_label("**Click here for references**")):
     st.markdown(load_md(MD_DIR, "hantush_deriv_ref.md", st.session_state.language))
 
 # --------------------------------------------------

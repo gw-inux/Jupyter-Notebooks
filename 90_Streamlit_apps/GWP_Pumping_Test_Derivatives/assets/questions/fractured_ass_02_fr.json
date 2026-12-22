@@ -1,0 +1,46 @@
+[
+  {
+    "question": "Comment varie le temps de diffusion dans la matrice $\\tau=a^2 S_{s,m}/K_m$ si l’on modifie un seul paramètre à la fois ? (Cochez TOUTES les bonnes réponses.)",
+    "options": {
+      "A) Doubler $K_m$ double $\\tau$.": false,
+      "B) Doubler le rayon du bloc $a$ quadruple $\\tau$.": true,
+      "C) Diviser $a$ par deux double $\\tau$.": false,
+      "D) Doubler $S_{s,m}$ double $\\tau$.": true
+    },
+    "success": "✅ Le temps de diffusion est proportionnel au carré du rayon et au coefficient d’emmagasinement spécifique. Doubler la conductivité de la matrice divise le temps par deux.",
+    "error": "❌ Examinez les facteurs de variation. Le rayon intervient au carré, l’emmagasinement spécifique au premier degré et la conductivité au dénominateur."
+  },
+  {
+    "question": "Comment agissent les deux effets de skin dans le réseau de fractures ? (Cochez TOUTES les bonnes réponses.)",
+    "options": {
+      "A) Une résistance à la surface du bloc retarde les échanges.": true,
+      "B) Les blocs étanches libèrent de l’eau après un long délai.": false,
+      "C) L’effet de skin du puits modifie la transmissivité de tout le réseau.": false,
+      "D) À débit entrant constant, une résistance fixe au puits y ajoute un rabattement constant.": true
+    },
+    "success": "✅ Une couche superficielle freine les échanges. Un bloc étanche ne fournit pas d’eau. À débit constant, une résistance fixe au puits engendre une perte de charge constante.",
+    "error": "❌ Situez les résistances à la surface du bloc et à la crépine. Comparez les effets d’un retard fini et d’un isolement hydraulique complet."
+  },
+  {
+    "question": "Quel est le temps de diffusion dans la matrice pour $a=0.25$ m, $S_{s,m}=0.01$ m⁻¹ et $K_m=10^{-5}$ m/s ? (Cochez UNE seule bonne réponse.)",
+    "options": {
+      "A) 6.25 s": false,
+      "B) 25 s": false,
+      "C) 250 s": false,
+      "D) 62.5 s": true
+    },
+    "success": "✅ $\\tau=0.25^2\\times0.01/10^{-5}=62.5$ s. Cette échelle de temps seule ne fixe pas l’instant exact du minimum.",
+    "error": "❌ Utilisez $\\tau=a^2S_{s,m}/K_m$. Élevez le rayon donné au carré en conservant toutes les unités du SI."
+  },
+  {
+    "question": "Au début du pompage à débit constant, presque toute l’eau provient de la réserve du puits. Que vaut approximativement $d/s$ au puits ? (Cochez UNE seule bonne réponse.)",
+    "options": {
+      "A) 0": false,
+      "B) 1": true,
+      "C) 1/2": false,
+      "D) 2": false
+    },
+    "success": "✅ Pour $s\\propto t$, on obtient $d=t\\,ds/dt=s$. Les deux courbes ont une pente de un en coordonnées logarithmiques.",
+    "error": "❌ Utilisez $s=Qt/(\\pi r_c^2)$ et calculez $t\\,ds/dt$. Comparez le résultat avec le rabattement."
+  }
+]

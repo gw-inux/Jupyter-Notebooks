@@ -1,0 +1,68 @@
+[
+  {
+    "question": "Die Ableitung durchläuft ein Minimum und steigt wieder an. Welche Deutungen sind zulässig? (Alle richtigen Antworten auswählen.)",
+    "options": {
+      "A) Das Minimum belegt eindeutig ein Kluftnetz.": false,
+      "B) Bei freier Grundwasseroberfläche kann verzögerte Entwässerung ein ähnliches Minimum hervorrufen.": true,
+      "C) Wasser aus der Matrix kann die Absenkung verlangsamen.": true,
+      "D) Das Minimum allein bestimmt die Leitfähigkeit der Matrix.": false
+    },
+    "success": "✅ Wasser aus den Blöcken kann die Absenkung in den Klüften verlangsamen. Verzögerte Entwässerung kann ein ähnliches Bild erzeugen. Die Zeitskala hängt auch von Blockgröße und Speicherverhalten ab.",
+    "error": "❌ Welche Vorgänge liefern beim Pumpen zusätzliches Wasser? Vergleichen Sie die verzögerte Entwässerung mit der Wasserabgabe der Matrix. Welche drei Größen bestimmen $\\tau$?"
+  },
+  {
+    "question": "Was kennzeichnet die frühe lineare Strömung in der Mitte einer vertikalen Kluft bei gleichmäßigem Zufluss pro Längeneinheit und vernachlässigbarer Brunnenspeicherung? (Alle richtigen Antworten auswählen.)",
+    "options": {
+      "A) Die Absenkung ist etwa doppelt so groß wie ihre logarithmische Ableitung.": true,
+      "B) Gleichmäßiger Zufluss erzwingt entlang der Kluft überall die gleiche Standrohrspiegelhöhe.": false,
+      "C) Die Ableitung wächst proportional zu $\\sqrt{t}$.": true,
+      "D) Im doppeltlogarithmischen Diagramm hat die Ableitung die Steigung eins.": false
+    },
+    "success": "✅ Aus $s\\propto\\sqrt{t}$ folgt $d=t\\,ds/dt=s/2$. Beide Kurven haben die Steigung $1/2$. Die Standrohrspiegelhöhe kann entlang der Kluft variieren.",
+    "error": "❌ Leiten Sie $s=c\\sqrt{t}$ nach $\\ln t$ ab. Unterscheiden Sie den vorgegebenen Zufluss pro Längeneinheit von der resultierenden Standrohrspiegelhöhe."
+  },
+  {
+    "question": "Welche Änderungen lassen die Kurve in der Kluftmitte bei festem $Q$ und $T$ unverändert? Es gelten gleichmäßiger Zufluss und ein unbegrenzter Aquifer. $L'$ ist die halbe Kluftlänge und $S$ der Speicherkoeffizient. (Alle richtigen Antworten auswählen.)",
+    "options": {
+      "A) $L'$ verdoppeln und $S$ halbieren.": false,
+      "B) $L'$ verdoppeln und $S$ vierteln.": true,
+      "C) $L'$ halbieren und $S$ verdoppeln.": false,
+      "D) $L'$ halbieren und $S$ vervierfachen.": true
+    },
+    "success": "✅ In der Kluftmitte gehen $L'$ und $S$ über $S(L')^2$ ein. Beide Änderungen erhalten dieses Produkt. Eine unabhängige Längenschätzung hilft, den Speicherkoeffizienten einzugrenzen.",
+    "error": "❌ Setzen Sie die neuen Werte in $Tt/[S(L')^2]$ ein. Der Speicherkoeffizient muss die quadratische Änderung der Länge ausgleichen."
+  },
+  {
+    "question": "Das radiale Plateau im unbegrenzten Aquifer beträgt $d_\\infty=Q/(4\\pi T)$. Wie wirkt sich eine einzelne geradlinige Berandung zu späten Zeiten aus? (Alle richtigen Antworten auswählen.)",
+    "options": {
+      "A) Bei einer undurchlässigen Grenze nähert sich die Ableitung $2d_\\infty$.": true,
+      "B) Eine Sperrgrenze halbiert die Transmissivität des Aquifers.": false,
+      "C) Bei einer Festpotenzialgrenze nähert sich die Ableitung null.": true,
+      "D) Mit $2d_\\infty$ liefert die Formel für den unbegrenzten Aquifer die Hälfte des wahren $T$.": true
+    },
+    "success": "✅ Mit gleichem Vorzeichen verdoppelt der Spiegelbrunnen die späte Ableitung. Mit umgekehrtem Vorzeichen hebt er sie auf. Eine Verdopplung von $d$ in $T=Q/(4\\pi d)$ halbiert den Schätzwert.",
+    "error": "❌ Prüfen Sie jeweils das Vorzeichen des Spiegelbrunnens. Die Materialeigenschaften bleiben gleich, auch wenn die Grenze das Plateau der Ableitung verändert."
+  },
+  {
+    "question": "A liegt in Streichrichtung der Kluft, B senkrecht dazu. Beide haben den Abstand $r=0.2L'$ zur Kluftmitte. Wo ist die frühe Absenkung bei gleichmäßigem Zufluss größer? (Eine richtige Antwort auswählen.)",
+    "options": {
+      "A) Bei A": true,
+      "B) Bei B": false,
+      "C) An beiden Punkten gleich": false,
+      "D) Das hängt von der Förderrate ab.": false
+    },
+    "success": "✅ A liegt auf der Kluft. Die Druckänderung erreicht B durch Diffusion im umgebenden Grundwasserleiter. Daher unterscheiden sich die frühen Reaktionen.",
+    "error": "❌ Skizzieren Sie die Strecke von $-L'$ bis $L'$. Vergleichen Sie die kürzesten Abstände beider Punkte zu dieser Strecke."
+  },
+  {
+    "question": "Bei $Q=2$ L/s beträgt das radiale Plateau 1,59 mm, bevor eine Sperrgrenze es verdoppelt. Wie groß ist die Transmissivität des Kluftnetzes? (Eine richtige Antwort auswählen.)",
+    "options": {
+      "A) 0.05 m²/s": false,
+      "B) 0.2 m²/s": false,
+      "C) 0.1 m²/s": true,
+      "D) 1 m²/s": false
+    },
+    "success": "✅ $T=0.002/(4\\pi\\times0.00159)\\approx0.10$ m²/s. Das spätere Plateau enthält den Beitrag der Sperrgrenze.",
+    "error": "❌ Nutzen Sie $d=Q/(4\\pi T)$ vor dem Randeinfluss. Rechnen Sie Liter in Kubikmeter und Millimeter in Meter um."
+  }
+]

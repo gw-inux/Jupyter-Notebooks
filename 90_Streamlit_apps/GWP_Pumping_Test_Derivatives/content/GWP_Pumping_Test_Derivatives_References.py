@@ -83,6 +83,10 @@ st.markdown("""
 """
 )
 
+from fracture_text import labels_for, read_lesson
+st.subheader(labels_for(st.session_state.language)("Fractured aquifers"), divider="red")
+st.markdown(read_lesson("network_sources", st.session_state.language))
+
 st.markdown('---')
 
 # Render footer with authors, institutions, and license logo in a single line

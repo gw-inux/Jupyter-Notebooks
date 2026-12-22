@@ -4,8 +4,9 @@ import matplotlib.pyplot as plt
 import scipy.special
 import streamlit as st
 from pathlib import Path
-from GWP_Pumping_Test_Derivatives_utils import load_css
+from lesson_ui import topic_tabs
 from GWP_Pumping_Test_Derivatives_utils import load_md
+from fracture_text import labels_for
 from neuman_derivative import neuman_response
 
 # Authors, institutions, and year
@@ -203,12 +204,12 @@ w_u_b = np.array(w_u_b)
 # Streamlit page
 # --------------------------------------------------
 
+_lesson_label = labels_for(st.session_state.language, "aquifer_ui")
 MD_DIR  = Path("90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/md")
 CSS_DIR = Path("90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/css")
 
-load_css(CSS_DIR, "segment_control_Theis_Deriv_Ini.css")
 
-st.header("Understanding :violet[**Drawdown Derivatives**] with the :violet[**Neuman**] model for :violet[**unconfined aquifers**]", divider = 'violet')
+st.header(_lesson_label("Understanding :violet[**Drawdown Derivatives**] with the :violet[**Neuman**] model for :violet[**unconfined aquifers**]"), divider = 'violet')
 
 # --------------------------------------------------
 # Orientation/Explanation
@@ -217,7 +218,7 @@ st.markdown(load_md(MD_DIR, "neuman_deriv_01.md", st.session_state.language))
 # --------------------------------------------------
 # Orientation/Explanation
 # --------------------------------------------------
-st.subheader("Introduction", divider="violet")
+st.subheader(_lesson_label("Introduction"), divider="violet")
 
 st.markdown(load_md(MD_DIR, "neuman_deriv_02.md", st.session_state.language))
 
@@ -246,7 +247,7 @@ with st.expander(":green[**Show/Hide the initial assessment**]"):
 # Theory
 # --------------------------------------------------
 st.subheader(
-    "Underlying Theory - :violet[Neuman] Solution and :violet[Drawdown Derivatives]", divider="violet")
+    _lesson_label("Underlying Theory - :violet[Neuman] Solution and :violet[Drawdown Derivatives]"), divider="violet")
 
 st.markdown(load_md(MD_DIR, "neuman_deriv_04.md", st.session_state.language))
 
@@ -730,7 +731,7 @@ def inverse_neuman(v, r, b, Qs):
     # Calculation and plotting loop
     # --------------------------------------------------
     for curve_index, par in enumerate(parameter_sets):
-        curve_color = plot_colors[curve_index % len(plot_colors)]
+        curve_color = "#1764b0" if len(parameter_sets) == 1 else plot_colors[curve_index % len(plot_colors)]
 
         T = par["T"]
         Ss = par["Ss"]
@@ -846,7 +847,7 @@ def inverse_neuman(v, r, b, Qs):
                 response.derivative_ln_time,
                 "--",
                 linewidth=2,
-                color=curve_color,
+                color="#c9343a" if len(parameter_sets) == 1 else curve_color,
                 label="_nolegend_",
             )
 
@@ -1042,7 +1043,7 @@ def inverse_neuman(v, r, b, Qs):
 # First interactive plot
 # --------------------------------------------------
 st.subheader(
-    ":violet[Explore delayed water-table response with the Neuman solution]",
+    _lesson_label(":violet[Explore delayed water-table response with the Neuman solution]"),
     divider="violet",
 )
 
@@ -1093,8 +1094,8 @@ with st.expander(":orange[**General model setup — r, b, and Q**]", expanded=Fa
         r"The Neuman parameter is $\beta=(K_v/K_h)(r^2/b^2)$."
     )
 
-active_tab = st.segmented_control(
-    "Select topic",
+active_tab = topic_tabs(
+    _lesson_label("Select topic"),
     options=[
         "01: Single Neuman curve",
         "02: Effect of transmissivity",
@@ -1102,12 +1103,9 @@ active_tab = st.segmented_control(
         "04: Effect of beta",
     ],
     default="01: Single Neuman curve",
-    label_visibility="collapsed",
+    format_func=_lesson_label, key="deriv_neuman_topic",
+    color="violet",
 )
-
-if active_tab is None:
-    st.info("Please select one topic to continue.")
-    st.stop()
 
 if active_tab.startswith("01"):
     inverse_neuman(1, r_model, b_model, Q_model)
@@ -1129,7 +1127,7 @@ elif active_tab.startswith("04"):
 # --------------------------------------------------
 # References
 # --------------------------------------------------
-with st.expander("**Click here for references**"):
+with st.expander(_lesson_label("**Click here for references**")):
     st.markdown(load_md(MD_DIR, "neuman_deriv_ref.md", st.session_state.language))
 
 # --------------------------------------------------

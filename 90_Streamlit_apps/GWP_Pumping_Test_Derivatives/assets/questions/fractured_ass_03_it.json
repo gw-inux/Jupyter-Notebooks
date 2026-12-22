@@ -1,0 +1,68 @@
+[
+  {
+    "question": "La derivata raggiunge un minimo e poi risale. Quali interpretazioni sono giustificate? (Seleziona TUTTE le risposte corrette.)",
+    "options": {
+      "A) Il minimo identifica univocamente una rete di fratture.": false,
+      "B) Il drenaggio ritardato in un acquifero libero può produrre un minimo simile.": true,
+      "C) L’acqua ceduta dai blocchi può rallentare l’abbassamento.": true,
+      "D) Il solo minimo determina la conducibilità della matrice.": false
+    },
+    "success": "✅ L’acqua ceduta dalla matrice può rallentare l’abbassamento nelle fratture. Il drenaggio ritardato può dare una curva simile. La scala temporale dipende anche dalle dimensioni dei blocchi e dall’immagazzinamento.",
+    "error": "❌ Quali processi forniscono acqua durante il pompaggio? Confronta il drenaggio ritardato con il rilascio dalla matrice e individua le tre grandezze che determinano $\\tau$."
+  },
+  {
+    "question": "Cosa caratterizza il flusso lineare iniziale al centro di una frattura verticale con afflusso uniforme per unità di lunghezza e immagazzinamento nel pozzo trascurabile? (Seleziona TUTTE le risposte corrette.)",
+    "options": {
+      "A) L’abbassamento è circa il doppio della sua derivata logaritmica.": true,
+      "B) L’afflusso uniforme impone lo stesso carico lungo la frattura.": false,
+      "C) La derivata cresce come $\\sqrt{t}$.": true,
+      "D) La derivata ha pendenza unitaria su assi logaritmici.": false
+    },
+    "success": "✅ Da $s\\propto\\sqrt{t}$ segue $d=t\\,ds/dt=s/2$. Entrambe le curve hanno pendenza $1/2$. Il carico può variare lungo la frattura.",
+    "error": "❌ Deriva $s=c\\sqrt{t}$ rispetto a $\\ln t$. Distingui l’afflusso imposto per unità di lunghezza dal carico risultante lungo la frattura."
+  },
+  {
+    "question": "Quali variazioni conservano la curva al centro di una frattura con afflusso uniforme in un acquifero infinito, a $Q$ e $T$ fissi? $L'$ è la semilunghezza e $S$ il coefficiente di immagazzinamento. (Seleziona TUTTE le risposte corrette.)",
+    "options": {
+      "A) Raddoppiare $L'$ e dimezzare $S$.": false,
+      "B) Raddoppiare $L'$ e dividere $S$ per quattro.": true,
+      "C) Dimezzare $L'$ e raddoppiare $S$.": false,
+      "D) Dimezzare $L'$ e moltiplicare $S$ per quattro.": true
+    },
+    "success": "✅ Al centro, $L'$ e $S$ intervengono tramite $S(L')^2$. Entrambe le variazioni conservano questo prodotto. Una stima indipendente della lunghezza aiuta a determinare l’immagazzinamento.",
+    "error": "❌ Inserisci i nuovi valori in $Tt/[S(L')^2]$. L’immagazzinamento deve compensare la variazione del quadrato della lunghezza."
+  },
+  {
+    "question": "Il plateau radiale in assenza di limiti è $d_\\infty=Q/(4\\pi T)$. Qual è l’effetto a tempi lunghi di un singolo limite rettilineo? (Seleziona TUTTE le risposte corrette.)",
+    "options": {
+      "A) Con un limite impermeabile la derivata tende a $2d_\\infty$.": true,
+      "B) Una barriera dimezza la trasmissività dell’acquifero.": false,
+      "C) Con un limite a carico imposto costante la derivata tende a zero.": true,
+      "D) Usando $2d_\\infty$ nella formula per l’acquifero infinito si ottiene metà del vero $T$.": true
+    },
+    "success": "✅ Un pozzo immagine dello stesso segno raddoppia la derivata a tempi lunghi. Uno di segno opposto la annulla. Raddoppiare $d$ in $T=Q/(4\\pi d)$ dimezza la stima.",
+    "error": "❌ Considera il segno del pozzo immagine nei due casi. Le proprietà del materiale restano invariate anche quando un limite modifica il plateau."
+  },
+  {
+    "question": "A si trova lungo la frattura e B sulla perpendicolare. Entrambi distano $r=0.2L'$ dal centro. Con afflusso uniforme, dove è maggiore l’abbassamento iniziale? (Seleziona UNA risposta corretta.)",
+    "options": {
+      "A) In A": true,
+      "B) In B": false,
+      "C) È uguale nei due punti": false,
+      "D) Dipende dalla portata di pompaggio.": false
+    },
+    "success": "✅ A si trova sulla frattura. La variazione di pressione raggiunge B per diffusione nell’acquifero circostante. Le risposte iniziali sono quindi diverse.",
+    "error": "❌ Traccia il segmento da $-L'$ a $L'$. Confronta la distanza minima di ogni punto dal segmento."
+  },
+  {
+    "question": "A $Q=2$ L/s il plateau radiale vale 1,59 mm prima di raddoppiare per effetto di una barriera. Quanto vale la trasmissività della rete? (Seleziona UNA risposta corretta.)",
+    "options": {
+      "A) 0.05 m²/s": false,
+      "B) 0.2 m²/s": false,
+      "C) 0.1 m²/s": true,
+      "D) 1 m²/s": false
+    },
+    "success": "✅ $T=0.002/(4\\pi\\times0.00159)\\approx0.10$ m²/s. Il plateau successivo include l’effetto della barriera.",
+    "error": "❌ Usa $d=Q/(4\\pi T)$ prima che il limite influisca sul flusso. Converti i litri in metri cubi e i millimetri in metri."
+  }
+]

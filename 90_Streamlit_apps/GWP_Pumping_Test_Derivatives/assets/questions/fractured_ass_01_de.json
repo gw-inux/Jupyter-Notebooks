@@ -1,0 +1,46 @@
+[
+  {
+    "question": "Welche Aufgaben haben Klüfte und Gesteinsblöcke im Doppelporositätsmodell? (Alle richtigen Antworten auswählen.)",
+    "options": {
+      "A) Vernetzte Klüfte leiten Wasser zum Brunnen.": true,
+      "B) Die Matrix trägt die regionale Strömung.": false,
+      "C) Die Blöcke können den größten Teil des freisetzbaren Wassers speichern.": true,
+      "D) Beide Bereiche müssen die gleiche hydraulische Leitfähigkeit haben.": false
+    },
+    "success": "✅ Die Klüfte bilden ein zusammenhängendes Fließsystem. Auch eine gering durchlässige Matrix kann große Wassermengen an dieses System abgeben.",
+    "error": "❌ Überlegen Sie, wo das Wasser strömt und wo es gespeichert war. Auch ein langsam entwässernder Block kann viel Wasser speichern."
+  },
+  {
+    "question": "Die Absenkung $s$ steigt linear mit $\\ln t$. Was folgt daraus für $d=ds/d\\ln t$? (Alle richtigen Antworten auswählen.)",
+    "options": {
+      "A) Die Ableitung verdoppelt sich pro Zeitdekade.": false,
+      "B) Die Ableitung ist konstant.": true,
+      "C) Die Ableitung hat die Dimension einer Länge.": true,
+      "D) Die Absenkung nimmt pro Zeitdekade um $d\\ln 10$ zu.": true
+    },
+    "success": "✅ Die Gerade über $\\ln t$ hat die konstante Steigung $d$. Eine Verzehnfachung der Zeit entspricht dem Intervall $\\ln 10$. Die Absenkung wächst daher um $d\\ln 10$.",
+    "error": "❌ Setzen Sie $s=c+d\\ln t$ an. Vergleichen Sie $s(10t)$ mit $s(t)$. Der Logarithmus eines Zeitverhältnisses ist dimensionslos."
+  },
+  {
+    "question": "Das Kluftnetz hat $K=0.01$ m/s und die gesättigte Mächtigkeit $b=10$ m. Wie groß ist die Transmissivität $T$? (Eine richtige Antwort auswählen.)",
+    "options": {
+      "A) 0.001 m²/s": false,
+      "B) 0.01 m²/s": false,
+      "C) 0.1 m²/s": true,
+      "D) 1 m²/s": false
+    },
+    "success": "✅ $T=Kb=0.01\\times10=0.1$ m²/s. Die Integration einer konstanten Durchlässigkeit über die Mächtigkeit ergibt einen zusätzlichen Längenfaktor.",
+    "error": "❌ Prüfen Sie die Einheiten. Wie kombinieren Sie die Durchlässigkeit in m/s und die Mächtigkeit in m, um m²/s zu erhalten?"
+  },
+  {
+    "question": "Welche SI-Einheit hat der spezifische Speicherkoeffizient der Matrix $S_{s,m}$? (Eine richtige Antwort auswählen.)",
+    "options": {
+      "A) m⁻¹": true,
+      "B) s⁻¹": false,
+      "C) 1": false,
+      "D) m/s": false
+    },
+    "success": "✅ Das Produkt $S_m=bS_{s,m}$ ist dimensionslos. Der spezifische Speicherkoeffizient hat daher die Einheit einer inversen Länge.",
+    "error": "❌ Dividieren Sie den dimensionslosen Speicherkoeffizienten $S_m$ durch die gesättigte Mächtigkeit in Metern."
+  }
+]

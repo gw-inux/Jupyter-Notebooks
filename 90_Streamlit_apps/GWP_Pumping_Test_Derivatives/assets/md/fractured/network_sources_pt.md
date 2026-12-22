@@ -1,0 +1,5 @@
+Hekel, U., Englert, A., Gaißer, J., Landig, F., Maier, R., Neukum, C. & Leven, C. (2027). *Pumpversuchsauswertung mittels Diagnostischer Plots – Ein Leitfaden für Praxis und Lehre*. FH-DGGV, minuta final de 30 de setembro de 2025. Seções 2.5.5 (pp. 33–38), 2.6.1–2.6.3, 2.6.5 (pp. 51–56) e 2.7. Os novos esquemas seguem a geometria das figuras 15, 27 e 28 com notação revisada. Os exemplos das figuras 16–18, 29 e 30 foram recalculados. O material didático foi adaptado sob a licença [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Moench, A. F. (1984). [Double-porosity models for a fissured groundwater reservoir with fracture skin](https://doi.org/10.1029/WR020i007p00831). *Water Resources Research*, 20, 831–846. Consulte também a [formulação adimensional e as equações para um poço de raio finito](https://www.aqtesolv.com/moenchf.htm).
+
+Gringarten, A. C. & Witherspoon, P. A. (1972). *A method of analyzing pump test data from fractured aquifers*. Percolation through Fissured Rock, Stuttgart, T3B1–T3B8. Consulte a [formulação de fluxo uniforme](https://www.aqtesolv.com/grinv.htm) para uma fratura vertical.

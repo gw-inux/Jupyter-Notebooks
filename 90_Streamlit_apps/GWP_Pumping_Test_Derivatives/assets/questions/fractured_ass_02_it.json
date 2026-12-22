@@ -1,0 +1,46 @@
+[
+  {
+    "question": "Come cambia il tempo di diffusione nella matrice $\\tau=a^2 S_{s,m}/K_m$ variando un parametro alla volta? (Seleziona TUTTE le risposte corrette.)",
+    "options": {
+      "A) Raddoppiando $K_m$, $\\tau$ raddoppia.": false,
+      "B) Raddoppiando il raggio del blocco $a$, $\\tau$ quadruplica.": true,
+      "C) Dimezzando $a$, $\\tau$ raddoppia.": false,
+      "D) Raddoppiando $S_{s,m}$, $\\tau$ raddoppia.": true
+    },
+    "success": "✅ Il tempo di diffusione è proporzionale al quadrato del raggio e al coefficiente di immagazzinamento specifico. Raddoppiando la conducibilità della matrice, il tempo si dimezza.",
+    "error": "❌ Esamina i fattori di variazione. Il raggio è al quadrato, l’immagazzinamento specifico compare alla prima potenza e la conducibilità è al denominatore."
+  },
+  {
+    "question": "Come agiscono i due effetti skin in una rete di fratture? (Seleziona TUTTE le risposte corrette.)",
+    "options": {
+      "A) Una resistenza sulla superficie del blocco ritarda lo scambio.": true,
+      "B) I blocchi sigillati cedono acqua con un lungo ritardo.": false,
+      "C) Lo skin del pozzo cambia la trasmissività di tutta la rete.": false,
+      "D) A portata in ingresso costante, uno skin costante del pozzo aggiunge un abbassamento costante nel pozzo.": true
+    },
+    "success": "✅ Un rivestimento ostacola lo scambio sulla superficie del blocco. Un blocco isolato non cede acqua. A portata costante, una resistenza fissa al pozzo causa una perdita di carico costante.",
+    "error": "❌ Individua le resistenze sulla superficie del blocco e sul filtro del pozzo. Un ritardo finito e l’isolamento idraulico completo hanno effetti diversi."
+  },
+  {
+    "question": "Qual è il tempo di diffusione nella matrice se $a=0.25$ m, $S_{s,m}=0.01$ m⁻¹ e $K_m=10^{-5}$ m/s? (Seleziona UNA risposta corretta.)",
+    "options": {
+      "A) 6.25 s": false,
+      "B) 25 s": false,
+      "C) 250 s": false,
+      "D) 62.5 s": true
+    },
+    "success": "✅ $\\tau=0.25^2\\times0.01/10^{-5}=62.5$ s. Questa scala temporale da sola non determina l’istante esatto del minimo.",
+    "error": "❌ Usa $\\tau=a^2S_{s,m}/K_m$. Eleva al quadrato il raggio indicato e usa le unità SI per tutti i dati."
+  },
+  {
+    "question": "All’inizio del pompaggio a portata costante quasi tutta l’acqua proviene dalla riserva del pozzo. Quanto vale circa $d/s$ nel pozzo? (Seleziona UNA risposta corretta.)",
+    "options": {
+      "A) 0": false,
+      "B) 1": true,
+      "C) 1/2": false,
+      "D) 2": false
+    },
+    "success": "✅ Per $s\\propto t$ vale $d=t\\,ds/dt=s$. Su assi logaritmici le due curve hanno pendenza unitaria.",
+    "error": "❌ Usa $s=Qt/(\\pi r_c^2)$ e calcola $t\\,ds/dt$. Confronta il risultato con l’abbassamento."
+  }
+]

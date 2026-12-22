@@ -1,0 +1,68 @@
+[
+  {
+    "question": "La derivada alcanza un mínimo y vuelve a subir. ¿Qué interpretaciones son válidas? (Seleccione TODAS las respuestas correctas.)",
+    "options": {
+      "A) El mínimo identifica de forma inequívoca una red de fracturas.": false,
+      "B) El drenaje diferido en un acuífero libre puede producir un mínimo similar.": true,
+      "C) El agua liberada por la matriz puede frenar el descenso.": true,
+      "D) El mínimo por sí solo determina la conductividad de la matriz.": false
+    },
+    "success": "✅ El aporte de la matriz puede frenar el descenso en las fracturas. El drenaje diferido puede generar una curva similar. El tiempo característico depende también del tamaño de los bloques y del almacenamiento.",
+    "error": "❌ ¿Qué procesos aportan agua durante el bombeo? Compare el drenaje diferido con la descarga de la matriz e identifique las tres magnitudes que determinan $\\tau$."
+  },
+  {
+    "question": "¿Qué caracteriza al flujo lineal inicial en el centro de una fractura vertical con entrada uniforme por unidad de longitud y almacenamiento despreciable en el pozo? (Seleccione TODAS las respuestas correctas.)",
+    "options": {
+      "A) El descenso es aproximadamente el doble de su derivada logarítmica.": true,
+      "B) La entrada uniforme impone la misma carga a lo largo de la fractura.": false,
+      "C) La derivada crece como $\\sqrt{t}$.": true,
+      "D) La derivada tiene pendiente unitaria en ejes logarítmicos.": false
+    },
+    "success": "✅ Para $s\\propto\\sqrt{t}$ se obtiene $d=t\\,ds/dt=s/2$. Ambas curvas tienen pendiente $1/2$. La carga puede variar a lo largo de la fractura.",
+    "error": "❌ Derive $s=c\\sqrt{t}$ con respecto a $\\ln t$. Distinga la entrada impuesta por unidad de longitud de la carga resultante a lo largo de la fractura."
+  },
+  {
+    "question": "Con $Q$ y $T$ fijos, ¿qué cambios conservan la curva en el centro de una fractura de flujo uniforme en un acuífero infinito? $L'$ es la semilongitud y $S$ el coeficiente de almacenamiento. (Seleccione TODAS las respuestas correctas.)",
+    "options": {
+      "A) Duplicar $L'$ y dividir $S$ por dos.": false,
+      "B) Duplicar $L'$ y dividir $S$ por cuatro.": true,
+      "C) Dividir $L'$ por dos y duplicar $S$.": false,
+      "D) Dividir $L'$ por dos y cuadruplicar $S$.": true
+    },
+    "success": "✅ En el centro, $L'$ y $S$ intervienen a través de $S(L')^2$. Ambos cambios conservan el producto. Una estimación independiente de la longitud ayuda a acotar el almacenamiento.",
+    "error": "❌ Sustituya los valores en $Tt/[S(L')^2]$. El almacenamiento debe compensar la variación del cuadrado de la longitud."
+  },
+  {
+    "question": "La meseta radial en un acuífero infinito es $d_\\infty=Q/(4\\pi T)$. ¿Qué efecto tiene un único límite rectilíneo a tiempos largos? (Seleccione TODAS las respuestas correctas.)",
+    "options": {
+      "A) Con un límite impermeable, la derivada tiende a $2d_\\infty$.": true,
+      "B) Una barrera reduce a la mitad la transmisividad del acuífero.": false,
+      "C) Con un límite de carga constante, la derivada tiende a cero.": true,
+      "D) Usar $2d_\\infty$ en la fórmula del acuífero infinito da la mitad del valor real de $T$.": true
+    },
+    "success": "✅ El pozo imagen del mismo signo duplica la derivada a tiempos largos. El de signo opuesto la anula. Duplicar $d$ en $T=Q/(4\\pi d)$ reduce la estimación a la mitad.",
+    "error": "❌ Considere el signo del pozo imagen en cada caso. Las propiedades del medio se mantienen aunque el límite cambie la meseta de la derivada."
+  },
+  {
+    "question": "A está en la dirección de la fractura y B en la perpendicular. Ambos distan $r=0.2L'$ del centro. Con entrada uniforme, ¿dónde es mayor el descenso inicial? (Seleccione UNA respuesta correcta.)",
+    "options": {
+      "A) En A": true,
+      "B) En B": false,
+      "C) Es igual en ambos puntos": false,
+      "D) Depende del caudal de bombeo.": false
+    },
+    "success": "✅ A está en la fractura. El cambio de presión alcanza B por difusión en el acuífero circundante. Las respuestas iniciales son distintas.",
+    "error": "❌ Dibuje el segmento desde $-L'$ hasta $L'$. Compare las distancias mínimas de ambos puntos al segmento."
+  },
+  {
+    "question": "Con $Q=2$ L/s, la meseta radial es de 1,59 mm antes de que una barrera la duplique. ¿Cuál es la transmisividad de la red? (Seleccione UNA respuesta correcta.)",
+    "options": {
+      "A) 0.05 m²/s": false,
+      "B) 0.2 m²/s": false,
+      "C) 0.1 m²/s": true,
+      "D) 1 m²/s": false
+    },
+    "success": "✅ $T=0.002/(4\\pi\\times0.00159)\\approx0.10$ m²/s. La segunda meseta incluye el efecto de la barrera.",
+    "error": "❌ Use $d=Q/(4\\pi T)$ antes de que el límite influya en el flujo. Convierta los litros a metros cúbicos y los milímetros a metros."
+  }
+]

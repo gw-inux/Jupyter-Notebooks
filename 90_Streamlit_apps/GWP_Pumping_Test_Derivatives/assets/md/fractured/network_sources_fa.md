@@ -1,0 +1,5 @@
+Hekel, U., Englert, A., Gaißer, J., Landig, F., Maier, R., Neukum, C. & Leven, C. (2027). *Pumpversuchsauswertung mittels Diagnostischer Plots – Ein Leitfaden für Praxis und Lehre*. FH-DGGV. انتشار برای سال 2027 برنامه‌ریزی شده است؛ نسخه استفاده‌شده، پیش‌نویس نهایی مورخ 30 سپتامبر 2025 است. بخش‌های 2.5.5 (ص. 33–38)، 2.6.1–2.6.3، 2.6.5 (ص. 51–56) و 2.7. شمای جدید با نمادگذاری بازبینی‌شده از هندسه شکل‌های 15، 27 و 28 پیروی می‌کند. مثال‌های شکل‌های 16–18، 29 و 30 دوباره محاسبه شده‌اند. این محتوای آموزشی بر اساس مجوز [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) اقتباس شده است.
+
+Moench, A. F. (1984). [Double-porosity models for a fissured groundwater reservoir with fracture skin](https://doi.org/10.1029/WR020i007p00831). *Water Resources Research*, 20, 831–846. همچنین [فرمول‌بندی بی‌بُعد و معادلات چاه با شعاع محدود](https://www.aqtesolv.com/moenchf.htm) را ببینید.
+
+Gringarten, A. C. & Witherspoon, P. A. (1972). *A method of analyzing pump test data from fractured aquifers*. Percolation through Fissured Rock, Stuttgart, T3B1–T3B8. برای شکاف قائم، [فرمول‌بندی شار یکنواخت](https://www.aqtesolv.com/grinv.htm) را ببینید.

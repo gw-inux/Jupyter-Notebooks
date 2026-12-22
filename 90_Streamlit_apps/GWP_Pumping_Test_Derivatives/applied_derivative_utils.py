@@ -19,6 +19,7 @@ from scipy.optimize import least_squares
 from scipy.signal import savgol_filter
 
 from inner_boundary_utils import pumping_well_response
+from fractured_aquifer import NETWORK, VERTICAL, fracture_response, min_boundary_distance
 
 try:
     from neuman_derivative import neuman_response
@@ -419,6 +420,9 @@ def solution_response(
     Neuman's beta contains ``r²``.
     """
     name = str(solution).strip().lower()
+    if solution in (NETWORK, VERTICAL):
+        return _fracture_model(solution, "No boundary", time, Q, r, params,
+                               "Between pumping well and boundary")
     if name == "theis":
         return theis_response(time, Q, params["T"], params["S"], r)
     if name in {"hantush-jacob", "hantush", "hantush jacob"}:
@@ -436,6 +440,22 @@ def solution_response(
     raise ValueError(f"Unknown underlying solution: {solution}")
 
 
+def _fracture_model(solution, boundary, time, Q, r, params, position, inner="none"):
+    name = boundary.strip().lower()
+    if name in {"none", "no boundary", "infinite", "infinite aquifer"}:
+        sign = 0
+    elif name in {"specified-head boundary", "specified-head", "specified head", "recharge", "constant-head"}:
+        sign = -1
+    elif name in {"no-flow boundary", "no-flow", "no flow", "barrier"}:
+        sign = 1
+    else:
+        raise ValueError(f"Unknown boundary type: {boundary}")
+    if sign and ("D" not in params or not np.isfinite(params["D"]) or params["D"] <= 0):
+        raise ValueError("A positive boundary distance D is required.")
+    ri = image_well_distance(params["D"], r, position) if sign else None
+    return fracture_response(solution, time, Q, r, params, position, inner, ri, sign)
+
+
 def combined_model_response(
     solution: str,
     boundary: str,
@@ -446,7 +466,7 @@ def combined_model_response(
     *,
     observation_position: str = "Between pumping well and boundary",
 ):
-    """Combine Theis, Hantush-Jacob, or Neuman with one straight boundary.
+    """Combine one aquifer model with a single straight boundary.
 
     The lateral boundary is represented by an image well.  This superposition
     is exact for the linear Theis and Hantush-Jacob formulations.  For Neuman,
@@ -456,6 +476,8 @@ def combined_model_response(
     same physical vertical anisotropy is retained.
     """
     boundary_name = str(boundary).strip().lower()
+    if solution in (NETWORK, VERTICAL):
+        return _fracture_model(solution, boundary, time, Q, r, params, observation_position)
     base_s, base_d = solution_response(solution, time, Q, r, params)
 
     if boundary_name in {"none", "no boundary", "infinite", "infinite aquifer"}:
@@ -520,6 +542,8 @@ def conceptual_model_response(
     pumping-well data. In that case ``r`` is the effective screen radius and
     ``observation_position`` must be ``'At pumping well'``.
 
+    The fracture-network model can include known source-well dimensions
+    at an observer. The vertical segment is a separate inner condition.
     Theis and Hantush-Jacob wellbore storage are solved with the finite-radius
     Laplace-space well solution. Skin is the conventional steady-state head loss.
     For Neuman delayed yield, a bounded confined-elastic finite-well composite
@@ -528,6 +552,8 @@ def conceptual_model_response(
     rather than an exact finite-diameter Neuman solution.
     """
     inner = _normalize_inner_effects(inner_effects)
+    if solution in (NETWORK, VERTICAL):
+        return _fracture_model(solution, boundary, time, Q, r, params, observation_position, inner)
     if inner == "none":
         return combined_model_response(
             solution, boundary, time, Q, r, params,
@@ -640,6 +666,8 @@ def model_response(
 ):
     """Backward-compatible model dispatcher used by the first app version."""
     model_lower = str(model).lower()
+    if model in (NETWORK, VERTICAL):
+        return combined_model_response(model, "No boundary", time, Q, r, params, observation_position=observation_position)
     if model_lower == "theis":
         return combined_model_response("Theis", "No boundary", time, Q, r, params, observation_position=observation_position)
     if model_lower == "hantush-jacob":
@@ -755,7 +783,12 @@ def default_conceptual_initial(
     solution_name = str(solution).strip().lower()
     boundary_name = str(boundary).strip().lower()
 
-    if solution_name == "theis":
+    if solution == NETWORK:
+        initial = dict(T=T0 if T_hint else 0.1, S_fr=1e-5, S_m=0.1, tau=62.5,
+                       f_skin=10., sphere=1., rw_src=0., rc_src=0., skin_src=0.)
+    elif solution == VERTICAL:
+        initial = dict(T=T0 if T_hint else 0.01, S=1e-3, L=5., theta=0.)
+    elif solution_name == "theis":
         initial = {"T": T0, "S": 1e-3}
     elif solution_name in {"hantush-jacob", "hantush", "hantush jacob"}:
         initial = {"T": T0, "S": 1e-3, "B": max(10.0 * float(r), 100.0)}
@@ -785,7 +818,15 @@ def _conceptual_bounds(
     solution_name = str(solution).strip().lower()
     boundary_name = str(boundary).strip().lower()
 
-    if solution_name == "theis":
+    if solution == NETWORK:
+        names = ["T", "S_fr", "S_m", "tau"]
+        lo = [1e-8, 1e-10, 1e-7, 1e-5]
+        hi = [1., 1e-1, 1., 1e10]
+    elif solution == VERTICAL:
+        names = ["T", "S"]
+        lo = [1e-8, 1e-8]
+        hi = [1., 0.5]
+    elif solution_name == "theis":
         names = ["T", "S"]
         lo = [1e-8, 1e-8]
         hi = [1e-1, 5e-1]
@@ -837,6 +878,10 @@ def _encode_initial(
     names, lo, hi = _conceptual_bounds(
         solution, boundary, r, observation_position, inner_effects
     )
+    if "D" in names and solution in (NETWORK, VERTICAL):
+        lo[names.index("D")] = min_boundary_distance(solution, r, observation_position, initial)
+        if lo[names.index("D")] >= 1e6:
+            raise ValueError("Geometry exceeds the supported boundary distance.")
     x0, lower, upper = [], [], []
     for i, name in enumerate(names):
         value = float(np.clip(initial[name], lo[i] + 1e-12, hi[i] - 1e-12))
@@ -905,8 +950,20 @@ def fit_conceptual_model(
     weights /= np.mean(weights)
     solution_lower = str(solution).strip().lower()
 
+    # Only independently adjustable quantities belong in the fit and AICc.
+    # In particular, L and S cannot be resolved separately at the midpoint.
+    fixed = {k: v for k, v in defaults.items() if k not in names}
+    fracture = solution in (NETWORK, VERTICAL)
+    if fracture:
+        if len(t) <= len(names) + 1 or len(t) < 8 or not np.any(s > 0):
+            raise ValueError("Use a broader fit interval with more positive drawdown observations.")
+        # Validate fixed geometry before the optimizer can hide an error.
+        conceptual_model_response(solution, boundary, t[:1], Q, r,
+                                  {**fixed, **_decode_conceptual(names, x0)},
+                                  observation_position=observation_position, inner_effects=inner_effects)
+
     def residual(x):
-        params = _decode_conceptual(names, x)
+        params = {**fixed, **_decode_conceptual(names, x)}
         if solution_lower in {"neuman delayed yield", "neuman", "neumann"}:
             if params["S_y"] <= 5.0 * params["S_a"]:
                 return np.full_like(s, 25.0)
@@ -951,11 +1008,12 @@ def fit_conceptual_model(
         bounds=(lower, upper),
         max_nfev=int(max_nfev),
         method="trf",
+        diff_step=1e-5 if solution == NETWORK else None,
         xtol=3e-6,
         ftol=3e-6,
         gtol=3e-6,
     )
-    params = _decode_conceptual(names, result.x)
+    params = {**_decode_conceptual(names, result.x), **fixed}
     pred, derivative = conceptual_model_response(
         solution,
         boundary,
@@ -969,7 +1027,7 @@ def fit_conceptual_model(
     raw_res = pred - s
     rss = float(np.sum(raw_res**2))
     n = len(s)
-    k = len(params)
+    k = len(names)
     rmse = float(np.sqrt(np.mean(raw_res**2)))
     mae = float(np.mean(np.abs(raw_res)))
     if rss <= 0:
@@ -978,7 +1036,19 @@ def fit_conceptual_model(
         aic = n * math.log(rss / n) + 2 * k
     aicc = aic + (2 * k * (k + 1) / (n - k - 1)) if n > k + 1 and np.isfinite(aic) else aic
 
+    fit_notes = []
+    if fracture:
+        if not result.success:
+            fit_notes.append("Optimizer stopped before convergence. Treat this as a trial curve.")
+        if np.any(np.minimum(result.x - lower, upper - result.x) < 1e-4):
+            fit_notes.append("A fitted parameter is at a search limit.")
+        if np.linalg.cond(result.jac) > 1e5:
+            fit_notes.append("Weakly resolved parameters. Check sensitivity to the starting values and fit interval.")
+        if np.any(pred < 0):
+            fit_notes.append("Negative modeled drawdown in the fit interval. Reconsider the assumed well skin.")
     return {
+        "free_parameters": names,
+        "fit_notes": fit_notes,
         "model": f"{solution} + {boundary}",
         "solution": solution,
         "boundary": boundary,
@@ -1012,6 +1082,8 @@ def fit_model(
     """Backward-compatible wrapper for the original five candidate labels."""
     model_lower = str(model).lower()
     mapping = {
+        NETWORK.lower(): (NETWORK, "No boundary"),
+        VERTICAL.lower(): (VERTICAL, "No boundary"),
         "theis": ("Theis", "No boundary"),
         "hantush-jacob": ("Hantush-Jacob", "No boundary"),
         "specified-head boundary": ("Theis", "Specified-head boundary"),
@@ -1041,7 +1113,19 @@ def format_parameter_summary(params: Dict[str, float]) -> str:
     for key, value in params.items():
         if key in {"T"}:
             pieces.append(f"{key}={value:.3g} m²/s")
-        elif key in {"B", "D", "rc"}:
+        elif key == "sphere":
+            pieces.append("spherical blocks" if value else "slab blocks")
+        elif key in {"rw_src", "rc_src", "skin_src"} and not params.get("rw_src"):
+            continue
+        elif key == "L":
+            pieces.append(f"L′={value:.4g} m")
+        elif key == "f_skin":
+            pieces.append(f"fracture skin={value:.4g}")
+        elif key == "tau":
+            pieces.append(f"τ={value:.4g} s")
+        elif key == "theta":
+            pieces.append(f"θ={value:.4g}°")
+        elif key in {"B", "D", "rc", "rw_src", "rc_src"}:
             pieces.append(f"{key}={value:.3g} m")
         elif key == "skin":
             pieces.append(f"SF={value:.3g}")

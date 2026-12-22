@@ -6,7 +6,9 @@ import matplotlib.pyplot as plt
 import streamlit as st
 from pathlib import Path
 
-from GWP_Pumping_Test_Derivatives_utils import load_css
+from lesson_ui import topic_tabs
+from fracture_text import labels_for
+tr = labels_for(st.session_state.get("language", "en"), "boundary_ui")
 from applied_derivative_utils import theis_response
 from inner_boundary_utils import pumping_well_response, theis_skin_response
 
@@ -30,7 +32,7 @@ APP_ROOT = Path("90_Streamlit_apps/GWP_Pumping_Test_Derivatives")
 if not APP_ROOT.exists():
     APP_ROOT = Path.cwd()
 CSS_DIR = APP_ROOT / "assets" / "css"
-load_css(CSS_DIR, "segment_control_Theis_Deriv_Ini.css")
+
 
 
 # -----------------------------------------------------------------------------
@@ -138,7 +140,7 @@ st.header(
 
 st.markdown(
     """
-**Inner boundaries** are effects created by the pumping well itself. This section focuses on the two effects emphasized in the diagnostic-plot report: **wellbore storage** and **well skin**. Both primarily affect the early-time response measured in the pumping well, whereas the infinite-acting radial-flow plateau remains the key phase for estimating transmissivity.
+**Inner boundaries** are effects created by the pumping well itself. The three topics explore **wellbore storage** and **well skin**. The vertical-fracture investigation is located in **Aquifer Types → Fractured Aquifer**. Storage and skin primarily affect the early-time response measured in the pumping well, whereas the infinite-acting radial-flow plateau remains the key phase for estimating transmissivity.
 """
 )
 
@@ -166,6 +168,16 @@ with st.expander(":orange[**Show/Hide the initial assessment**]"):
 
 st.subheader("Explore :orange[inner-boundary effects] in diagnostic plots", divider="orange")
 
+active_tab = topic_tabs(
+    "Select topic",
+    options=[
+        "01: Storage and skin",
+        "02: Vary wellbore storage",
+        "03: Vary skin factor",
+    ],
+    default="01: Storage and skin",
+    key="ib_active_topic", color="orange", format_func=tr,
+)
 with st.expander(":orange[**General hydraulic setup**]", expanded=True):
     c1, c2, c3 = st.columns(3)
     with c1:
@@ -187,21 +199,6 @@ with st.expander(":orange[**General hydraulic setup**]", expanded=True):
     st.caption(
         "The defaults Q = 2 L/s, T = 0.01 m²/s and S = 0.001 reproduce the hydraulic setup used for the well-storage and skin examples in the report."
     )
-
-active_tab = st.segmented_control(
-    "Select topic",
-    options=[
-        "01: Storage and skin",
-        "02: Vary wellbore storage",
-        "03: Vary skin factor",
-    ],
-    default="01: Storage and skin",
-    label_visibility="collapsed",
-    key="ib_active_topic",
-)
-if active_tab is None:
-    st.info("Please select one topic to continue.")
-    st.stop()
 
 
 @st.fragment
@@ -394,7 +391,7 @@ elif active_tab.startswith("03"):
 with st.expander("**Click here for references**"):
     st.markdown(
         """
-- Hekel, U. et al. (2025): *Pumpversuchsauswertung mittels Diagnostischer Plots – Ein Leitfaden für Praxis und Lehre*, Sections 2.6.1–2.6.3.
+- Hekel, U. et al. (2027): *Pumpversuchsauswertung mittels Diagnostischer Plots – Ein Leitfaden für Praxis und Lehre*, Sections 2.6.1–2.6.3.
 - Papadopulos, I. S. & Cooper, H. H. (1967): Drawdown in a well of large diameter. *Water Resources Research*, 3(1), 241–244.
 - Agarwal, R. G., Al-Hussainy, R. & Ramey, H. J. Jr. (1970): An investigation of wellbore storage and skin effect in unsteady liquid flow: I. Analytical treatment. *Society of Petroleum Engineers Journal*, 10(3), 279–290.
 - Bourdet, D. et al. (1989): Use of pressure derivative in well-test interpretation. *SPE Formation Evaluation*, 4(2), 293–302.

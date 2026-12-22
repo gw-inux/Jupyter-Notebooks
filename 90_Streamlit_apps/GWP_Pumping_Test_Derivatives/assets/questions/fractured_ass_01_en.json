@@ -1,0 +1,46 @@
+[
+  {
+    "question": "What roles do fractures and rock blocks play in the dual-porosity model? (Select ALL correct answers.)",
+    "options": {
+      "A) Connected fractures carry flow to the well.": true,
+      "B) The matrix carries the regional flow.": false,
+      "C) The blocks can store most of the releasable water.": true,
+      "D) The two domains must have equal hydraulic conductivity.": false
+    },
+    "success": "✅ The fractures form a connected flow network. A less conductive matrix can release a large volume of water into it.",
+    "error": "❌ Ask where the water travels and where it was stored. A block can hold considerable water even if it drains slowly."
+  },
+  {
+    "question": "Drawdown $s$ grows linearly with $\\ln t$. What follows for $d=ds/d\\ln t$? (Select ALL correct answers.)",
+    "options": {
+      "A) The derivative doubles every decade.": false,
+      "B) The derivative is constant.": true,
+      "C) The derivative has units of length.": true,
+      "D) Drawdown increases by $d\\ln 10$ per decade.": true
+    },
+    "success": "✅ A straight line against $\\ln t$ has constant slope $d$. A tenfold increase in time spans $\\ln 10$, so the drawdown increment is $d\\ln 10$.",
+    "error": "❌ Try $s=c+d\\ln t$. Compare $s(10t)$ with $s(t)$ and recall that the logarithm of a time ratio is dimensionless."
+  },
+  {
+    "question": "A network has $K=0.01$ m/s and saturated thickness $b=10$ m. What is its transmissivity $T$? (Select ONE correct answer.)",
+    "options": {
+      "A) 0.001 m²/s": false,
+      "B) 0.01 m²/s": false,
+      "C) 0.1 m²/s": true,
+      "D) 1 m²/s": false
+    },
+    "success": "✅ $T=Kb=0.01\\times10=0.1$ m²/s. Integrating a uniform conductivity over the thickness adds a factor of length.",
+    "error": "❌ Check the units. Combine a conductivity in m/s and a thickness in m to obtain m²/s."
+  },
+  {
+    "question": "Which SI unit applies to matrix specific storage $S_{s,m}$? (Select ONE correct answer.)",
+    "options": {
+      "A) m⁻¹": true,
+      "B) s⁻¹": false,
+      "C) 1": false,
+      "D) m/s": false
+    },
+    "success": "✅ The product $S_m=bS_{s,m}$ is dimensionless. Specific storage therefore has units of inverse length.",
+    "error": "❌ Start with dimensionless storativity $S_m$ and divide by saturated thickness in metres."
+  }
+]

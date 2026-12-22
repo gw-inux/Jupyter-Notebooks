@@ -70,7 +70,7 @@ st.subheader('About the Developers', divider = 'green')
     
 left_co2, cent_co2 = st.columns((20,60))
 with left_co2:
-    st.image('90_Streamlit_apps/GWP_Boundary_Conditions/assets/images/thomasreimann.png')
+    st.image('90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/images/thomasreimann.png')
 with cent_co2:
     st.markdown(
         """
@@ -83,7 +83,7 @@ with cent_co2:
     )
 left_co3, cent_co3 = st.columns((20,60))
 with left_co3:
-    st.image('90_Streamlit_apps/GWP_Boundary_Conditions/assets/images/eileen.poeter.jpg')
+    st.image('90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/images/eileen.poeter.jpg')
 with cent_co3:
     st.markdown(
         """

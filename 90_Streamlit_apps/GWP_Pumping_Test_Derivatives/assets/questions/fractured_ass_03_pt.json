@@ -1,0 +1,68 @@
+[
+  {
+    "question": "A derivada atinge um mínimo e volta a subir. Que interpretações são válidas? (Selecione TODAS as respostas corretas.)",
+    "options": {
+      "A) O mínimo identifica de forma inequívoca uma rede de fraturas.": false,
+      "B) A drenagem retardada em um aquífero livre pode gerar um mínimo semelhante.": true,
+      "C) A água liberada pela matriz pode desacelerar o rebaixamento.": true,
+      "D) O mínimo por si só determina a condutividade da matriz.": false
+    },
+    "success": "✅ A água da matriz pode desacelerar o rebaixamento nas fraturas. A drenagem retardada pode gerar uma curva semelhante. A escala de tempo também depende do tamanho dos blocos e do armazenamento.",
+    "error": "❌ Que processos fornecem água durante o bombeamento? Compare a drenagem retardada com a liberação de água pela matriz e identifique as três grandezas que determinam $\\tau$."
+  },
+  {
+    "question": "O que caracteriza o fluxo linear inicial no centro de uma fratura vertical com entrada uniforme por unidade de comprimento e armazenamento desprezível no poço? (Selecione TODAS as respostas corretas.)",
+    "options": {
+      "A) O rebaixamento é cerca do dobro da sua derivada logarítmica.": true,
+      "B) A entrada uniforme impõe a mesma carga ao longo da fratura.": false,
+      "C) A derivada cresce como $\\sqrt{t}$.": true,
+      "D) A derivada tem inclinação unitária em eixos logarítmicos.": false
+    },
+    "success": "✅ Para $s\\propto\\sqrt{t}$, obtém-se $d=t\\,ds/dt=s/2$. As duas curvas têm inclinação $1/2$. A carga pode variar ao longo da fratura.",
+    "error": "❌ Derive $s=c\\sqrt{t}$ em relação a $\\ln t$. Distinga a entrada imposta por unidade de comprimento da carga resultante ao longo da fratura."
+  },
+  {
+    "question": "Com $Q$ e $T$ fixos, que mudanças preservam a curva no centro de uma fratura de fluxo uniforme em um aquífero infinito? $L'$ é o semicomprimento e $S$ o coeficiente de armazenamento. (Selecione TODAS as respostas corretas.)",
+    "options": {
+      "A) Dobrar $L'$ e dividir $S$ por dois.": false,
+      "B) Dobrar $L'$ e dividir $S$ por quatro.": true,
+      "C) Dividir $L'$ por dois e dobrar $S$.": false,
+      "D) Dividir $L'$ por dois e quadruplicar $S$.": true
+    },
+    "success": "✅ No centro, $L'$ e $S$ entram por meio de $S(L')^2$. As duas mudanças preservam esse produto. Uma estimativa independente do comprimento ajuda a restringir o armazenamento.",
+    "error": "❌ Substitua os valores em $Tt/[S(L')^2]$. O armazenamento deve compensar a variação do quadrado do comprimento."
+  },
+  {
+    "question": "O patamar radial em um aquífero infinito é $d_\\infty=Q/(4\\pi T)$. Qual é o efeito de um único limite retilíneo em tempos longos? (Selecione TODAS as respostas corretas.)",
+    "options": {
+      "A) Com um limite impermeável, a derivada tende a $2d_\\infty$.": true,
+      "B) Uma barreira reduz a transmissividade do aquífero à metade.": false,
+      "C) Com um limite de carga constante, a derivada tende a zero.": true,
+      "D) Usar $2d_\\infty$ na fórmula do aquífero infinito fornece metade do valor real de $T$.": true
+    },
+    "success": "✅ Um poço imagem de mesmo sinal dobra a derivada em tempos longos. Um de sinal oposto a anula. Dobrar $d$ em $T=Q/(4\\pi d)$ reduz a estimativa à metade.",
+    "error": "❌ Considere o sinal do poço imagem em cada caso. As propriedades do meio permanecem constantes mesmo quando o limite modifica o patamar."
+  },
+  {
+    "question": "A está na direção da fratura e B na perpendicular. Ambos estão à distância $r=0.2L'$ do centro. Com entrada uniforme, onde o rebaixamento inicial é maior? (Selecione UMA resposta correta.)",
+    "options": {
+      "A) Em A": true,
+      "B) Em B": false,
+      "C) É igual nos dois pontos": false,
+      "D) Depende da vazão de bombeamento.": false
+    },
+    "success": "✅ A está na fratura. A mudança de pressão chega a B por difusão no aquífero ao redor. Por isso, as respostas iniciais são diferentes.",
+    "error": "❌ Trace o segmento de $-L'$ a $L'$. Compare as distâncias mínimas de cada ponto ao segmento."
+  },
+  {
+    "question": "Com $Q=2$ L/s, o patamar radial é de 1,59 mm antes de dobrar devido a uma barreira. Qual é a transmissividade da rede? (Selecione UMA resposta correta.)",
+    "options": {
+      "A) 0.05 m²/s": false,
+      "B) 0.2 m²/s": false,
+      "C) 0.1 m²/s": true,
+      "D) 1 m²/s": false
+    },
+    "success": "✅ $T=0.002/(4\\pi\\times0.00159)\\approx0.10$ m²/s. O segundo patamar inclui o efeito da barreira.",
+    "error": "❌ Use $d=Q/(4\\pi T)$ antes que o limite afete o fluxo. Converta litros em metros cúbicos e milímetros em metros."
+  }
+]

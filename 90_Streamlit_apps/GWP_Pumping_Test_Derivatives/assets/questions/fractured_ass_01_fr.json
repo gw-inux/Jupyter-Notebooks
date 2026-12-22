@@ -1,0 +1,46 @@
+[
+  {
+    "question": "Quel rôle jouent les fractures et les blocs rocheux dans le modèle à double porosité ? (Cochez TOUTES les bonnes réponses.)",
+    "options": {
+      "A) Les fractures connectées conduisent l’eau vers le puits.": true,
+      "B) La matrice assure l’écoulement régional.": false,
+      "C) Les blocs peuvent stocker l’essentiel de l’eau mobilisable.": true,
+      "D) Les deux domaines doivent avoir la même conductivité hydraulique.": false
+    },
+    "success": "✅ Les fractures forment un réseau d’écoulement connecté. Une matrice moins conductrice peut fournir un grand volume d’eau à ce réseau.",
+    "error": "❌ Où l’eau circule-t-elle et où était-elle stockée ? Un bloc peut contenir beaucoup d’eau tout en la libérant lentement."
+  },
+  {
+    "question": "Le rabattement $s$ croît linéairement avec $\\ln t$. Qu’en déduit-on pour $d=ds/d\\ln t$ ? (Cochez TOUTES les bonnes réponses.)",
+    "options": {
+      "A) La dérivée double à chaque cycle logarithmique décimal.": false,
+      "B) La dérivée est constante.": true,
+      "C) La dérivée a la dimension d’une longueur.": true,
+      "D) Quand le temps est multiplié par dix, le rabattement augmente de $d\\ln 10$.": true
+    },
+    "success": "✅ La droite en fonction de $\\ln t$ a une pente constante $d$. De $t$ à $10t$, la variation de $\\ln t$ vaut $\\ln 10$ et celle du rabattement vaut $d\\ln 10$.",
+    "error": "❌ Utilisez $s=c+d\\ln t$. Comparez $s(10t)$ et $s(t)$. Le logarithme d’un rapport de temps est sans dimension."
+  },
+  {
+    "question": "Le réseau a une conductivité $K=0.01$ m/s et une épaisseur saturée $b=10$ m. Que vaut sa transmissivité $T$ ? (Cochez UNE seule bonne réponse.)",
+    "options": {
+      "A) 0.001 m²/s": false,
+      "B) 0.01 m²/s": false,
+      "C) 0.1 m²/s": true,
+      "D) 1 m²/s": false
+    },
+    "success": "✅ $T=Kb=0.01\\times10=0.1$ m²/s. L’intégration d’une conductivité uniforme sur l’épaisseur ajoute un facteur de longueur.",
+    "error": "❌ Vérifiez les unités. Comment combiner la conductivité en m/s et l’épaisseur en m pour obtenir des m²/s ?"
+  },
+  {
+    "question": "Quelle est l’unité SI du coefficient d’emmagasinement spécifique de la matrice $S_{s,m}$ ? (Cochez UNE seule bonne réponse.)",
+    "options": {
+      "A) m⁻¹": true,
+      "B) s⁻¹": false,
+      "C) 1": false,
+      "D) m/s": false
+    },
+    "success": "✅ Le produit $S_m=bS_{s,m}$ est sans dimension. L’emmagasinement spécifique a donc la dimension de l’inverse d’une longueur.",
+    "error": "❌ Divisez le coefficient d’emmagasinement sans dimension $S_m$ par l’épaisseur saturée en mètres."
+  }
+]

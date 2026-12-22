@@ -7,4 +7,4 @@ This dataset originates from a pumping test conducted at another location within
 - What does this suggest about the hydraulic setting of the pumping well?
 - Could boundaries or nearby surface-water features influence the response?
 
-Develop a conceptual explanation for the observed behavior before revealing the insights provided below.
+Develop a conceptual explanation for the observed behavior and justify it using the derivative.

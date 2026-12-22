@@ -1,0 +1,93 @@
+{
+  "01: Storage and skin": {
+    "de": "01: Speicherung und Skin",
+    "it": "01: Immagazzinamento e skin",
+    "es": "01: Almacenamiento y piel",
+    "pt": "01: Armazenamento e pele",
+    "fr": "01: Stockage et peau",
+    "zh": "01: 井储与表皮效应",
+    "hi": "01: भंडारण और स्किन",
+    "ar": "01: التخزين والسكين",
+    "ur": "01: ذخیرہ اور سکن",
+    "ru": "01: Ёмкость и скин",
+    "fa": "01: ذخیره و اسکین"
+  },
+  "02: Vary wellbore storage": {
+    "de": "02: Brunnenspeicherung variieren",
+    "it": "02: Variare lo stoccaggio nel pozzo",
+    "es": "02: Variar almacenamiento del pozo",
+    "pt": "02: Variar armazenamento do poço",
+    "fr": "02: Varier le stockage du puits",
+    "zh": "02: 改变井筒储水",
+    "hi": "02: कुएँ का भंडारण बदलें",
+    "ar": "02: تغيير تخزين البئر",
+    "ur": "02: کنویں کا ذخیرہ بدلیں",
+    "ru": "02: Изменение ёмкости скважины",
+    "fa": "02: تغییر ذخیره چاه"
+  },
+  "03: Vary skin factor": {
+    "de": "03: Skin-Faktor variieren",
+    "it": "03: Variare il fattore skin",
+    "es": "03: Variar factor de piel",
+    "pt": "03: Variar fator de pele",
+    "fr": "03: Varier le facteur de peau",
+    "zh": "03: 改变表皮系数",
+    "hi": "03: स्किन गुणांक बदलें",
+    "ar": "03: تغيير معامل السكين",
+    "ur": "03: سکن عامل بدلیں",
+    "ru": "03: Изменение скин-фактора",
+    "fa": "03: تغییر ضریب اسکین"
+  },
+  "01: Single boundary": {
+    "de": "01: Einzelne Randbedingung",
+    "it": "01: Un solo limite",
+    "es": "01: Un solo límite",
+    "pt": "01: Um único limite",
+    "fr": "01: Une seule limite",
+    "zh": "01: 单一边界",
+    "hi": "01: एकल सीमा",
+    "ar": "01: حد واحد",
+    "ur": "01: ایک حد",
+    "ru": "01: Одна граница",
+    "fa": "01: یک مرز"
+  },
+  "02: Distance to no-flow boundary": {
+    "de": "02: Abstand zum undurchlässigen Rand",
+    "it": "02: Distanza dal limite impermeabile",
+    "es": "02: Distancia al límite impermeable",
+    "pt": "02: Distância ao limite impermeável",
+    "fr": "02: Distance à la limite étanche",
+    "zh": "02: 隔水边界距离",
+    "hi": "02: अप्रवाही सीमा की दूरी",
+    "ar": "02: المسافة إلى حد عديم التدفق",
+    "ur": "02: بے بہاؤ حد کا فاصلہ",
+    "ru": "02: Расстояние до непроницаемой границы",
+    "fa": "02: فاصله تا مرز بدون جریان"
+  },
+  "03: Distance to specified-head boundary": {
+    "de": "03: Abstand zum Festpotenzialrand",
+    "it": "03: Distanza dal limite a carico imposto",
+    "es": "03: Distancia al límite de carga fija",
+    "pt": "03: Distância ao limite de carga fixa",
+    "fr": "03: Distance à la limite à charge imposée",
+    "zh": "03: 定水头边界距离",
+    "hi": "03: निर्धारित हेड सीमा की दूरी",
+    "ar": "03: المسافة إلى حد بمنسوب محدد",
+    "ur": "03: متعین ہیڈ کی حد کا فاصلہ",
+    "ru": "03: Расстояние до границы напора",
+    "fa": "03: فاصله تا مرز با هد مشخص"
+  },
+  "04: Underlying aquifer solution": {
+    "de": "04: Grundwasserleitermodell",
+    "it": "04: Soluzione dell’acquifero",
+    "es": "04: Solución del acuífero",
+    "pt": "04: Solução do aquífero",
+    "fr": "04: Solution de l’aquifère",
+    "zh": "04: 基础含水层解",
+    "hi": "04: आधारभूत जलभृत समाधान",
+    "ar": "04: حل الخزان الأساسي",
+    "ur": "04: بنیادی آبی تہہ کا حل",
+    "ru": "04: Базовая модель пласта",
+    "fa": "04: حل پایه آبخوان"
+  }
+}

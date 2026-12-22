@@ -1,0 +1,68 @@
+[
+  {
+    "question": "La dérivée passe par un minimum puis remonte. Quelles interprétations sont justifiées ? (Cochez TOUTES les bonnes réponses.)",
+    "options": {
+      "A) Le minimum identifie sans ambiguïté un réseau de fractures.": false,
+      "B) Le drainage retardé dans une nappe libre peut produire un minimum similaire.": true,
+      "C) L’eau fournie par la matrice peut ralentir le rabattement.": true,
+      "D) Le minimum suffit à déterminer la conductivité de la matrice.": false
+    },
+    "success": "✅ L’apport d’eau de la matrice peut ralentir le rabattement dans les fractures. Le drainage retardé peut produire une courbe similaire. L’échelle de temps dépend aussi de la taille des blocs et de l’emmagasinement.",
+    "error": "❌ Quels processus fournissent de l’eau en cours de pompage ? Comparez le drainage retardé à la vidange des blocs et identifiez les trois grandeurs qui déterminent $\\tau$."
+  },
+  {
+    "question": "Quelles sont les caractéristiques de l’écoulement linéaire initial au centre d’une fracture verticale, avec un apport uniforme par unité de longueur et un stockage négligeable dans le puits ? (Cochez TOUTES les bonnes réponses.)",
+    "options": {
+      "A) Le rabattement vaut environ deux fois sa dérivée logarithmique.": true,
+      "B) L’apport uniforme impose la même charge le long de la fracture.": false,
+      "C) La dérivée croît comme $\\sqrt{t}$.": true,
+      "D) La dérivée a une pente de un en coordonnées logarithmiques.": false
+    },
+    "success": "✅ Pour $s\\propto\\sqrt{t}$, on obtient $d=t\\,ds/dt=s/2$. Les deux courbes ont une pente de $1/2$. La charge peut varier le long de la fracture.",
+    "error": "❌ Dérivez $s=c\\sqrt{t}$ par rapport à $\\ln t$. Distinguez l’apport imposé par unité de longueur de la charge qui en résulte le long de la fracture."
+  },
+  {
+    "question": "À $Q$ et $T$ fixés, quels changements préservent la courbe au centre d’une fracture à flux uniforme en aquifère infini ? $L'$ est la demi-longueur et $S$ le coefficient d’emmagasinement. (Cochez TOUTES les bonnes réponses.)",
+    "options": {
+      "A) Doubler $L'$ et diviser $S$ par deux.": false,
+      "B) Doubler $L'$ et diviser $S$ par quatre.": true,
+      "C) Diviser $L'$ par deux et doubler $S$.": false,
+      "D) Diviser $L'$ par deux et quadrupler $S$.": true
+    },
+    "success": "✅ Au centre, $L'$ et $S$ interviennent par le produit $S(L')^2$. Les deux changements préservent ce produit. Une estimation indépendante de la longueur aide à contraindre l’emmagasinement.",
+    "error": "❌ Remplacez les valeurs dans $Tt/[S(L')^2]$. L’emmagasinement doit compenser la variation du carré de la longueur."
+  },
+  {
+    "question": "Le plateau radial en aquifère infini vaut $d_\\infty=Q/(4\\pi T)$. Quel est l’effet à long terme d’une seule limite rectiligne ? (Cochez TOUTES les bonnes réponses.)",
+    "options": {
+      "A) Avec une limite étanche, la dérivée tend vers $2d_\\infty$.": true,
+      "B) Une barrière divise la transmissivité de l’aquifère par deux.": false,
+      "C) Avec une limite à charge constante, la dérivée tend vers zéro.": true,
+      "D) Introduire $2d_\\infty$ dans la formule de l’aquifère infini donne la moitié du vrai $T$.": true
+    },
+    "success": "✅ Un puits image de même signe double la dérivée à long terme. Un puits de signe opposé l’annule. Doubler $d$ dans $T=Q/(4\\pi d)$ divise l’estimation par deux.",
+    "error": "❌ Examinez le signe du puits image dans chaque cas. Les propriétés du milieu restent les mêmes lorsque la limite modifie le plateau."
+  },
+  {
+    "question": "A est dans l’axe de la fracture et B sur la perpendiculaire. Les deux points sont à $r=0.2L'$ du centre. À flux uniforme, où le rabattement initial est-il le plus grand ? (Cochez UNE seule bonne réponse.)",
+    "options": {
+      "A) En A": true,
+      "B) En B": false,
+      "C) Il est identique aux deux points": false,
+      "D) Cela dépend du débit de pompage.": false
+    },
+    "success": "✅ A est sur la fracture. La variation de pression atteint B par diffusion dans l’aquifère environnant. Les réponses initiales sont donc différentes.",
+    "error": "❌ Tracez le segment de $-L'$ à $L'$. Comparez les distances minimales des deux points au segment."
+  },
+  {
+    "question": "À $Q=2$ L/s, le plateau radial vaut 1,59 mm avant de doubler sous l’effet d’une barrière. Que vaut la transmissivité du réseau ? (Cochez UNE seule bonne réponse.)",
+    "options": {
+      "A) 0.05 m²/s": false,
+      "B) 0.2 m²/s": false,
+      "C) 0.1 m²/s": true,
+      "D) 1 m²/s": false
+    },
+    "success": "✅ $T=0.002/(4\\pi\\times0.00159)\\approx0.10$ m²/s. Le second plateau inclut l’effet de la barrière.",
+    "error": "❌ Utilisez $d=Q/(4\\pi T)$ avant que la limite influence l’écoulement. Convertissez les litres en mètres cubes et les millimètres en mètres."
+  }
+]

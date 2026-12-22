@@ -1,5 +1,9 @@
-import streamlit as st
 import os
+from base64 import b64encode
+from pathlib import Path
+
+import streamlit as st
+from fracture_text import labels_for
 
 
 # --------------------------------------------------
@@ -12,7 +16,7 @@ def ui_text(en, **translations):
     Falls back to English if no translation is available.
     """
     language = st.session_state.get("language", "en")
-    return translations.get(language, en)
+    return translations.get(language) or labels_for(language, "navigation_ui")(en)
 
 
 def _navigate_to(path: str):
@@ -40,6 +44,9 @@ if "layout_choice" not in st.session_state:
 
 if "language" not in st.session_state:
     st.session_state.language = "en"
+elif st.session_state.language == "id":
+    # Preserve open sessions when Persian replaces Indonesian in the selector.
+    st.session_state.language = "fa"
 
 if "selected_path" not in st.session_state:
     st.session_state.selected_path = DEFAULT_START_PAGE
@@ -87,7 +94,7 @@ st.sidebar.markdown(
 
 st.markdown("""
     <style>
-    section[data-testid="stSidebar"] button {
+    section[data-testid="stSidebar"] [class*="st-key-btn_"] button {
         background: none !important;
         border: none !important;
         padding: 0.3rem 0.6rem !important;
@@ -97,9 +104,9 @@ st.markdown("""
         cursor: pointer !important;
         margin-top: -1rem;
     }
-    section[data-testid="stSidebar"] button:focus,
-    section[data-testid="stSidebar"] button:active,
-    section[data-testid="stSidebar"] button:hover {
+    section[data-testid="stSidebar"] [class*="st-key-btn_"] button:focus,
+    section[data-testid="stSidebar"] [class*="st-key-btn_"] button:active,
+    section[data-testid="stSidebar"] [class*="st-key-btn_"] button:hover {
         background-color: rgba(44, 123, 229, 0.1) !important;
         border-radius: 5px !important;
     }
@@ -109,11 +116,51 @@ st.markdown("""
         padding-top: 0rem !important;
         padding-bottom: 0rem !important;
     }
-    section[data-testid="stSidebar"] button {
+    section[data-testid="stSidebar"] [class*="st-key-btn_"] button {
         line-height: 1.1 !important;
+    }
+    .st-key-pt_languages button {
+        min-height: 2.4rem;
+        min-width: 3.5rem;
+        padding: .25rem .2rem;
+        white-space: nowrap;
+    }
+    .st-key-pt_languages button p {
+        font-weight: 600;
+        font-size: .875rem;
+    }
+    .st-key-pt_languages button img {
+        height: 1.15rem;
+        max-height: 1.15rem;
+        vertical-align: middle;
+    }
+    .st-key-pt_languages button[kind="primary"] {
+        background: #0b79af;
+        border-color: #0b79af;
+        color: white;
+    }
+    .st-key-pt_languages button:focus-visible {
+        outline: 2px solid #0b79af;
+        outline-offset: 2px;
     }
     </style>
 """, unsafe_allow_html=True)
+
+
+if st.session_state.language in {"ar", "ur", "fa"}:
+    st.markdown("""<style>
+    [data-testid="stMarkdownContainer"], [data-testid="stWidgetLabel"] {
+        direction: rtl; unicode-bidi: plaintext; text-align: start;
+    }
+    .katex, .katex-display, input, [data-testid="stImage"], .st-key-pt_languages {
+        direction: ltr; unicode-bidi: isolate;
+    }
+    .st-key-pt_languages [data-testid="stMarkdownContainer"] {direction:ltr;}
+    [data-testid="stSliderThumbValue"] [data-testid="stMarkdownContainer"],
+    [data-testid="stSliderTickBar"] [data-testid="stMarkdownContainer"] {
+        direction: ltr; unicode-bidi: isolate; text-align: center;
+    }
+    </style>""", unsafe_allow_html=True)
 
 
 # --------------------------------------------------
@@ -174,6 +221,19 @@ pages = [
             zh="🟣 潜水含水层",
         ),
         "path": "90_Streamlit_apps/GWP_Pumping_Test_Derivatives/content/04_Neuman_Deriv.py",
+    },
+    {
+        "id": "fractured_aquifer",
+        "label": lambda: ui_text(
+            "🔴 Fractured Aquifer",
+            de="🔴 Kluftgrundwasserleiter",
+            it="🔴 Acquifero fratturato",
+            es="🔴 Acuífero fracturado",
+            pt="🔴 Aquífero fraturado",
+            fr="🔴 Aquifère fracturé",
+            zh="🔴 裂隙含水层",
+        ),
+        "path": "90_Streamlit_apps/GWP_Pumping_Test_Derivatives/content/04_Fractured_Deriv.py",
         "after": "applied_derivatives",
     },
     {
@@ -381,30 +441,6 @@ for page in pages:
 
 
 # --------------------------------------------------
-# Run selected page
-# --------------------------------------------------
-
-if st.session_state.selected_path:
-    path = st.session_state.selected_path
-
-    if os.path.exists(path):
-        with open(path, "r", encoding="utf-8") as f:
-            exec(f.read(), globals())
-    else:
-        st.error(
-            ui_text(
-                f"❌ File not found: `{path}`",
-                de=f"❌ Datei nicht gefunden: `{path}`",
-                it=f"❌ File non trovato: `{path}`",
-                es=f"❌ Archivo no encontrado: `{path}`",
-                pt=f"❌ Arquivo não encontrado: `{path}`",
-                fr=f"❌ Fichier introuvable : `{path}`",
-                zh=f"❌ 未找到文件：`{path}`",
-            )
-        )
-
-
-# --------------------------------------------------
 # Language selector
 # --------------------------------------------------
 
@@ -423,23 +459,36 @@ st.sidebar.markdown(
     )
 )
 
-flags = {
-    "🇬🇧": "en",
-    "🇩🇪": "de",
-    "🇮🇹": "it",
-    "🇪🇸": "es",
-    "🇵🇹": "pt",
-    "🇫🇷": "fr",
-    "🇨🇳": "zh",
+# Local bitmaps keep the flags visible on systems without flag emoji fonts.
+LANGUAGES = {
+    "en": ("gb", "English"), "de": ("de", "Deutsch"), "it": ("it", "Italiano"),
+    "es": ("es", "Español"), "pt": ("pt", "Português"), "fr": ("fr", "Français"),
+    "zh": ("cn", "中文"), "ar": ("sa", "العربية"), "ur": ("pk", "اردو"),
+    "hi": ("in", "हिन्दी"), "ru": ("ru", "Русский"), "fa": ("ir", "فارسی (ایران)"),
 }
 
-cols = st.sidebar.columns(len(flags))
 
-for col, (flag, lang) in zip(cols, flags.items()):
-    with col:
-        if st.button(flag, key=f"lang_{lang}"):
-            st.session_state.language = lang
-            st.rerun()
+def _language_label(code, region, name):
+    path = Path(__file__).resolve().parent / "assets" / "flags" / f"{region}.png"
+    try:
+        png = b64encode(path.read_bytes()).decode("ascii")
+    except OSError:
+        return code.upper()
+    return f"![{name}](data:image/png;base64,{png}) {code.upper()}"
+
+
+def _select_language(code):
+    st.session_state.language = code
+
+
+# Allow at most four buttons per row and wrap at narrower sidebar widths.
+with st.sidebar.container(key="pt_languages", horizontal=True, width=260, gap="xxsmall"):
+    for code, (region, name) in LANGUAGES.items():
+        st.button(
+            _language_label(code, region, name), key=f"lang_{code}", help=name,
+            type="primary" if code == st.session_state.language else "secondary",
+            on_click=_select_language, args=(code,),
+        )
 
 st.sidebar.caption(
     {
@@ -450,6 +499,9 @@ st.sidebar.caption(
         "pt": "Idioma do módulo: Português",
         "fr": "Langue du module : Français",
         "zh": "模块语言：中文",
+        "ar": "لغة الوحدة: العربية", "ur": "ماڈیول کی زبان: اردو",
+        "hi": "मॉड्यूल भाषा: हिन्दी", "ru": "Язык модуля: русский",
+        "fa": "زبان ماژول: فارسی (ایران)",
     }[st.session_state.language]
 )
 
@@ -479,3 +531,27 @@ selected_layout = st.sidebar.radio(
 if selected_layout != st.session_state.layout_choice:
     st.session_state.layout_choice = selected_layout
     st.rerun()
+
+
+# --------------------------------------------------
+# Run selected page
+# --------------------------------------------------
+
+if st.session_state.selected_path:
+    path = st.session_state.selected_path
+
+    if os.path.exists(path):
+        with open(path, "r", encoding="utf-8") as f:
+            exec(f.read(), globals())
+    else:
+        st.error(
+            ui_text(
+                f"❌ File not found: `{path}`",
+                de=f"❌ Datei nicht gefunden: `{path}`",
+                it=f"❌ File non trovato: `{path}`",
+                es=f"❌ Archivo no encontrado: `{path}`",
+                pt=f"❌ Arquivo não encontrado: `{path}`",
+                fr=f"❌ Fichier introuvable : `{path}`",
+                zh=f"❌ 未找到文件：`{path}`",
+            )
+        )

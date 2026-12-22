@@ -1,6 +1,7 @@
 import streamlit as st
 from streamlit_scroll_to_top import scroll_to_here
 from GWP_Pumping_Test_Derivatives_utils import read_md
+from fracture_text import ASSETS, read_lesson
 
 # ---------- Track the current page
 PAGE_ID = "START"
@@ -74,94 +75,20 @@ institution_text = ", ".join(institution_list)
 # USER INTERFACE
 # ------------------------------------------------------------
 
-st.title("Welcome to the Pumping Test Evaluation with Drawdown Derivatives 💦")
-st.subheader('An Application ... 👋', divider= 'green')
+def _welcome(block):
+    """Use the English block for any missing or empty translation."""
+    return read_lesson("welcome", st.session_state.get("language", "en"), block, directory=ASSETS / "md")
 
-#st.subheader('Getting started')
-st.markdown("""
-#### Getting started
-Pumping tests ...
-""")    
-    
-left_co, cent_co, last_co = st.columns((20, 60, 20))
-with cent_co:
-    st.image(
-        "90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/images/gw_logo_horiz-mini.png",
-        caption=(
-            "Caption"
-        ),
-    )
-    
-st.markdown("""
-💡 This interactive module is designed **to deepen your understanding** of the 
 
-💡 This module offers intuitive visualizations, conceptual explanations, and interactive tools to help bridge theory and application for .
-""")
-
-columns = st.columns((1,6,1))
-
-with columns[1]:
-    st.markdown("""
-    👉 :green[**Use the sidebar to navigate through examples and aquifer types.**] 👈
-    """
-    )
-
-st.subheader('How to Use this Module', divider= 'green')
-
-st.markdown("""
-A flexible resource for ....
-
-- ***Who is this module for?*** This module is intended for ...
-
-👉 For users who are completely new to the topic, ...
-
-- ***Structure of the module***: ... ***Note: rectangles with a downward caret "v" expand to provide more detailed information or a self-assessment:***
-""")
-
-# Expander with "open in new tab"
-DOC_FILE = "GWP_Boundary_Conditions_Start_example.md"
-with st.expander(':rainbow[**Expand this example**]'):
-    st.link_button("*Open in new tab* ↗️ ", url=f"?view=md&doc={DOC_FILE}")
-    st.markdown(read_md(DOC_FILE))
-
-st.markdown("""
-- ***Flexibility for experienced users***: Experienced users can use the module ...
-
-- ***Time needed***: Completing the full module typically requires ...
-
-- ***Practical focus***: Exercises and examples are embedded throughout, not only to help users understand the concepts, but also to show practical applications of ...
-
-- ***Learning through assessments***: Each section integrates assessments to provide immediate feedback. These include short questions at the beginning to activate prior knowledge, as well as exercises and final self-checks to consolidate understanding.
-
-- ***Instructions and exercises***: Beginners are guided step-by-step with _Initial Instructions_ that are followed by hands-on _Exercises_ to help build familiarity with each boundary condition. An **optional printable booklet** compiling all instructions and exercises from the module sections is also available for users who prefer a physical companion document alongside the app. ...
-""")
-
-st.subheader('How to Cite this Module', divider= 'green')
-
-st.markdown("""
-If you want to refer to this module, please cite as:
-
-_...
-""")
+st.title(_welcome("title"))
+st.subheader(_welcome("introduction"), divider="green")
+st.markdown(_welcome("orientation"))
+st.subheader(_welcome("application"), divider="green")
+st.markdown(_welcome("reference"))
 st.markdown('---')
 left_co4, cent_co4, last_co4 = st.columns((1,8,1))
 with cent_co4:
-    st.markdown(
-    """
-        :green[The Groundwater Project is nonprofit with one full-time staff and over 1000 volunteers.]
-
-        :green[Please help us by using the following link when sharing this tool with others.]   
-
-        https://gw-project.org/interactive-education/
-
-        :orange[If you find our materials useful, please donate.]   
-
-        https://gw-project.org/donate/
-        
-        :blue[If you find our materials useful, please let us know by emailing webmaster@gw-project.org.]  
-                 
-        """   
-    )
+    st.markdown(_welcome("support"))
 
 # --------------------------------------------------
 # Footer

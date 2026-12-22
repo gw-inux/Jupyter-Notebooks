@@ -1,0 +1,68 @@
+[
+  {
+    "question": "The derivative falls to a minimum and then rises again. Which interpretations are justified? (Select ALL correct answers.)",
+    "options": {
+      "A) The minimum uniquely identifies a fracture network.": false,
+      "B) In an unconfined aquifer, delayed yield can cause a similar dip.": true,
+      "C) Water released by matrix blocks can slow drawdown.": true,
+      "D) The minimum alone determines matrix conductivity.": false
+    },
+    "success": "✅ Matrix drainage can slow drawdown as the fractures receive additional water. Delayed yield can produce a similar curve. The time scale also depends on block size and storage.",
+    "error": "❌ Consider which processes supply extra water during pumping. Compare the effect of delayed yield with matrix drainage, then identify the three quantities in $\\tau$."
+  },
+  {
+    "question": "What characterises early linear flow at the midpoint of a vertical fracture with uniform inflow per unit length and negligible well storage? (Select ALL correct answers.)",
+    "options": {
+      "A) Drawdown is approximately twice its logarithmic derivative.": true,
+      "B) Uniform inflow imposes equal head along the fracture.": false,
+      "C) The derivative grows as $\\sqrt{t}$.": true,
+      "D) The derivative has unit slope on log–log axes.": false
+    },
+    "success": "✅ For $s\\propto\\sqrt{t}$, differentiation gives $d=t\\,ds/dt=s/2$. Both curves have slope $1/2$. Head can vary along a uniform-flux fracture.",
+    "error": "❌ Differentiate $s=c\\sqrt{t}$ with respect to $\\ln t$. Distinguish the prescribed inflow per unit length from the resulting head along the fracture."
+  },
+  {
+    "question": "For a uniform-flux fracture in an infinite aquifer, which changes preserve the midpoint curve at fixed $Q$ and $T$? $L'$ is the half-length and $S$ the storativity. (Select ALL correct answers.)",
+    "options": {
+      "A) Double $L'$ and halve $S$.": false,
+      "B) Double $L'$ and divide $S$ by four.": true,
+      "C) Halve $L'$ and double $S$.": false,
+      "D) Halve $L'$ and multiply $S$ by four.": true
+    },
+    "success": "✅ At the midpoint, $L'$ and $S$ enter through $S(L')^2$. Both changes preserve this product. An independent length estimate can help constrain storage.",
+    "error": "❌ Substitute the new values in $Tt/[S(L')^2]$. To preserve the curve, the change in storage must compensate for the squared change in length."
+  },
+  {
+    "question": "The unbounded radial plateau is $d_\\infty=Q/(4\\pi T)$. What is the late response to one straight outer boundary? (Select ALL correct answers.)",
+    "options": {
+      "A) With an impermeable boundary the derivative tends to $2d_\\infty$.": true,
+      "B) A barrier halves the aquifer transmissivity.": false,
+      "C) With a fixed-head boundary the derivative tends to zero.": true,
+      "D) Using $2d_\\infty$ in the unbounded formula gives half the true $T$.": true
+    },
+    "success": "✅ The same-sign image doubles the late derivative. An opposite-sign image cancels it. Doubling $d$ in $T=Q/(4\\pi d)$ halves the inferred value.",
+    "error": "❌ Consider the sign of the image well in each case. The material properties stay fixed even when a boundary changes the derivative plateau."
+  },
+  {
+    "question": "A lies along the fracture and B perpendicular to it. Both are at $r=0.2L'$ from its centre. Where is early drawdown greater in the uniform-flux model? (Select ONE correct answer.)",
+    "options": {
+      "A) At A": true,
+      "B) At B": false,
+      "C) Equal at both points": false,
+      "D) It depends on the pumping rate.": false
+    },
+    "success": "✅ A lies on the fracture. The pressure change reaches B by diffusion through the surrounding aquifer, so the early responses differ.",
+    "error": "❌ Sketch the segment from $-L'$ to $L'$. Compare the shortest distance from each point to the segment."
+  },
+  {
+    "question": "At $Q=2$ L/s, the radial plateau is 1.59 mm before a barrier doubles it. What is the network transmissivity? (Select ONE correct answer.)",
+    "options": {
+      "A) 0.05 m²/s": false,
+      "B) 0.2 m²/s": false,
+      "C) 0.1 m²/s": true,
+      "D) 1 m²/s": false
+    },
+    "success": "✅ $T=0.002/(4\\pi\\times0.00159)\\approx0.10$ m²/s. The later plateau includes the barrier response.",
+    "error": "❌ Use $d=Q/(4\\pi T)$ before the boundary affects flow. Convert litres to cubic metres and millimetres to metres."
+  }
+]

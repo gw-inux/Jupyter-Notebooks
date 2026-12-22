@@ -1,0 +1,46 @@
+[
+  {
+    "question": "Wie ändert sich die Diffusionszeit der Matrix $\\tau=a^2 S_{s,m}/K_m$, wenn jeweils nur ein Parameter variiert wird? (Alle richtigen Antworten auswählen.)",
+    "options": {
+      "A) Eine Verdopplung von $K_m$ verdoppelt $\\tau$.": false,
+      "B) Eine Verdopplung des Blockradius $a$ vervierfacht $\\tau$.": true,
+      "C) Eine Halbierung von $a$ verdoppelt $\\tau$.": false,
+      "D) Eine Verdopplung von $S_{s,m}$ verdoppelt $\\tau$.": true
+    },
+    "success": "✅ Die Diffusionszeit hängt quadratisch vom Radius und linear vom spezifischen Speicherkoeffizienten ab. Eine Verdopplung der Matrixleitfähigkeit halbiert die Zeit.",
+    "error": "❌ Prüfen Sie die Änderungsfaktoren. Der Radius geht quadratisch ein, der spezifische Speicherkoeffizient linear. Die Leitfähigkeit steht im Nenner."
+  },
+  {
+    "question": "Wie wirken die beiden Skin-Effekte im Kluftnetz? (Alle richtigen Antworten auswählen.)",
+    "options": {
+      "A) Ein Widerstand an der Blockoberfläche verzögert den Austausch.": true,
+      "B) Vollständig abgedichtete Blöcke geben stark verzögert Wasser ab.": false,
+      "C) Der Brunnenskin verändert die Transmissivität des gesamten Kluftnetzes.": false,
+      "D) Bei konstantem Zufluss bewirkt ein konstanter Brunnenskin eine konstante zusätzliche Absenkung im Brunnen.": true
+    },
+    "success": "✅ Ein Belag hemmt den Austausch an der Blockoberfläche. Vollständig isolierte Blöcke geben kein Wasser ab. Ein fester Brunnenwiderstand verursacht bei konstantem Zufluss einen konstanten Druckhöhenverlust.",
+    "error": "❌ Ordnen Sie die Widerstände der Blockoberfläche und dem Brunnenfilter zu. Überlegen Sie, wie sich eine endliche Verzögerung von einer vollständigen hydraulischen Isolation unterscheidet."
+  },
+  {
+    "question": "Wie groß ist die Diffusionszeit der Matrix für $a=0.25$ m, $S_{s,m}=0.01$ m⁻¹ und $K_m=10^{-5}$ m/s? (Eine richtige Antwort auswählen.)",
+    "options": {
+      "A) 6.25 s": false,
+      "B) 25 s": false,
+      "C) 250 s": false,
+      "D) 62.5 s": true
+    },
+    "success": "✅ $\\tau=0.25^2\\times0.01/10^{-5}=62.5$ s. Diese Zeitskala allein liefert keinen exakten Zeitpunkt für das Minimum.",
+    "error": "❌ Nutzen Sie $\\tau=a^2S_{s,m}/K_m$. Quadrieren Sie den angegebenen Radius und verwenden Sie durchgehend SI-Einheiten."
+  },
+  {
+    "question": "Bei konstanter Förderrate stammt das Wasser anfangs fast ganz aus dem Brunnenspeicher. Wie groß ist $d/s$ im Brunnen näherungsweise? (Eine richtige Antwort auswählen.)",
+    "options": {
+      "A) 0": false,
+      "B) 1": true,
+      "C) 1/2": false,
+      "D) 2": false
+    },
+    "success": "✅ Mit $s\\propto t$ gilt $d=t\\,ds/dt=s$. Beide Kurven haben im doppeltlogarithmischen Diagramm die Steigung eins.",
+    "error": "❌ Setzen Sie $s=Qt/(\\pi r_c^2)$ ein und berechnen Sie $t\\,ds/dt$. Vergleichen Sie das Ergebnis mit der Absenkung."
+  }
+]

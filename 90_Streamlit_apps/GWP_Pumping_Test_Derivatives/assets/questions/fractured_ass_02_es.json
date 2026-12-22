@@ -1,0 +1,46 @@
+[
+  {
+    "question": "¿Cómo cambia el tiempo de difusión en la matriz $\\tau=a^2 S_{s,m}/K_m$ al variar un solo parámetro cada vez? (Seleccione TODAS las respuestas correctas.)",
+    "options": {
+      "A) Al duplicar $K_m$, se duplica $\\tau$.": false,
+      "B) Al duplicar el radio del bloque $a$, se cuadruplica $\\tau$.": true,
+      "C) Al reducir $a$ a la mitad, se duplica $\\tau$.": false,
+      "D) Al duplicar $S_{s,m}$, se duplica $\\tau$.": true
+    },
+    "success": "✅ El tiempo de difusión es proporcional al cuadrado del radio y al almacenamiento específico. Si se duplica la conductividad de la matriz, el tiempo se reduce a la mitad.",
+    "error": "❌ Examine los factores de cambio. El radio está al cuadrado, el almacenamiento específico aparece en primer grado y la conductividad está en el denominador."
+  },
+  {
+    "question": "¿Cómo actúan los dos efectos de skin en la red de fracturas? (Seleccione TODAS las respuestas correctas.)",
+    "options": {
+      "A) Una resistencia en la superficie del bloque retrasa el intercambio.": true,
+      "B) Los bloques sellados ceden agua tras un largo retraso.": false,
+      "C) El efecto de skin del pozo cambia la transmisividad de toda la red.": false,
+      "D) Con entrada de caudal constante, una resistencia fija en el pozo añade un descenso constante en él.": true
+    },
+    "success": "✅ Una capa superficial frena el intercambio. Un bloque sellado no cede agua. Con caudal constante, una resistencia fija en el pozo causa una pérdida de carga constante.",
+    "error": "❌ Localice las resistencias en la superficie del bloque y en el filtro del pozo. Compare los efectos de un retraso finito y de un aislamiento hidráulico completo."
+  },
+  {
+    "question": "¿Cuál es el tiempo de difusión en la matriz si $a=0.25$ m, $S_{s,m}=0.01$ m⁻¹ y $K_m=10^{-5}$ m/s? (Seleccione UNA respuesta correcta.)",
+    "options": {
+      "A) 6.25 s": false,
+      "B) 25 s": false,
+      "C) 250 s": false,
+      "D) 62.5 s": true
+    },
+    "success": "✅ $\\tau=0.25^2\\times0.01/10^{-5}=62.5$ s. Esta escala de tiempo por sí sola no determina el instante exacto del mínimo.",
+    "error": "❌ Use $\\tau=a^2S_{s,m}/K_m$. Eleve el radio indicado al cuadrado y utilice unidades del SI en todos los datos."
+  },
+  {
+    "question": "Al inicio del bombeo a caudal constante, casi toda el agua procede del almacenamiento del pozo. ¿Cuánto vale aproximadamente $d/s$ en el pozo? (Seleccione UNA respuesta correcta.)",
+    "options": {
+      "A) 0": false,
+      "B) 1": true,
+      "C) 1/2": false,
+      "D) 2": false
+    },
+    "success": "✅ Para $s\\propto t$ resulta $d=t\\,ds/dt=s$. Ambas curvas tienen pendiente unitaria en ejes logarítmicos.",
+    "error": "❌ Use $s=Qt/(\\pi r_c^2)$ y calcule $t\\,ds/dt$. Compare el resultado con el descenso."
+  }
+]

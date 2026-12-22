@@ -1,0 +1,46 @@
+[
+  {
+    "question": "Quali ruoli hanno le fratture e i blocchi di roccia nel modello a doppia porosità? (Seleziona TUTTE le risposte corrette.)",
+    "options": {
+      "A) Le fratture connesse convogliano l’acqua verso il pozzo.": true,
+      "B) La matrice trasmette il flusso regionale.": false,
+      "C) I blocchi possono immagazzinare gran parte dell’acqua cedibile.": true,
+      "D) I due domini devono avere la stessa conducibilità idraulica.": false
+    },
+    "success": "✅ Le fratture formano una rete di flusso continua. Anche una matrice poco permeabile può cedere molta acqua alla rete.",
+    "error": "❌ Considera dove scorre l’acqua e dove era immagazzinata. Un blocco può contenere molta acqua anche se la cede lentamente."
+  },
+  {
+    "question": "L’abbassamento $s$ cresce linearmente con $\\ln t$. Cosa si può dire di $d=ds/d\\ln t$? (Seleziona TUTTE le risposte corrette.)",
+    "options": {
+      "A) La derivata raddoppia a ogni ciclo logaritmico decimale.": false,
+      "B) La derivata è costante.": true,
+      "C) La derivata ha le dimensioni di una lunghezza.": true,
+      "D) Se il tempo si moltiplica per dieci, l’abbassamento aumenta di $d\\ln 10$.": true
+    },
+    "success": "✅ La retta in funzione di $\\ln t$ ha pendenza costante $d$. Passando da $t$ a $10t$, l’incremento di $\\ln t$ è $\\ln 10$ e quello di $s$ è $d\\ln 10$.",
+    "error": "❌ Usa $s=c+d\\ln t$. Confronta $s(10t)$ con $s(t)$ e ricorda che il logaritmo di un rapporto tra tempi è adimensionale."
+  },
+  {
+    "question": "Una rete di fratture ha $K=0.01$ m/s e spessore saturo $b=10$ m. Quanto vale la trasmissività $T$? (Seleziona UNA risposta corretta.)",
+    "options": {
+      "A) 0.001 m²/s": false,
+      "B) 0.01 m²/s": false,
+      "C) 0.1 m²/s": true,
+      "D) 1 m²/s": false
+    },
+    "success": "✅ $T=Kb=0.01\\times10=0.1$ m²/s. L’integrazione di una conducibilità costante sullo spessore introduce un fattore di lunghezza.",
+    "error": "❌ Controlla le unità. Come combini la conducibilità in m/s con lo spessore in m per ottenere m²/s?"
+  },
+  {
+    "question": "Qual è l’unità SI del coefficiente di immagazzinamento specifico della matrice $S_{s,m}$? (Seleziona UNA risposta corretta.)",
+    "options": {
+      "A) m⁻¹": true,
+      "B) s⁻¹": false,
+      "C) 1": false,
+      "D) m/s": false
+    },
+    "success": "✅ Il prodotto $S_m=bS_{s,m}$ è adimensionale. L’immagazzinamento specifico ha quindi le dimensioni dell’inverso di una lunghezza.",
+    "error": "❌ Dividi il coefficiente di immagazzinamento adimensionale $S_m$ per lo spessore saturo in metri."
+  }
+]

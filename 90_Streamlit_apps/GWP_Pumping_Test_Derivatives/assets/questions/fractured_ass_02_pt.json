@@ -1,0 +1,46 @@
+[
+  {
+    "question": "Como varia o tempo de difusão na matriz $\\tau=a^2 S_{s,m}/K_m$ ao mudar um parâmetro de cada vez? (Selecione TODAS as respostas corretas.)",
+    "options": {
+      "A) Dobrar $K_m$ dobra $\\tau$.": false,
+      "B) Dobrar o raio do bloco $a$ quadruplica $\\tau$.": true,
+      "C) Reduzir $a$ à metade dobra $\\tau$.": false,
+      "D) Dobrar $S_{s,m}$ dobra $\\tau$.": true
+    },
+    "success": "✅ O tempo de difusão é proporcional ao quadrado do raio e ao armazenamento específico. Dobrar a condutividade da matriz reduz o tempo à metade.",
+    "error": "❌ Examine os fatores de variação. O raio está ao quadrado, o armazenamento específico aparece em primeiro grau e a condutividade está no denominador."
+  },
+  {
+    "question": "Como atuam os dois efeitos de película na rede de fraturas? (Selecione TODAS as respostas corretas.)",
+    "options": {
+      "A) Uma resistência na superfície do bloco retarda a troca.": true,
+      "B) Blocos selados liberam água após um longo atraso.": false,
+      "C) O efeito de película do poço muda a transmissividade de toda a rede.": false,
+      "D) Com vazão de entrada constante, uma resistência fixa no poço gera um rebaixamento adicional constante nele.": true
+    },
+    "success": "✅ Uma camada superficial dificulta a troca. Um bloco selado não libera água. Com vazão constante, uma resistência fixa no poço gera uma perda de carga constante.",
+    "error": "❌ Localize as resistências na superfície do bloco e no filtro do poço. Um atraso finito e o isolamento hidráulico completo têm efeitos diferentes."
+  },
+  {
+    "question": "Qual é o tempo de difusão na matriz para $a=0.25$ m, $S_{s,m}=0.01$ m⁻¹ e $K_m=10^{-5}$ m/s? (Selecione UMA resposta correta.)",
+    "options": {
+      "A) 6.25 s": false,
+      "B) 25 s": false,
+      "C) 250 s": false,
+      "D) 62.5 s": true
+    },
+    "success": "✅ $\\tau=0.25^2\\times0.01/10^{-5}=62.5$ s. Essa escala de tempo por si só não determina o instante exato do mínimo.",
+    "error": "❌ Use $\\tau=a^2S_{s,m}/K_m$. Eleve o raio indicado ao quadrado e use unidades do SI para todos os dados."
+  },
+  {
+    "question": "No início do bombeamento com vazão constante, quase toda a água vem do armazenamento no poço. Quanto vale aproximadamente $d/s$ no poço? (Selecione UMA resposta correta.)",
+    "options": {
+      "A) 0": false,
+      "B) 1": true,
+      "C) 1/2": false,
+      "D) 2": false
+    },
+    "success": "✅ Para $s\\propto t$, temos $d=t\\,ds/dt=s$. As duas curvas têm inclinação unitária em eixos logarítmicos.",
+    "error": "❌ Use $s=Qt/(\\pi r_c^2)$ e calcule $t\\,ds/dt$. Compare o resultado com o rebaixamento."
+  }
+]

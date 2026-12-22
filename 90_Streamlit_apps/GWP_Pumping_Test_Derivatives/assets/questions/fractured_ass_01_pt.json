@@ -1,0 +1,46 @@
+[
+  {
+    "question": "Que funções têm as fraturas e os blocos de rocha no modelo de dupla porosidade? (Selecione TODAS as respostas corretas.)",
+    "options": {
+      "A) As fraturas conectadas conduzem a água ao poço.": true,
+      "B) A matriz transmite o fluxo regional.": false,
+      "C) Os blocos podem armazenar a maior parte da água que pode ser liberada.": true,
+      "D) Os dois domínios devem ter a mesma condutividade hidráulica.": false
+    },
+    "success": "✅ As fraturas formam uma rede de fluxo conectada. Uma matriz menos condutora pode fornecer um grande volume de água à rede.",
+    "error": "❌ Pense por onde a água escoa e onde estava armazenada. Um bloco pode armazenar muita água mesmo que a libere lentamente."
+  },
+  {
+    "question": "O rebaixamento $s$ cresce linearmente com $\\ln t$. O que se conclui sobre $d=ds/d\\ln t$? (Selecione TODAS as respostas corretas.)",
+    "options": {
+      "A) A derivada dobra a cada ciclo logarítmico decimal.": false,
+      "B) A derivada é constante.": true,
+      "C) A derivada tem unidade de comprimento.": true,
+      "D) Ao multiplicar o tempo por dez, o rebaixamento aumenta em $d\\ln 10$.": true
+    },
+    "success": "✅ A reta em função de $\\ln t$ tem inclinação constante $d$. Ao passar de $t$ a $10t$, o aumento de $\\ln t$ é $\\ln 10$ e o do rebaixamento é $d\\ln 10$.",
+    "error": "❌ Use $s=c+d\\ln t$. Compare $s(10t)$ com $s(t)$ e lembre que o logaritmo de uma razão entre tempos é adimensional."
+  },
+  {
+    "question": "Uma rede de fraturas tem $K=0.01$ m/s e espessura saturada $b=10$ m. Qual é a transmissividade $T$? (Selecione UMA resposta correta.)",
+    "options": {
+      "A) 0.001 m²/s": false,
+      "B) 0.01 m²/s": false,
+      "C) 0.1 m²/s": true,
+      "D) 1 m²/s": false
+    },
+    "success": "✅ $T=Kb=0.01\\times10=0.1$ m²/s. Integrar uma condutividade uniforme ao longo da espessura acrescenta um fator de comprimento.",
+    "error": "❌ Confira as unidades. Como combinar a condutividade em m/s e a espessura em m para obter m²/s?"
+  },
+  {
+    "question": "Qual é a unidade do SI para o armazenamento específico da matriz $S_{s,m}$? (Selecione UMA resposta correta.)",
+    "options": {
+      "A) m⁻¹": true,
+      "B) s⁻¹": false,
+      "C) 1": false,
+      "D) m/s": false
+    },
+    "success": "✅ O produto $S_m=bS_{s,m}$ é adimensional. Portanto, o armazenamento específico tem dimensão de comprimento inverso.",
+    "error": "❌ Divida o coeficiente de armazenamento adimensional $S_m$ pela espessura saturada em metros."
+  }
+]

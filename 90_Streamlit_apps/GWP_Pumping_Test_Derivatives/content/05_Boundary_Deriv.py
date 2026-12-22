@@ -4,8 +4,11 @@ import matplotlib.pyplot as plt
 import scipy.special
 import streamlit as st
 from pathlib import Path
-from GWP_Pumping_Test_Derivatives_utils import load_css
+from lesson_ui import topic_tabs
+from fracture_text import labels_for
+tr = labels_for(st.session_state.get("language", "en"), "boundary_ui")
 from GWP_Pumping_Test_Derivatives_utils import load_md
+from fractured_aquifer import NETWORK, VERTICAL
 from applied_derivative_utils import combined_model_response, solution_response
 
 # Authors, institutions, and year
@@ -335,7 +338,7 @@ def plot_image_well_geometry(
 MD_DIR = Path("90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/md")
 CSS_DIR = Path("90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/css")
 
-load_css(CSS_DIR, "segment_control_Theis_Deriv_Ini.css")
+
 
 
 def render_boundary_markdown(filename, fallback):
@@ -443,7 +446,7 @@ with st.expander(":orange[**General hydraulic setup**]", expanded=True):
     )
 
 
-active_tab = st.segmented_control(
+active_tab = topic_tabs(
     "Select topic",
     options=[
         "01: Single boundary",
@@ -451,13 +454,9 @@ active_tab = st.segmented_control(
         "03: Distance to specified-head boundary",
         "04: Underlying aquifer solution",
     ],
-    default="01: Single boundary",
-    label_visibility="collapsed",
+    default="01: Single boundary", key="bc_active_topic", color="orange", format_func=tr,
 )
 
-if active_tab is None:
-    st.info("Please select one topic to continue.")
-    st.stop()
 
 
 @st.fragment
@@ -939,7 +938,7 @@ def boundary_solution_interactive(Q_lps, Q, r_obs, observation_position):
         with st.expander(":blue[**Underlying solution**]", expanded=True):
             solution = st.selectbox(
                 "Aquifer solution",
-                ["Theis", "Hantush-Jacob", "Neuman delayed yield"],
+                ["Theis", "Hantush-Jacob", "Neuman delayed yield", NETWORK, VERTICAL],
                 index=0,
                 key="bc4_solution",
             )
@@ -974,7 +973,7 @@ def boundary_solution_interactive(Q_lps, Q, r_obs, observation_position):
     params = {"T": T, "D": float(boundary_distance)}
     pcol1, pcol2, pcol3 = st.columns(3, gap="medium")
 
-    if solution in {"Theis", "Hantush-Jacob"}:
+    if solution in {"Theis", "Hantush-Jacob", VERTICAL}:
         with pcol1:
             with st.expander(":green[**Storativity**]", expanded=True):
                 log_S = log_widget(
@@ -988,6 +987,20 @@ def boundary_solution_interactive(Q_lps, Q, r_obs, observation_position):
                 )
                 params["S"] = 10**log_S
                 st.write("**S:** %5.2e" % params["S"])
+
+    if solution == NETWORK:
+        t_plot = np.logspace(-3, 8, 320)
+        params["S_fr"] = pcol1.number_input("Fracture S [–]", 1e-10, .1, 1e-5, format="%.5g", key="bc4_Sfr")
+        params["S_m"] = pcol2.number_input("Matrix S [–]", 1e-7, 1., .1, format="%.5g", key="bc4_Sm")
+        params["tau"] = pcol3.number_input("Diffusion time [s]", 1e-5, 1e10, 62.5, format="%.5g", key="bc4_tau")
+        params["f_skin"] = pcol1.number_input("Fracture skin [–]", 0., 1e6, 10., format="%.5g", key="bc4_sf")
+        st.caption("Spherical blocks and a line source. The time axis includes early matrix exchange.")
+    elif solution == VERTICAL:
+        t_plot = np.logspace(-4, 8, 320)
+        params["L"] = pcol2.number_input("Half-length L′ [m]", 0.01, 1e4, 5., .1, key="bc4_half")
+        params["theta"] = pcol3.number_input("Strike to observer [°]", 0., 180., 0., 1., key="bc4_strike")
+        st.caption("Uniform flux along the fracture. The geometry sketch shows segment midpoints. "
+                   "The whole segment must remain inside the aquifer.")
 
     if solution == "Hantush-Jacob":
         with pcol2:
@@ -1118,19 +1131,19 @@ def boundary_solution_interactive(Q_lps, Q, r_obs, observation_position):
             ax.plot(t_plot[valid], reference_d[valid], "-.", linewidth=1.5, color="0.35", label=f"Infinite-aquifer {solution} derivative")
             plotted_positive_values.extend(reference_d[valid].tolist())
 
-    # d is a useful transmissivity reference for all three solutions, but it is
+    # d is a useful transmissivity reference for the underlying solutions, but it is
     # not necessarily the final asymptote when leakage or delayed yield competes
     # with a boundary effect.
     if show_derivative:
         d_ref = Q / (4.0 * np.pi * T)
         ax.axhline(d_ref, linestyle=":", linewidth=1.1, color="0.55", alpha=0.9)
-        if solution in {"Theis", "Neuman delayed yield"} and boundary_type == "No-flow boundary":
+        if solution in {"Theis", "Neuman delayed yield", NETWORK, VERTICAL} and boundary_type == "No-flow boundary":
             ax.axhline(2.0 * d_ref, linestyle=":", linewidth=1.1, color="0.25", alpha=0.8)
 
     ax.set_xscale("log")
     if not semilog:
         ax.set_yscale("log")
-    ax.set_xlim(1e0, 1e8)
+    ax.set_xlim(t_plot[0], t_plot[-1])
     if semilog:
         ymax = max(plotted_positive_values) if plotted_positive_values else 1.0
         ax.set_ylim(0.0, max(1.05 * ymax, 0.1))
@@ -1183,6 +1196,9 @@ def boundary_solution_interactive(Q_lps, Q, r_obs, observation_position):
             "The image-well method is applied to the same linearized Neuman delayed-yield solution used in the preceding section. "
             "Delayed yield can overlap the boundary signature, so the late-time boundary interpretation should only be made after the characteristic unconfined response is understood."
         )
+    elif solution in (NETWORK, VERTICAL):
+        st.caption("A barrier can double the late derivative. A specified-head boundary can drive it "
+                   "towards zero. Estimate T only from an interval of radial flow free of boundary effects.")
     elif boundary_type == "No-flow boundary":
         st.caption(r"For Theis, the single same-sign image well causes the late derivative to approach $2d$.")
     else:
@@ -1223,7 +1239,7 @@ elif active_tab.startswith("04"):
 with st.expander("**Click here for references**"):
     render_boundary_markdown(
         "boundary_deriv_ref.md",
-        """- Theis, C. V. (1935): The relation between the lowering of the piezometric surface and the rate and duration of discharge of a well using groundwater storage.\n- Kruseman, G. P. & de Ridder, N. A. (2000): *Analysis and Evaluation of Pumping Test Data*.\n- Hekel et al. (2025): *Pumpversuchsauswertung mittels Diagnostischer Plots – Ein Leitfaden für Praxis und Lehre*, Section 2.7.""",
+        """- Theis, C. V. (1935): The relation between the lowering of the piezometric surface and the rate and duration of discharge of a well using groundwater storage.\n- Kruseman, G. P. & de Ridder, N. A. (2000): *Analysis and Evaluation of Pumping Test Data*.\n- Hekel et al. (2027): *Pumpversuchsauswertung mittels Diagnostischer Plots – Ein Leitfaden für Praxis und Lehre*, Section 2.7.""",
     )
 
 # --------------------------------------------------
