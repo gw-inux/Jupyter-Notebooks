@@ -14,6 +14,9 @@ import streamlit as st
 from GWP_Pumping_Test_Derivatives_utils import load_css
 from fractured_aquifer import NETWORK, VERTICAL, min_boundary_distance
 from applied_parameter_help import parameter_help, log_parameter_help
+from applied_plot_export import (
+    workflow_heading, processing_settings, model_settings, show_report_figure,
+)
 from applied_derivative_utils import (
     clean_time_drawdown,
     conceptual_model_response,
@@ -62,7 +65,7 @@ CSS_DIR = APP_ROOT / "assets" / "css"
 DATA_DIR = APP_ROOT / "assets" / "data"
 APPLIED_DATA_DIR = DATA_DIR / "applied"
 
-load_css(CSS_DIR, "segment_control_Theis_Deriv_Ini.css")
+load_css(CSS_DIR, "applied_workflow.css")
 
 # ------------------------------------------------------------
 # Constants / labels
@@ -143,13 +146,12 @@ def _workflow_navigation(labels: list[str]):
         if value in labels:
             st.session_state[state_key] = value
 
-    selected = st.segmented_control(
-        "Workflow step",
-        options=labels,
-        key=widget_key,
-        on_change=_remember_workflow_step,
-        label_visibility="collapsed",
-    )
+    with st.container(key="applied_workflow_navigation"):
+        selected = st.segmented_control(
+            "Workflow section", options=labels, key=widget_key,
+            format_func=lambda label: f"{int(label[0]):02}  " + label.split(". ", 1)[1],
+            on_change=_remember_workflow_step, label_visibility="collapsed", width="stretch",
+        )
 
     # The callback runs before the page rerun.  The assignment below is an
     # additional compatibility safeguard for Streamlit versions where callback
@@ -159,7 +161,7 @@ def _workflow_navigation(labels: list[str]):
     else:
         selected = st.session_state[state_key]
 
-    containers = [st.container() for _ in labels]
+    containers = [st.container(key=f"applied_section_{i + 1}") for i in range(len(labels))]
     active = [selected == label for label in labels]
     return containers, active
 
@@ -411,6 +413,8 @@ def _workflow_plot(
     manual_curve=None,
     fitted_curve=None,
     title="Data and diagnostic response",
+    report_settings=(),
+    export_key="diagnostic",
 ):
     """Use one consistent diagnostic plot throughout the workflow.
 
@@ -474,7 +478,7 @@ def _workflow_plot(
 
     if selected_period is not None:
         p0, p1 = selected_period
-        ax.axvspan(p0, p1, alpha=0.10, label="Step 3 selected period")
+        ax.axvspan(p0, p1, alpha=0.10, label="selected flow period")
 
     # Keep the automatic-fit window deliberately unobtrusive. A small double
     # arrow at the bottom of the axes is enough to show the interval.
@@ -535,10 +539,7 @@ def _workflow_plot(
     ax.set_ylabel("Drawdown / derivative [m]")
     ax.set_title(title)
     ax.grid(True, which="both", alpha=0.25)
-    ax.legend(fontsize=8, loc="best")
-    fig.tight_layout()
-    st.pyplot(fig)
-    plt.close(fig)
+    show_report_figure(fig, data_name=plot_data_name, settings=list(report_settings), key=export_key)
 
 
 def _diagnostic_hints(t, s, td, d, plateau) -> list[str]:
@@ -1014,6 +1015,18 @@ with st.expander("**Data source and test information**", expanded=True):
             "Test ID and notes are for reference and do not determine the fitted model."
         )
 
+    default_plot_name = str(metadata_row["file"]) if metadata_row is not None else uploaded.name
+    name_source = _data_signature(source, default_plot_name,
+                                  hashlib.sha256(uploaded.getvalue()).hexdigest() if uploaded is not None else "example")
+    if st.session_state.get("applied_plot_name_source") != name_source:
+        st.session_state["applied_plot_name"] = default_plot_name
+        st.session_state["applied_plot_name_source"] = name_source
+    plot_data_name = st.text_input(
+        "Data name on plots", key="applied_plot_name", max_chars=160,
+        help="Defaults to the CSV filename. Optionally enter a well/test name for reporting. "
+             "Changing this label does not change the data or invalidate a fit.",
+    ).strip() or default_plot_name
+
     time_raw_numeric = pd.to_numeric(raw_df[time_col], errors="coerce").to_numpy(dtype=float) * time_factor
     value_raw_numeric = pd.to_numeric(raw_df[value_col], errors="coerce").to_numpy(dtype=float)
 
@@ -1081,8 +1094,28 @@ if st.session_state.get("applied_dataset_signature") != dataset_signature:
         st.session_state.pop(key, None)
     st.session_state["applied_dataset_signature"] = dataset_signature
 
+def _report_settings(cfg=None, *, extra=(), location=None, radius=None):
+    """Describe the actual inputs/processing without changing any fit state."""
+    origin = "Uploaded CSV" if uploaded is not None else "Synthetic teaching example"
+    input_unit = st.session_state.get("applied_time_unit", "seconds") if uploaded is not None else "seconds"
+    lines = [f"Source: {origin}; time column={time_col} [{input_unit}]; measurement column={value_col} [m]."]
+    if values_are == "Water level / head":
+        sign = "reference minus measured head" if direction.startswith("Head") else "measured depth minus reference"
+        lines.append(f"Drawdown conversion: {sign}; reference={baseline:.6g} m.")
+    if uploaded is not None and st.session_state.get("applied_test_id", "").strip():
+        lines.append("Test ID: " + st.session_state["applied_test_id"].strip())
+    geometry = (f"{location}; {'screen radius' if location == 'Pumping well' else 'r'}={radius:.6g} m"
+                if location else f"supplied r={r:.6g} m")
+    lines.append(f"Test: Q={Q:.6g} m³/s; {geometry}. Cleaned observations={len(clean_t)} of {cleaning_report.rows_input} rows.")
+    lines.append(f"Hampel screening: window=9 points; threshold=4 sigma; candidates={int(flags.sum())}.")
+    if cfg is not None:
+        lines.extend(processing_settings(cfg))
+    lines.extend(extra)
+    return lines
+
+
 # ------------------------------------------------------------
-# Tab-like workflow selector (same approach as earlier sections)
+# Tab-like workflow selector (persistent state retained)
 # ------------------------------------------------------------
 
 workflow_labels = [
@@ -1099,7 +1132,7 @@ workflow_labels = [
 
 if workflow_active[0]:
     with step1:
-        st.subheader(":blue[Step 1 — Inspect the measurements]")
+        workflow_heading(0, "01  Inspect the measurements")
         st.markdown(
             "Only mathematically unusable values are removed automatically. Statistical outliers are **not** removed unless you explicitly choose to exclude them after inspection."
         )
@@ -1138,7 +1171,11 @@ if workflow_active[0]:
             clean_s,
             outlier_flags=flags,
             show_outliers=show_flags,
-            title="Step 1: measured drawdown before optional filtering",
+            title="Measured drawdown",
+            report_settings=_report_settings(extra=[
+                "Optional filtering: none applied to this figure; "
+                + ("Hampel candidates marked." if show_flags else "Hampel markers hidden.")]),
+            export_key="measurements",
         )
 
         review = pd.DataFrame({"time_s": clean_t, "drawdown_m": clean_s})
@@ -1160,7 +1197,7 @@ if workflow_active[0]:
 
 if workflow_active[1]:
     with step2:
-        st.subheader(":blue[Step 2 — Explore filtering and derivative calculation]")
+        workflow_heading(1, "02  Filtering and derivative calculation")
         st.markdown(
             "The initial settings intentionally apply **no data reduction and no smoothing**, with the simplest logarithmic difference derivative. Increase processing only when the diagnostic signal cannot be interpreted robustly."
         )
@@ -1262,7 +1299,9 @@ if workflow_active[1]:
             proc_s=proc_s,
             deriv_t=deriv_t,
             deriv=deriv,
-            title="Step 2: effect of processing on drawdown and derivative",
+            title="Processed drawdown and logarithmic derivative",
+            report_settings=_report_settings(cfg, extra=[f"Processed drawdown points={len(proc_t)}."]),
+            export_key="processed_derivative",
         )
 
         compare = st.toggle(
@@ -1286,9 +1325,11 @@ if workflow_active[1]:
                 ax.set_xlabel("Elapsed time [s]")
                 ax.set_ylabel("Drawdown [m]")
                 ax.grid(True, which="both", alpha=0.25)
-                ax.legend(fontsize=8)
-                st.pyplot(fig)
-                plt.close(fig)
+                ax.set_title("Drawdown smoothing sensitivity")
+                settings = dict(cfg, smoothing="None", smooth_window=1)
+                notes = _report_settings(None, extra=processing_settings(settings, include_derivative=False))
+                notes.append("Compared moving-average windows: 1 (no smoothing), 3, 7 and 13 points; applied independently after any selected exclusion and log-time reduction.")
+                show_report_figure(fig, data_name=plot_data_name, settings=notes, key="smoothing_comparison")
             with c2:
                 fig, ax = plt.subplots(figsize=(7.0, 4.8))
                 for label in ["Logarithmic difference", "Bourdet et al. (1989)", "Spane & Wurstner (1993)"]:
@@ -1305,9 +1346,10 @@ if workflow_active[1]:
                 ax.set_xlabel("Elapsed time [s]")
                 ax.set_ylabel(r"Derivative $ds/d\ln(t)$ [m]")
                 ax.grid(True, which="both", alpha=0.25)
-                ax.legend(fontsize=8)
-                st.pyplot(fig)
-                plt.close(fig)
+                ax.set_title("Derivative-method comparison")
+                notes = _report_settings(None, extra=processing_settings(cfg, include_derivative=False))
+                notes.append(f"Compared derivatives: logarithmic difference, Bourdet (1989), Spane & Wurstner (1993); L={cfg['L']:.2f} log10 cycles for the latter two.")
+                show_report_figure(fig, data_name=plot_data_name, settings=notes, key="derivative_comparison")
 
 # ------------------------------------------------------------
 # STEP 3
@@ -1315,7 +1357,7 @@ if workflow_active[1]:
 
 if workflow_active[2]:
     with step3:
-        st.subheader(":blue[Step 3 — Identify and select the relevant flow period]")
+        workflow_heading(2, "03  Select the relevant flow period")
         st.markdown(
             "Use the derivative to identify a possible infinite-radial-flow period. The selected interval is shown both in the plot and in the data table so the chosen observations remain transparent."
         )
@@ -1388,7 +1430,13 @@ if workflow_active[2]:
             deriv_t=deriv_t,
             deriv=deriv,
             selected_period=(p_start, p_end),
-            title="Step 3: selected flow period within the diagnostic plot",
+            title="Selected flow period",
+            report_settings=_report_settings(cfg, extra=[
+                f"Selected flow period: {p_start:.6g}-{p_end:.6g} s.",
+                (f"Plateau estimate: median derivative={plateau_d:.6g} m; log-log slope={plateau_slope:+.3f}; "
+                 f"T=Q/(4πd)={T_plateau:.6g} m²/s (conditional on radial flow)."
+                 if plateau_selected else "Insufficient positive derivative values for a plateau estimate.")]),
+            export_key="flow_period",
         )
 
         data_table = pd.DataFrame({"time_s": proc_t, "drawdown_processed_m": proc_s})
@@ -1435,7 +1483,7 @@ if workflow_active[2]:
 
 if workflow_active[3]:
     with step4:
-        st.subheader(":blue[Step 4 — Manually pre-fit, then refine the selected model]")
+        workflow_heading(3, "04  Fit and compare analytical models")
         st.markdown(
             "Select an aquifer model and measurement location. Add one straight **outer boundary** if appropriate. Adjust the starting values and inspect drawdown and derivative together. The optimizer fits drawdown. Use the derivative to check which flow regimes the model captures."
         )
@@ -1702,7 +1750,16 @@ if workflow_active[3]:
             fit_period=(fit_start, fit_end),
             manual_curve=manual_curve,
             fitted_curve=fitted_curve,
-            title="Step 4: data, manual pre-fit, and automatic model fit",
+            title="Drawdown and derivative - analytical model fit",
+            report_settings=_report_settings(cfg, location=data_location, radius=model_r, extra=[
+                f"Geometry: {observation_position}; inner boundaries={inner_effects}.",
+                f"Automatic-fit window: {fit_start:.6g}-{fit_end:.6g} s; objective=drawdown.",
+                *([f"Selected flow period: {selected_period[0]:.6g}-{selected_period[1]:.6g} s."] if selected_period else []),
+                *(model_settings(solution, boundary, manual_params) if manual_curve is not None else []),
+                *(model_settings(solution, boundary, fit_result["params"], prefix="Automatic", result=fit_result)
+                  if fit_result else ["Automatic fit: no current result; manual curve only."]),
+            ]),
+            export_key="model_fit",
         )
 
         if fit_result:
@@ -1872,6 +1929,46 @@ if workflow_active[3]:
                     file_name="pumping_test_model_comparison.csv",
                     mime="text/csv",
                 )
+
+                plottable = {
+                    result["solution"] + " | " + result["boundary"]: result
+                    for result in compare_bundle.get("results", []) if "error" not in result
+                }
+                if plottable and st.toggle("Show alternative-fit plot", value=False, key="applied_show_alternative_plot"):
+                    ordered = [row["Solution"] + " | " + row["Boundary"]
+                               for _, row in comparison.iterrows()
+                               if row["Solution"] + " | " + row["Boundary"] in plottable]
+                    plot_key = "applied_alternative_plot_choice"
+                    if st.session_state.get(plot_key) not in ordered:
+                        st.session_state[plot_key] = ordered[0]
+                    choice = st.selectbox("Alternative fit to inspect and export", ordered, key=plot_key)
+                    alternative = plottable[choice]
+                    if not alternative.get("success"):
+                        st.warning("This alternative did not converge. Its plot is a trial curve, not a validated fit.")
+                    try:
+                        alt_s, alt_d = conceptual_model_response(
+                            alternative["solution"], alternative["boundary"], proc_t, Q, model_r,
+                            alternative["params"], observation_position=observation_position,
+                            inner_effects=inner_effects,
+                        )
+                        _workflow_plot(
+                            clean_t, clean_s, proc_t=proc_t, proc_s=proc_s, deriv_t=deriv_t, deriv=deriv,
+                            selected_period=selected_period, fit_period=(fit_start, fit_end),
+                            fitted_curve=(proc_t, alt_s, alt_d, alternative["model"]),
+                            title="Alternative analytical model fit",
+                            report_settings=_report_settings(cfg, location=data_location, radius=model_r, extra=[
+                                f"Geometry: {observation_position}; inner boundaries={inner_effects}.",
+                                f"Automatic-fit window: {fit_start:.6g}-{fit_end:.6g} s; objective=drawdown.",
+                                *([f"Selected flow period: {selected_period[0]:.6g}-{selected_period[1]:.6g} s."] if selected_period else []),
+                                *model_settings(alternative["solution"], alternative["boundary"], alternative["params"],
+                                                prefix="Alternative", result=alternative),
+                            ]),
+                            export_key="alternative_" + choice.replace(" | ", "_").replace(" ", "_"),
+                        )
+                    except (ValueError, FloatingPointError, RuntimeError) as exc:
+                        st.error(f"The selected alternative could not be plotted: {exc}")
+            elif compare_bundle:
+                st.info("The data or comparison settings changed. Fit selected alternatives again to update the table and plots.")
 
         st.markdown("##### Export and conclusion")
         export_df = pd.DataFrame({"time_s": proc_t, "drawdown_processed_m": proc_s})
