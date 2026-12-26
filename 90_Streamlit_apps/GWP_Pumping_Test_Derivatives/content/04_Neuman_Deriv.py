@@ -3,10 +3,9 @@ import numpy as np
 import matplotlib.pyplot as plt
 import scipy.special
 import streamlit as st
-from pathlib import Path
 from lesson_ui import topic_tabs
 from GWP_Pumping_Test_Derivatives_utils import load_md
-from fracture_text import labels_for
+from fracture_text import ASSETS, labels_for
 from neuman_derivative import neuman_response
 
 # Authors, institutions, and year
@@ -205,8 +204,8 @@ w_u_b = np.array(w_u_b)
 # --------------------------------------------------
 
 _lesson_label = labels_for(st.session_state.language, "aquifer_ui")
-MD_DIR  = Path("90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/md")
-CSS_DIR = Path("90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/css")
+MD_DIR  = ASSETS / "md"
+CSS_DIR = ASSETS / "css"
 
 
 st.header(_lesson_label("Understanding :violet[**Drawdown Derivatives**] with the :violet[**Neuman**] model for :violet[**unconfined aquifers**]"), divider = 'violet')
@@ -226,7 +225,7 @@ st.markdown(load_md(MD_DIR, "neuman_deriv_02.md", st.session_state.language))
 cent_co = st.columns((20, 60, 20))[1]
 with cent_co:
     st.image(
-        "90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/images/Neuman_Deriv_01.png",
+        str(ASSETS / "images" / "Neuman_Deriv_01.png"),
         caption=(
             "Drawdown and derivatives for the Neuman function."
         ),
@@ -1140,9 +1139,9 @@ columns_lic = st.columns((4,1,1))
 with columns_lic[0]:
     st.markdown(f'Developed by {", ".join(author_list)} ({year}). <br> {institution_text}', unsafe_allow_html=True)
 with columns_lic[1]:
-    st.image('90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/images/gw_logo_horiz-mini.png')
+    st.image(str(ASSETS / "images" / "gw_logo_horiz-mini.png"))
 with columns_lic[2]:
-    st.image('90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/images/CC_BY-SA_icon.png')
+    st.image(str(ASSETS / "images" / "CC_BY-SA_icon.png"))
 st.markdown(
     """
     <div style="font-size:0.85em;">

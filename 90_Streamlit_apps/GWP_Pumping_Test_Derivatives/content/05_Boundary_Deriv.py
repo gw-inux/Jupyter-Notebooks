@@ -3,9 +3,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 import scipy.special
 import streamlit as st
-from pathlib import Path
 from lesson_ui import topic_tabs
-from fracture_text import labels_for
+from fracture_text import ASSETS, labels_for
 tr = labels_for(st.session_state.get("language", "en"), "boundary_ui")
 from GWP_Pumping_Test_Derivatives_utils import load_md
 from fractured_aquifer import NETWORK, VERTICAL
@@ -335,8 +334,8 @@ def plot_image_well_geometry(
 # --------------------------------------------------
 # Streamlit page
 # --------------------------------------------------
-MD_DIR = Path("90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/md")
-CSS_DIR = Path("90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/css")
+MD_DIR = ASSETS / "md"
+CSS_DIR = ASSETS / "css"
 
 
 
@@ -1255,11 +1254,11 @@ with columns_lic[0]:
     )
 with columns_lic[1]:
     st.image(
-        "90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/images/gw_logo_horiz-mini.png"
+        str(ASSETS / "images" / "gw_logo_horiz-mini.png")
     )
 with columns_lic[2]:
     st.image(
-        "90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/images/CC_BY-SA_icon.png"
+        str(ASSETS / "images" / "CC_BY-SA_icon.png")
     )
 
 st.markdown(

@@ -1,55 +1,20 @@
-/* Measured-data page only. Colours follow MODFLOW Processing Lab sections. */
-.st-key-applied_workflow_navigation {
-    border: 2px solid #c2ccd7; border-radius: 15px;
-    padding: .55rem; background: #fbfcfd; margin: .75rem 0 1.1rem;
+/* Use the shared chapter tab layout, with the four measured-data colors. */
+.st-key-_applied_workflow_step_widget button:nth-of-type(1) { --nav-accent:#285B86; --nav-fill:#EAF2FA; --nav-border:#b5cfe3; }
+.st-key-_applied_workflow_step_widget button:nth-of-type(2) { --nav-accent:#895384; --nav-fill:#F7EBF5; --nav-border:#d9bfd6; }
+.st-key-_applied_workflow_step_widget button:nth-of-type(3) { --nav-accent:#ad7029; --nav-fill:#fff3e4; --nav-border:#e3c9a9; }
+.st-key-_applied_workflow_step_widget button:nth-of-type(4) { --nav-accent:#37775F; --nav-fill:#EDF6F0; --nav-border:#bdd9c5; }
+.st-key-_applied_workflow_step_widget button[aria-checked="true"],
+.st-key-_applied_workflow_step_widget button[data-testid="stBaseButton-segmented_controlActive"] {
+    outline: 2px solid var(--nav-accent); outline-offset: 1px;
 }
-.st-key-_applied_workflow_step_widget [data-testid="stButtonGroup"] > div,
-.st-key-_applied_workflow_step_widget [role="radiogroup"] {
-    display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px; width: 100%;
+.st-key-_applied_workflow_step_widget button:focus-visible {
+    outline: 2px solid var(--nav-accent); outline-offset: 2px;
 }
-.st-key-_applied_workflow_step_widget button:nth-of-type(1) { --nav-accent:#285B86; --nav-fill:#EAF2FA; }
-.st-key-_applied_workflow_step_widget button:nth-of-type(2) { --nav-accent:#895384; --nav-fill:#F7EBF5; }
-.st-key-_applied_workflow_step_widget button:nth-of-type(3) { --nav-accent:#ad7029; --nav-fill:#fff3e4; }
-.st-key-_applied_workflow_step_widget button:nth-of-type(4) { --nav-accent:#37775F; --nav-fill:#EDF6F0; }
-.st-key-_applied_workflow_step_widget button {
-    width: 100%; min-width: 0; min-height: 3.8rem; height: auto !important;
-    padding: .7rem .45rem !important; align-self: stretch;
-    border: 3px solid var(--nav-accent) !important; border-bottom-width: 5px !important;
-    border-radius: 10px !important; background: white !important;
-    color: var(--nav-accent) !important; white-space: normal;
-}
-.st-key-_applied_workflow_step_widget button p {
-    font-size: 1.04rem !important; font-weight: 750 !important;
-    line-height: 1.3 !important; color: inherit !important;
-    white-space: normal; overflow-wrap: anywhere;
-}
-.st-key-_applied_workflow_step_widget button[data-testid="stBaseButton-segmented_controlActive"],
-.st-key-_applied_workflow_step_widget button[aria-checked="true"] {
-    background: var(--nav-accent) !important; color: white !important;
-    box-shadow: inset 0 -2px 0 #0003;
-}
-.st-key-_applied_workflow_step_widget button:hover { background:var(--nav-fill) !important; }
-.st-key-_applied_workflow_step_widget button[aria-checked="true"]:hover { background:var(--nav-accent) !important; }
-.st-key-_applied_workflow_step_widget button:focus-visible { outline:2px solid var(--nav-accent); outline-offset:2px; }
 .applied-section-heading {
     border-bottom:3px solid var(--section-accent); background:var(--section-fill);
     color:var(--section-accent); padding:.6rem .8rem; margin:.2rem 0 1rem;
     border-radius:5px 5px 0 0; font-size:1.35rem; font-weight:650;
 }
-div[class*="st-key-applied_downloads_"] [data-testid="stDownloadButton"] button {
-    border:1px solid #77a68a !important; min-height:2.75rem;
-}
-div[class*="st-key-applied_downloads_"] div[class*="_png_300"] button {
-    background:#edf6ef !important; border-color:#a8c5ae !important; color:#294e35 !important;
-}
-div[class*="st-key-applied_downloads_"] div[class*="_png_600"] button {
-    background:#e0efe4 !important; border-color:#97bda2 !important; color:#294e35 !important;
-}
-div[class*="st-key-applied_downloads_"] div[class*="_pdf_300"] button {
-    background:#fbefdf !important; border-color:#d8ba92 !important; color:#6c4c25 !important;
-}
-div[class*="st-key-applied_downloads_"] button:hover { filter:brightness(.97); }
 .st-key-applied_section_1 { --section-accent:#285B86; --section-fill:#EAF2FA; }
 .st-key-applied_section_2 { --section-accent:#895384; --section-fill:#F7EBF5; }
 .st-key-applied_section_3 { --section-accent:#ad7029; --section-fill:#fff3e4; }
@@ -57,10 +22,4 @@ div[class*="st-key-applied_downloads_"] button:hover { filter:brightness(.97); }
 div[class*="st-key-applied_section_"] h5 { color:var(--section-accent); }
 div[class*="st-key-applied_section_"] [data-testid="stExpander"] > details > summary {
     border-left:3px solid var(--section-accent); background:var(--section-fill);
-}
-@media (max-width:640px) {
-    .st-key-_applied_workflow_step_widget [data-testid="stButtonGroup"] > div,
-    .st-key-_applied_workflow_step_widget [role="radiogroup"] {
-        grid-template-columns:repeat(2, minmax(0, 1fr));
-    }
 }

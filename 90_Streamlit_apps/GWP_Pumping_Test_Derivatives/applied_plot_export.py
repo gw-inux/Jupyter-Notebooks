@@ -27,6 +27,7 @@ WORKFLOW_COLORS = (
     ("#37775F", "#EDF6F0"),
 )
 _EXPORT_LOCK = RLock()
+_TRIAL_WARNING = "Automatic fit: NOT CONVERGED - trial curve"
 
 
 def workflow_heading(index: int, title: str) -> None:
@@ -64,15 +65,15 @@ def model_settings(solution, boundary, params, *, prefix="Manual", result=None) 
         fixed = {key: value for key, value in params.items() if key not in free}
         lines.append("Fitted parameters: " + ", ".join(free) + ". Held fixed: "
                      + (format_parameter_summary(fixed) if fixed else "none") + ".")
-        status = "converged" if result.get("success") else "NOT CONVERGED - trial curve"
+        status = "Automatic fit: converged" if result.get("success") else _TRIAL_WARNING
         times = result["time_fit"]
-        lines.append(f"Automatic fit: {status}; n={len(times)}; used time range={min(times):.4g}-{max(times):.4g} s; "
+        lines.append(f"{status}; n={len(times)}; used time range={min(times):.4g}-{max(times):.4g} s; "
                      f"RMSE={result['rmse']:.4g} m; MAE={result['mae']:.4g} m; AICc={result['aicc']:.4g}.")
         lines.extend("Fit note: " + note for note in result.get("fit_notes", []))
     return lines
 
 
-def annotate_figure(fig, data_name: str, settings: list[str]) -> None:
+def annotate_figure(fig, data_name: str, settings: list[str], *, full_explanation: bool = True) -> None:
     """Place the legend and wrapped provenance below the axes, without changing limits.
 
     Grow the page instead of shrinking the plotting area when a model has many
@@ -82,8 +83,14 @@ def annotate_figure(fig, data_name: str, settings: list[str]) -> None:
     width = fig.get_figwidth()
     plot_height = max(3.2, fig.get_figheight() - 1.35)
     wrap_width = max(50, int(width * 13))
+    notes = ["Data: " + data_name]
+    if full_explanation:
+        notes.extend(settings)
+        notes.append("Logarithmic axes: only positive values are displayed.")
+    elif any(line.startswith(_TRIAL_WARNING) for line in settings):
+        notes.append(_TRIAL_WARNING)
     lines = []
-    for text in ["Data: " + data_name, *settings, "Logarithmic axes: only positive values are displayed."]:
+    for text in notes:
         lines.extend(textwrap.wrap(str(text), width=wrap_width, break_long_words=True, break_on_hyphens=False) or [""])
     handles, labels = ax.get_legend_handles_labels()
     if ax.get_legend() is not None:
@@ -118,13 +125,20 @@ def figure_bytes(fig, format: str = "png", dpi: int = 300) -> bytes:
 
 
 def show_report_figure(fig, *, data_name: str, settings: list[str], key: str) -> None:
-    annotate_figure(fig, data_name, settings)
-    st.pyplot(fig)
-    # Match the MODFLOW Processing Lab: a centred, wrapping row of compact
-    # green-outlined downloads. Bind this figure so later reruns cannot relabel it.
+    # Reserve the plot above the controls. Read the toggle before rendering so
+    # the preview and all three downloads share one fully prepared figure.
+    preview = st.container()
+    controls = st.container(horizontal=True, horizontal_alignment="center", vertical_alignment="center",
+                            gap="small", key="applied_downloads_" + key)
+    with controls:
+        full = st.toggle("Full explanation", value=False, key="applied_full_explanation_" + key)
+    annotate_figure(fig, data_name, settings, full_explanation=full)
+    with preview:
+        st.pyplot(fig)
+    # Bind this figure so later reruns cannot relabel an earlier download.
     stem = re.sub(r"[^\w.-]+", "_", data_name, flags=re.UNICODE).strip("._")[:80] or "pumping_test"
     name = f"{stem}_{key}"
-    with st.container(horizontal=True, horizontal_alignment="center", gap="small", key="applied_downloads_" + key):
+    with controls:
         for fmt, dpi, label, suffix, mime in (
             ("png", 300, "Save PNG · 300 dpi", "_300dpi.png", "image/png"),
             ("png", 600, "Save PNG · 600 dpi", "_600dpi.png", "image/png"),
@@ -132,5 +146,5 @@ def show_report_figure(fig, *, data_name: str, settings: list[str], key: str) ->
         ):
             st.download_button(label, data=lambda fig=fig, fmt=fmt, dpi=dpi: figure_bytes(fig, fmt, dpi),
                                file_name=name + suffix, mime=mime, key=f"applied_{key}_{fmt}_{dpi}",
-                               on_click="ignore", width=180)
+                               on_click="ignore", width=151)
     plt.close(fig)

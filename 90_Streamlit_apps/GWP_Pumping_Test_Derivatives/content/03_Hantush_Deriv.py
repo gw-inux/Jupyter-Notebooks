@@ -5,11 +5,10 @@ import scipy.special
 from scipy.integrate import quad
 from functools import lru_cache
 import streamlit as st
-from pathlib import Path
 import pandas as pd
-from lesson_ui import topic_tabs
+from lesson_ui import action_button, mark_completed, topic_tabs
 from GWP_Pumping_Test_Derivatives_utils import load_md
-from fracture_text import labels_for
+from fracture_text import ASSETS, labels_for
 
 # Authors, institutions, and year
 year = 2026
@@ -490,8 +489,8 @@ def reset_inverse_state(v):
 # --------------------------------------------------
 
 _lesson_label = labels_for(st.session_state.language, "aquifer_ui")
-MD_DIR  = Path("90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/md")
-CSS_DIR = Path("90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/css")
+MD_DIR  = ASSETS / "md"
+CSS_DIR = ASSETS / "css"
 
 
 # st.title("Pumping test evaluation with :green[Drawdown Derivatives]")
@@ -510,7 +509,7 @@ st.markdown(load_md(MD_DIR, "hantush_deriv_02.md", st.session_state.language))
 left_co, cent_co, last_co = st.columns((20, 60, 20))
 with cent_co:
     st.image(
-        "90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/images/Hantush_Deriv_01.png",
+        str(ASSETS / "images" / "Hantush_Deriv_01.png"),
         caption="Drawdown and derivatives for the Hantush-Jacob function.",
     )
 
@@ -1085,9 +1084,13 @@ def inverse(v, r, Qs):
         # --------------------------------------------------
         # Optional regeneration of synthetic data
         # --------------------------------------------------
-        if st.button("Generate new synthetic measured data", key=f"regen_data_{v}"):
+        generation_marker = f"pt_hantush_generated_{v}"
+        if action_button("Generate new synthetic measured data", key=f"regen_data_{v}"):
             reset_inverse_state(v)
+            st.session_state[generation_marker] = (st.session_state[generation_key], geometry_key)
             st.rerun()
+        if st.session_state.get(generation_marker) == (generation, geometry_key):
+            mark_completed(f"regen_data_{v}")
     
         with col_1:
             with st.expander(":red[**Synthetic dataset**]", expanded=False):
@@ -1529,9 +1532,9 @@ with columns_lic[0]:
         unsafe_allow_html=True,
     )
 with columns_lic[1]:
-    st.image("90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/images/gw_logo_horiz-mini.png")
+    st.image(str(ASSETS / "images" / "gw_logo_horiz-mini.png"))
 with columns_lic[2]:
-    st.image("90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/images/CC_BY-SA_icon.png")
+    st.image(str(ASSETS / "images" / "CC_BY-SA_icon.png"))
 st.markdown(
     """
     <div style="font-size:0.85em;">

@@ -1,9 +1,8 @@
-import os
 from base64 import b64encode
 from pathlib import Path
 
 import streamlit as st
-from fracture_text import labels_for
+from fracture_text import ASSETS, labels_for
 
 
 # --------------------------------------------------
@@ -32,7 +31,8 @@ def _navigate_to(path: str):
 # Application parameters
 # --------------------------------------------------
 
-DEFAULT_START_PAGE = "90_Streamlit_apps/GWP_Pumping_Test_Derivatives/content/GWP_Pumping_Test_Derivatives_Start.py"
+APP_ROOT = Path(__file__).resolve().parent
+DEFAULT_START_PAGE = "content/GWP_Pumping_Test_Derivatives_Start.py"
 
 
 # --------------------------------------------------
@@ -50,6 +50,9 @@ elif st.session_state.language == "id":
 
 if "selected_path" not in st.session_state:
     st.session_state.selected_path = DEFAULT_START_PAGE
+else:
+    # Earlier releases stored the repository-relative path in session state.
+    st.session_state.selected_path = "content/" + Path(st.session_state.selected_path).name
 
 if "prev_path" not in st.session_state:
     st.session_state.prev_path = st.session_state.selected_path
@@ -92,60 +95,8 @@ st.sidebar.markdown(
 # CSS Styling
 # --------------------------------------------------
 
-st.markdown("""
-    <style>
-    section[data-testid="stSidebar"] [class*="st-key-btn_"] button {
-        background: none !important;
-        border: none !important;
-        padding: 0.3rem 0.6rem !important;
-        text-align: left !important;
-        font-size: 1.2rem !important;
-        font-weight: 700 !important;
-        cursor: pointer !important;
-        margin-top: -1rem;
-    }
-    section[data-testid="stSidebar"] [class*="st-key-btn_"] button:focus,
-    section[data-testid="stSidebar"] [class*="st-key-btn_"] button:active,
-    section[data-testid="stSidebar"] [class*="st-key-btn_"] button:hover {
-        background-color: rgba(44, 123, 229, 0.1) !important;
-        border-radius: 5px !important;
-    }
-    section[data-testid="stSidebar"] .block-container .stButton {
-        margin-top: 0rem !important;
-        margin-bottom: 0rem !important;
-        padding-top: 0rem !important;
-        padding-bottom: 0rem !important;
-    }
-    section[data-testid="stSidebar"] [class*="st-key-btn_"] button {
-        line-height: 1.1 !important;
-    }
-    .st-key-pt_languages button {
-        min-height: 2.4rem;
-        min-width: 3.5rem;
-        padding: .25rem .2rem;
-        white-space: nowrap;
-    }
-    .st-key-pt_languages button p {
-        font-weight: 600;
-        font-size: .875rem;
-    }
-    .st-key-pt_languages button img {
-        height: 1.15rem;
-        max-height: 1.15rem;
-        vertical-align: middle;
-    }
-    .st-key-pt_languages button[kind="primary"] {
-        background: #0b79af;
-        border-color: #0b79af;
-        color: white;
-    }
-    .st-key-pt_languages button:focus-visible {
-        outline: 2px solid #0b79af;
-        outline-offset: 2px;
-    }
-    </style>
-""", unsafe_allow_html=True)
-
+button_styles = ASSETS / "css" / "action_buttons.css"
+st.html(button_styles)
 
 if st.session_state.language in {"ar", "ur", "fa"}:
     st.markdown("""<style>
@@ -179,7 +130,7 @@ pages = [
             fr="📕 Introduction",
             zh="📕 引言",
         ),
-        "path": "90_Streamlit_apps/GWP_Pumping_Test_Derivatives/content/01_Theis_Deriv_Ini.py",
+        "path": "content/01_Theis_Deriv_Ini.py",
         "before": "topics",
         "after": "aquifer_types",
     },
@@ -194,7 +145,7 @@ pages = [
             fr="🔵 Aquifère captif",
             zh="🔵 承压含水层",
         ),
-        "path": "90_Streamlit_apps/GWP_Pumping_Test_Derivatives/content/02_Theis_Deriv.py",
+        "path": "content/02_Theis_Deriv.py",
     },
     {
         "id": "semi_confined_aquifer",
@@ -207,7 +158,7 @@ pages = [
             fr="🟢 Aquifère semi-captif",
             zh="🟢 半承压含水层",
         ),
-        "path": "90_Streamlit_apps/GWP_Pumping_Test_Derivatives/content/03_Hantush_Deriv.py",
+        "path": "content/03_Hantush_Deriv.py",
     },
     {
         "id": "unconfined_aquifer",
@@ -220,7 +171,7 @@ pages = [
             fr="🟣 Aquifère libre",
             zh="🟣 潜水含水层",
         ),
-        "path": "90_Streamlit_apps/GWP_Pumping_Test_Derivatives/content/04_Neuman_Deriv.py",
+        "path": "content/04_Neuman_Deriv.py",
     },
     {
         "id": "fractured_aquifer",
@@ -233,7 +184,7 @@ pages = [
             fr="🔴 Aquifère fracturé",
             zh="🔴 裂隙含水层",
         ),
-        "path": "90_Streamlit_apps/GWP_Pumping_Test_Derivatives/content/04_Fractured_Deriv.py",
+        "path": "content/04_Fractured_Deriv.py",
         "after": "applied_derivatives",
     },
     {
@@ -247,7 +198,7 @@ pages = [
             fr="🟤 Limites internes",
             zh="🟤 内部边界条件",
         ),
-        "path": "90_Streamlit_apps/GWP_Pumping_Test_Derivatives/content/05_Inner_Boundary_Deriv.py",
+        "path": "content/05_Inner_Boundary_Deriv.py",
     },
     {
         "id": "boundary_effects",
@@ -260,7 +211,7 @@ pages = [
             fr="🟠 Limites externes",
             zh="🟠 外部边界条件",
         ),
-        "path": "90_Streamlit_apps/GWP_Pumping_Test_Derivatives/content/05_Boundary_Deriv.py",
+        "path": "content/05_Boundary_Deriv.py",
     },
     {
         "id": "measured_data",
@@ -273,7 +224,7 @@ pages = [
             fr="🟡 Dérivées avec données mesurées",
             zh="🟡 实测数据的导数分析",
         ),
-        "path": "90_Streamlit_apps/GWP_Pumping_Test_Derivatives/content/06_Applied_Deriv.py",
+        "path": "content/06_Applied_Deriv.py",
         "after": "further_resources",
     },
     {
@@ -287,7 +238,7 @@ pages = [
             fr="📚 Pour en savoir plus",
             zh="📚 进一步学习",
         ),
-        "path": "90_Streamlit_apps/GWP_Pumping_Test_Derivatives/content/GWP_Pumping_Test_Derivatives_LearningMore.py",
+        "path": "content/GWP_Pumping_Test_Derivatives_LearningMore.py",
         "after": "additional_information",
     },
     {
@@ -301,7 +252,7 @@ pages = [
             fr="📌 Abréviations",
             zh="📌 缩略语",
         ),
-        "path": "90_Streamlit_apps/GWP_Pumping_Test_Derivatives/content/GWP_Pumping_Test_Derivatives_Abbreviations.py",
+        "path": "content/GWP_Pumping_Test_Derivatives_Abbreviations.py",
     },
     {
         "id": "references",
@@ -314,7 +265,7 @@ pages = [
             fr="📖 Références",
             zh="📖 参考文献",
         ),
-        "path": "90_Streamlit_apps/GWP_Pumping_Test_Derivatives/content/GWP_Pumping_Test_Derivatives_References.py",
+        "path": "content/GWP_Pumping_Test_Derivatives_References.py",
     },
     {
         "id": "about",
@@ -327,7 +278,7 @@ pages = [
             fr="ℹ️ À propos",
             zh="ℹ️ 关于",
         ),
-        "path": "90_Streamlit_apps/GWP_Pumping_Test_Derivatives/content/GWP_Pumping_Test_Derivatives_About.py",
+        "path": "content/GWP_Pumping_Test_Derivatives_About.py",
     },
 ]
 
@@ -348,7 +299,8 @@ if st.sidebar.button(
         fr="💦 Vue d'ensemble",
         zh="💦 概览",
     ),
-    key="btn_overview",
+    key="btn_overview", width="stretch",
+    type="primary" if st.session_state.selected_path == DEFAULT_START_PAGE else "secondary",
 ):
     _navigate_to(DEFAULT_START_PAGE)
 
@@ -374,9 +326,8 @@ for page in pages:
     path = page["path"]
 
     is_selected = st.session_state.selected_path == path
-    display_label = f"{label} 👈" if is_selected else label
-
-    if st.sidebar.button(display_label, key=f"btn_{page['id']}"):
+    if st.sidebar.button(label, key=f"btn_{page['id']}", width="stretch",
+                         type="primary" if is_selected else "secondary"):
         _navigate_to(path)
 
     if page.get("after") == "aquifer_types":
@@ -469,7 +420,7 @@ LANGUAGES = {
 
 
 def _language_label(code, region, name):
-    path = Path(__file__).resolve().parent / "assets" / "flags" / f"{region}.png"
+    path = ASSETS / "images" / "flags" / f"{region}.png"
     try:
         png = b64encode(path.read_bytes()).decode("ascii")
     except OSError:
@@ -482,10 +433,10 @@ def _select_language(code):
 
 
 # Allow at most four buttons per row and wrap at narrower sidebar widths.
-with st.sidebar.container(key="pt_languages", horizontal=True, width=260, gap="xxsmall"):
+with st.sidebar.container(key="pt_languages", horizontal=True, horizontal_alignment="center", gap="xxsmall"):
     for code, (region, name) in LANGUAGES.items():
         st.button(
-            _language_label(code, region, name), key=f"lang_{code}", help=name,
+            _language_label(code, region, name), key=f"lang_{code}", help=name, width=56,
             type="primary" if code == st.session_state.language else "secondary",
             on_click=_select_language, args=(code,),
         )
@@ -538,9 +489,9 @@ if selected_layout != st.session_state.layout_choice:
 # --------------------------------------------------
 
 if st.session_state.selected_path:
-    path = st.session_state.selected_path
+    path = APP_ROOT / st.session_state.selected_path
 
-    if os.path.exists(path):
+    if path.is_file():
         with open(path, "r", encoding="utf-8") as f:
             exec(f.read(), globals())
     else:

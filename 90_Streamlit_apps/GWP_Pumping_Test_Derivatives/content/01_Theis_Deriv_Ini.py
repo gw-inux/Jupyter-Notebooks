@@ -4,11 +4,10 @@ import matplotlib.pyplot as plt
 import scipy.special
 import math
 import streamlit as st
-from pathlib import Path
 import pandas as pd
 from lesson_ui import topic_tabs
 from GWP_Pumping_Test_Derivatives_utils import load_md
-from fracture_text import labels_for
+from fracture_text import ASSETS, labels_for
 from GWP_Pumping_Test_Derivatives_utils import ui_text
 
 # ------------------------------------------------------------
@@ -267,8 +266,8 @@ def update_S(v):
 # --------------------------------------------------
 
 _lesson_label = labels_for(st.session_state.language, "aquifer_ui")
-MD_DIR  = Path("90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/md")
-CSS_DIR = Path("90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/css")
+MD_DIR  = ASSETS / "md"
+CSS_DIR = ASSETS / "css"
 
 
 #st.title("Pumping Test Evaluation with :blue[Derivatives]")
@@ -300,7 +299,7 @@ st.markdown(load_md(MD_DIR, "theis_deriv_ini_02.md", st.session_state.language))
 left_co, cent_co, last_co = st.columns((20, 60, 20))
 with cent_co:
     st.image(
-        "90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/images/Theis_Deriv_Ini_01.png",
+        str(ASSETS / "images" / "Theis_Deriv_Ini_01.png"),
         caption=(
             "Theis drawdown and drawdown derivative."
         ),
@@ -338,19 +337,19 @@ w_u = well_function(u)
 # --------------------------------------------------
 MEASURED_DATASETS = {
     "INI_01": {
-        "file": Path("90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/data/Theis_INI_01.csv"),
+        "file": ASSETS / "data/Theis_INI_01.csv",
         "r": 100.0,          # m
         "b": 10.0,           # m
         "Qs": 1000/86400,     # m^3/s
     },
     "INI_02": {
-        "file": Path("90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/data/Theis_INI_02.csv"),
+        "file": ASSETS / "data/Theis_INI_02.csv",
         "r": 100.0,          # m
         "b": 10.0,           # m
         "Qs": 1000/86400,     # m^3/s
     },
     "INI_03": {
-        "file": Path("90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/data/Theis_INI_03.csv"),
+        "file": ASSETS / "data/Theis_INI_03.csv",
         "r": 100.0,          # m
         "b": 10.0,           # m
         "Qs": 1000/86400,     # m^3/s
@@ -524,7 +523,7 @@ def inverse(v):
                 b = dataset_info["b"]
                 Qs = dataset_info["Qs"]
                 Qd = Qs * 60 * 60 * 24
-                st.write(f"**File:** `{csv_file}`")
+                st.write(f"**File:** `{csv_file.name}`")
                 st.write(f"**r:** {r:.2f} m")
                 st.write(f"**b:** {b:.2f} m")
                 st.write(f"**Q:** {Qs:.2e} m³/s")
@@ -635,7 +634,7 @@ def inverse(v):
                 Qs = dataset_info["Qs"]
                 Qd = Qs * 60 * 60 * 24
 
-                st.write(f"**File:** `{csv_file}`")
+                st.write(f"**File:** `{csv_file.name}`")
                 st.write(f"**r:** {r:.2f} m")
                 st.write(f"**b:** {b:.2f} m")
                 st.write(f"**Q:** {Qs:.2e} m³/s")
@@ -748,7 +747,7 @@ def inverse(v):
                 Qs = dataset_info["Qs"]
                 Qd = Qs * 60 * 60 * 24
 
-                st.write(f"**File:** `{csv_file}`")
+                st.write(f"**File:** `{csv_file.name}`")
                 st.write(f"**r:** {r:.2f} m")
                 st.write(f"**b:** {b:.2f} m")
                 st.write(f"**Q:** {Qs:.2e} m³/s")
@@ -1094,7 +1093,7 @@ st.markdown(load_md(MD_DIR, "theis_deriv_ini_05.md", st.session_state.language))
 left_co, cent_co, last_co = st.columns((30, 40, 30))
 with cent_co:
     st.image(
-        "90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/images/Theis_Deriv_Ini_02.png",
+        str(ASSETS / "images" / "Theis_Deriv_Ini_02.png"),
         caption=(
             "Idealized Catchment."
         ),
@@ -1145,9 +1144,9 @@ columns_lic = st.columns((4,1,1))
 with columns_lic[0]:
     st.markdown(f'Developed by {", ".join(author_list)} ({year}). <br> {institution_text}', unsafe_allow_html=True)
 with columns_lic[1]:
-    st.image('90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/images/gw_logo_horiz-mini.png')
+    st.image(str(ASSETS / "images" / "gw_logo_horiz-mini.png"))
 with columns_lic[2]:
-    st.image('90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/images/CC_BY-SA_icon.png')
+    st.image(str(ASSETS / "images" / "CC_BY-SA_icon.png"))
 st.markdown(
     """
     <div style="font-size:0.85em;">

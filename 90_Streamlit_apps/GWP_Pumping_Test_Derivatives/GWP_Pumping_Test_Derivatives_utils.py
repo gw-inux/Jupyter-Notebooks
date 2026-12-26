@@ -5,7 +5,6 @@ import numpy as np
 
 # Make docs/ relative to THIS file, not the working directory
 DOCS_DIR = (Path(__file__).parent / "docs").resolve()
-DOCS_DIR.mkdir(parents=True, exist_ok=True)
 
 ALLOWED = re.compile(r"^[A-Za-z0-9_\-]+\.md$")
 

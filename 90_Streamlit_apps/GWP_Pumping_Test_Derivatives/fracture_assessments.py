@@ -8,6 +8,8 @@ from pathlib import Path
 
 import streamlit as st
 
+from lesson_ui import action_button
+
 _QUESTIONS = Path(__file__).resolve().parent / "assets" / "questions"
 _STAGE = {"initial": "01", "progress": "02", "final": "03"}
 _CHECK = {
@@ -51,7 +53,7 @@ def render_assessment(stage: str, lang: str) -> None:
             # the correct choices out of widget keys in the browser.
             key = f"fa_{stage}_q{i}"
             # A nested block allows multiline labels in narrow columns.
-            with column.container():
+            with column.container(key=f"pt_choices_{key}"):
                 st.markdown(f"**Q{i}. {item['question']}**")
                 labels = list(item["options"])
                 correct = list(item["options"].values())
@@ -65,7 +67,8 @@ def render_assessment(stage: str, lang: str) -> None:
                         st.checkbox(label, key=f"{key}_{letter}")
                         for letter, label in zip("ABCD", labels)
                     ]
-                if st.button(_CHECK.get(lang, _CHECK["en"]), key=f"{key}_check"):
+            with column:
+                if action_button(_CHECK.get(lang, _CHECK["en"]), key=f"{key}_check", required=True):
                     st.session_state[key] = selected
                 if st.session_state.get(key) == selected:
                     if selected == correct:

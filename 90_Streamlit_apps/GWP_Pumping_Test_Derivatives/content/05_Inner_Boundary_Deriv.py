@@ -4,10 +4,9 @@ from __future__ import annotations
 import numpy as np
 import matplotlib.pyplot as plt
 import streamlit as st
-from pathlib import Path
 
 from lesson_ui import topic_tabs
-from fracture_text import labels_for
+from fracture_text import ASSETS, labels_for
 tr = labels_for(st.session_state.get("language", "en"), "boundary_ui")
 from applied_derivative_utils import theis_response
 from inner_boundary_utils import pumping_well_response, theis_skin_response
@@ -28,10 +27,7 @@ institution_list = [f"<sup>{i}</sup> {inst}" for i, inst in institutions.items()
 institution_text = ", ".join(institution_list)
 
 # Project paths / styling
-APP_ROOT = Path("90_Streamlit_apps/GWP_Pumping_Test_Derivatives")
-if not APP_ROOT.exists():
-    APP_ROOT = Path.cwd()
-CSS_DIR = APP_ROOT / "assets" / "css"
+CSS_DIR = ASSETS / "css"
 
 
 
@@ -406,6 +402,6 @@ with columns_lic[0]:
         unsafe_allow_html=True,
     )
 with columns_lic[1]:
-    st.image(str(APP_ROOT / "assets" / "images" / "gw_logo_horiz-mini.png"))
+    st.image(str(ASSETS / "images" / "gw_logo_horiz-mini.png"))
 with columns_lic[2]:
-    st.image(str(APP_ROOT / "assets" / "images" / "CC_BY-SA_icon.png"))
+    st.image(str(ASSETS / "images" / "CC_BY-SA_icon.png"))

@@ -6,9 +6,8 @@ import scipy.interpolate as interp
 import math
 import pandas as pd
 import streamlit as st
-from streamlit_extras.stateful_button import button
+from fracture_text import ASSETS
 import json
-from streamlit_book import multiple_choice
 from streamlit_scroll_to_top import scroll_to_here
 
 # Track the current page
@@ -98,9 +97,9 @@ columns_lic = st.columns((4,1,1))
 with columns_lic[0]:
     st.markdown(f'Developed by {", ".join(author_list)} ({year}). <br> {institution_text}', unsafe_allow_html=True)
 with columns_lic[1]:
-    st.image('90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/images/gw_logo_horiz-mini.png')
+    st.image(str(ASSETS / "images" / "gw_logo_horiz-mini.png"))
 with columns_lic[2]:
-    st.image('90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/images/CC_BY-SA_icon.png')
+    st.image(str(ASSETS / "images" / "CC_BY-SA_icon.png"))
 st.markdown(
     """
     <div style="font-size:0.85em;">

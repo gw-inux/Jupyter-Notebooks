@@ -3,16 +3,17 @@ from __future__ import annotations
 
 import hashlib
 import json
-from pathlib import Path
 
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter, NullFormatter
 import numpy as np
 import pandas as pd
 import streamlit as st
+from fracture_text import ASSETS
 
 from GWP_Pumping_Test_Derivatives_utils import load_css
 from fractured_aquifer import NETWORK, VERTICAL, min_boundary_distance
+from lesson_ui import action_button, centered_download, mark_completed, style_topic_tabs
 from applied_parameter_help import parameter_help, log_parameter_help
 from applied_plot_export import (
     workflow_heading, processing_settings, model_settings, show_report_figure,
@@ -54,15 +55,12 @@ for i, inst in institutions.items():
 institution_text = ", ".join(institution_list)
 
 # ------------------------------------------------------------
-# Paths (retain project convention, with a local fallback)
+# Paths relative to the installed module
 # ------------------------------------------------------------
 
-APP_ROOT = Path("90_Streamlit_apps/GWP_Pumping_Test_Derivatives")
-if not APP_ROOT.exists():
-    APP_ROOT = Path(__file__).resolve().parents[1]
 
-CSS_DIR = APP_ROOT / "assets" / "css"
-DATA_DIR = APP_ROOT / "assets" / "data"
+CSS_DIR = ASSETS / "css"
+DATA_DIR = ASSETS / "data"
 APPLIED_DATA_DIR = DATA_DIR / "applied"
 
 load_css(CSS_DIR, "applied_workflow.css")
@@ -146,6 +144,7 @@ def _workflow_navigation(labels: list[str]):
         if value in labels:
             st.session_state[state_key] = value
 
+    style_topic_tabs(widget_key, len(labels), "var(--nav-accent)", "var(--nav-fill)", "var(--nav-border)")
     with st.container(key="applied_workflow_navigation"):
         selected = st.segmented_control(
             "Workflow section", options=labels, key=widget_key,
@@ -874,11 +873,12 @@ The default processing is intentionally **defensive**: no statistical outlier is
 # ------------------------------------------------------------
 
 with st.expander("**Data source and test information**", expanded=True):
+    style_topic_tabs("applied_source", 2, "#236b45", "#eef7f0", "#bdd9c5")
     source = st.segmented_control(
         "**Data source**",
         ["Example dataset", "Upload own CSV"],
         default="Example dataset",
-        key="applied_source",
+        key="applied_source", width="stretch",
     )
 
     metadata_row = None
@@ -935,7 +935,7 @@ with st.expander("**Data source and test information**", expanded=True):
         example_info = examples.loc[examples["file"] == example_file]
         if not example_info.empty and (APPLIED_DATA_DIR / example_file).is_file():
             template = upload_template(_read_csv(str(APPLIED_DATA_DIR / example_file)), example_info.iloc[0])
-            st.download_button(
+            centered_download(
                 "Download CSV template with synthetic fractured-aquifer data",
                 data=_to_csv_bytes(template),
                 file_name="pumping_test_template.csv",
@@ -965,6 +965,8 @@ with st.expander("**Data source and test information**", expanded=True):
             st.error(f"The CSV could not be read: {exc}")
             st.stop()
 
+        # Once the CSV is readable, choosing another file becomes optional.
+        st.html("<style>.st-key-applied_upload { --action-color: var(--pt-green); }</style>")
         id_col, notes_col = st.columns((1, 2))
         id_col.text_input("Test ID (optional)", value=test_info.get("test_id", ""), key="applied_test_id")
         notes_col.text_input(
@@ -1679,9 +1681,9 @@ if workflow_active[3]:
             manual_params,
         )
 
-        run_fit = st.button(
+        run_fit = action_button(
             "**Automatic fit from the manual parameters**",
-            type="primary",
+            required=True,
             disabled=(manual_curve is None or len(fit_t) < 8),
             key="applied_run_primary_fit",
         )
@@ -1722,6 +1724,8 @@ if workflow_active[3]:
 
         fitted_curve = None
         if fit_result:
+            if fit_result.get("success"):
+                mark_completed("applied_run_primary_fit")
             fitted_s, fitted_d = conceptual_model_response(
                 solution,
                 boundary,
@@ -1838,7 +1842,7 @@ if workflow_active[3]:
                 observation_position,
                 inner_effects,
             )
-            if st.button(
+            if action_button(
                 "Fit selected alternatives",
                 disabled=(not compare_choices or len(fit_t) < 8),
                 key="applied_run_compare",
@@ -1872,6 +1876,8 @@ if workflow_active[3]:
 
             compare_bundle = st.session_state.get("applied_compare_bundle")
             if compare_bundle and compare_bundle.get("signature") == compare_signature:
+                if any(result.get("success") for result in compare_bundle.get("results", [])):
+                    mark_completed("applied_run_compare")
                 rows = []
                 for result in compare_bundle.get("results", []):
                     if "error" in result:
@@ -1923,7 +1929,7 @@ if workflow_active[3]:
                     "AICc here is a screening aid based on unweighted residuals after a weighted drawdown fit. "
                     "Compare the same observations and processing. Check convergence, well construction, stratigraphy and known boundaries."
                 )
-                st.download_button(
+                centered_download(
                     "Download alternative-fit comparison as CSV",
                     data=_to_csv_bytes(comparison),
                     file_name="pumping_test_model_comparison.csv",
@@ -1998,15 +2004,13 @@ if workflow_active[3]:
                 (proc_t >= selected_period[0]) & (proc_t <= selected_period[1])
             )
 
-        c1, c2 = st.columns(2)
-        with c1:
+        with st.container(horizontal=True, horizontal_alignment="center", gap="small"):
             st.download_button(
                 "Download processed data as CSV",
                 data=_to_csv_bytes(export_df),
                 file_name="pumping_test_processed_derivative.csv",
                 mime="text/csv",
             )
-        with c2:
             if source == "Example dataset":
                 example_bytes = (APPLIED_DATA_DIR / metadata_row["file"]).read_bytes()
                 st.download_button(
@@ -2059,9 +2063,9 @@ with columns_lic[0]:
         unsafe_allow_html=True,
     )
 with columns_lic[1]:
-    st.image(APP_ROOT / "assets" / "images" / "gw_logo_horiz-mini.png")
+    st.image(ASSETS / "images" / "gw_logo_horiz-mini.png")
 with columns_lic[2]:
-    st.image(APP_ROOT / "assets" / "images" / "CC_BY-SA_icon.png")
+    st.image(ASSETS / "images" / "CC_BY-SA_icon.png")
 st.markdown(
     """
     <div style="font-size:0.85em;">

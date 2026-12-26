@@ -1,4 +1,5 @@
 import streamlit as st
+from fracture_text import ASSETS
 from streamlit_scroll_to_top import scroll_to_here
 
 # ---------- Track the current page
@@ -70,7 +71,7 @@ st.subheader('About the Developers', divider = 'green')
     
 left_co2, cent_co2 = st.columns((20,60))
 with left_co2:
-    st.image('90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/images/thomasreimann.png')
+    st.image(str(ASSETS / "images" / "thomasreimann.png"))
 with cent_co2:
     st.markdown(
         """
@@ -83,7 +84,7 @@ with cent_co2:
     )
 left_co3, cent_co3 = st.columns((20,60))
 with left_co3:
-    st.image('90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/images/eileen.poeter.jpg')
+    st.image(str(ASSETS / "images" / "eileen.poeter.jpg"))
 with cent_co3:
     st.markdown(
         """
@@ -135,9 +136,9 @@ columns_lic = st.columns((4,1,1))
 with columns_lic[0]:
     st.markdown(f'Developed by {", ".join(author_list)} ({year}). <br> {institution_text}', unsafe_allow_html=True)
 with columns_lic[1]:
-    st.image('90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/images/gw_logo_horiz-mini.png')
+    st.image(str(ASSETS / "images" / "gw_logo_horiz-mini.png"))
 with columns_lic[2]:
-    st.image('90_Streamlit_apps/GWP_Pumping_Test_Derivatives/assets/images/CC_BY-SA_icon.png')
+    st.image(str(ASSETS / "images" / "CC_BY-SA_icon.png"))
 st.markdown(
     """
     <div style="font-size:0.85em;">

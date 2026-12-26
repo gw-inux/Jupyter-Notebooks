@@ -1,0 +1,150 @@
+/* Streamlit controls created by this module. Widget-specific controls such as
+   plot tools, sliders, numeric steppers and the upload removal icon stay native. */
+:root { --pt-red: #b23240; --pt-green: #287054; }
+div[class*="st-key-pt_action_required_"], .st-key-applied_upload {
+    --action-color: var(--pt-red);
+}
+div[class*="st-key-pt_action_optional_"], [data-testid="stDownloadButton"] {
+    --action-color: var(--pt-green);
+}
+:is(div[class*="st-key-pt_action_"] [data-testid="stButton"],
+    [data-testid="stDownloadButton"],
+    .st-key-applied_upload [data-testid="stFileUploaderDropzone"]) button {
+    background: var(--action-bg, var(--action-color)) !important;
+    color: var(--action-fg, white) !important;
+    border: 3px solid var(--action-color) !important;
+    border-radius: .55rem;
+    min-height: 2.75rem;
+    height: auto;
+    font-weight: 600;
+    justify-content: center;
+    text-align: center;
+}
+:is(div[class*="st-key-pt_action_"], [data-testid="stDownloadButton"],
+    .st-key-applied_upload [data-testid="stFileUploaderDropzone"]) button p {
+    color: inherit !important;
+    font-weight: inherit;
+    text-align: center !important;
+    white-space: normal;
+    line-height: 1.25;
+}
+:is(div[class*="st-key-pt_action_"], [data-testid="stDownloadButton"],
+    .st-key-applied_upload [data-testid="stFileUploaderDropzone"]) button:hover:not(:disabled) {
+    filter: brightness(.94);
+}
+:is(div[class*="st-key-pt_action_"], [data-testid="stDownloadButton"],
+    .st-key-applied_upload [data-testid="stFileUploaderDropzone"]) button:focus-visible {
+    outline: 2px solid var(--action-color); outline-offset: 3px;
+}
+div[class*="st-key-pt_action_"] button:disabled {
+    color: #5d6771 !important; background: #eef0f3 !important; border-color: #ccd2d8 !important;
+}
+div[class*="st-key-applied_downloads_"] button {
+    padding-inline: .35rem;
+}
+div[class*="st-key-applied_downloads_"] button p { font-size: .875rem; }
+.st-key-applied_upload [data-testid="stFileUploaderDropzone"] {
+    flex-direction: column; justify-content: center; align-items: center; gap: .55rem;
+}
+
+/* Sidebar destinations and language choices form two centered selector groups.
+   A filled selection distinguishes the current page or language. */
+section[data-testid="stSidebar"] [class*="st-key-btn_"] [data-testid="stButton"] {
+    margin: -.32rem 0;
+}
+section[data-testid="stSidebar"] :is([class*="st-key-btn_"], .st-key-pt_languages) button {
+    background: #eef7f1 !important; color: #20583f !important;
+    border: 1px solid #c1d9cb !important;
+    border-radius: .45rem;
+    padding: .3rem .5rem;
+    min-height: 2.25rem;
+    height: auto;
+    justify-content: center;
+}
+section[data-testid="stSidebar"] :is([class*="st-key-btn_"], .st-key-pt_languages) button p {
+    color: inherit !important; line-height: 1.25; text-align: center !important;
+    white-space: normal; overflow-wrap: anywhere;
+}
+section[data-testid="stSidebar"] :is([class*="st-key-btn_"], .st-key-pt_languages)
+    button:is([kind="primary"], [data-testid="stBaseButton-primary"]) {
+    background: var(--pt-green) !important; color: white !important;
+    border-color: var(--pt-green) !important;
+}
+section[data-testid="stSidebar"] :is([class*="st-key-btn_"], .st-key-pt_languages) button:hover {
+    border-color: var(--pt-green) !important;
+}
+section[data-testid="stSidebar"] :is([class*="st-key-btn_"], .st-key-pt_languages) button:focus-visible {
+    outline: 2px solid var(--pt-green); outline-offset: 2px;
+}
+.st-key-pt_languages {
+    margin-inline: auto; max-width: 240px; justify-content: center;
+}
+section[data-testid="stSidebar"] .st-key-pt_languages button {
+    padding: .25rem .125rem;
+}
+.st-key-pt_languages button p {
+    font-weight: 600; font-size: .875rem !important;
+}
+.st-key-pt_languages button img {
+    height: 1.15rem; width: auto; vertical-align: middle;
+}
+
+/* Each question has its own feedback. Derive the outline from the live feedback
+   so a fragment rerun removes the outline as soon as the answer changes. */
+.stColumn:has(> .stVerticalBlock > .stElementContainer > [data-testid="stAlert"])
+    [class*="st-key-pt_action_required_fa_"] {
+    --action-bg: white;
+    --action-fg: var(--action-color);
+}
+
+/* Equal-height question and command rows within each pair. The native columns
+   stack on phones, keeping each question, action and feedback together. */
+@media (min-width: 641px) {
+    @supports (grid-template-rows: subgrid) {
+        .stHorizontalBlock:has(> .stColumn [class*="st-key-pt_choices_"]) {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-rows: auto auto auto;
+            align-items: stretch;
+            row-gap: 0;
+        }
+        .stColumn:has([class*="st-key-pt_choices_"]),
+        .stColumn:has([class*="st-key-pt_choices_"]) > .stVerticalBlock {
+            display: grid;
+            grid-template-rows: subgrid;
+            grid-row: 1 / -1;
+            width: 100%;
+            min-width: 0;
+            row-gap: 0;
+        }
+        .stColumn:has([class*="st-key-pt_choices_"]) > .stVerticalBlock > :not(:first-child) {
+            margin-top: 1rem;
+        }
+    }
+}
+
+/* Symmetric rows of four, two or one, based on the actual available plot width.
+   The centered flex layout remains available in browsers without container queries. */
+@supports (container-type: inline-size) {
+    [data-testid="stLayoutWrapper"]:has(> [class*="st-key-applied_downloads_"]) {
+        container-type: inline-size;
+        container-name: export-row;
+    }
+    [data-testid="stLayoutWrapper"] > div[class*="st-key-applied_downloads_"] {
+        display: grid;
+        grid-template-columns: repeat(4, 151px);
+        justify-content: center;
+        justify-items: center;
+        align-items: center;
+    }
+    @container export-row (width < 652px) {
+        [data-testid="stLayoutWrapper"] > div[class*="st-key-applied_downloads_"] {
+            grid-template-columns: repeat(2, 151px);
+        }
+    }
+    @container export-row (width < 318px) {
+        [data-testid="stLayoutWrapper"] > div[class*="st-key-applied_downloads_"] {
+            grid-template-columns: minmax(0, 151px);
+        }
+    }
+}
