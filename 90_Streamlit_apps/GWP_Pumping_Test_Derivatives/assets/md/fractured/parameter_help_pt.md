@@ -2,10 +2,10 @@
 Resistência adimensional na interface matriz–fratura. Valores maiores retardam a drenagem da matriz. Zero permite a troca sem resistência. O skin do poço $S_F$ atua em outra interface.
 
 <!-- km -->
-Condutividade hidráulica da matriz $K_m$ em m/s. O controle mostra o logaritmo decimal, portanto −5 significa $10^{-5}$ m/s. Aumentar $K_m$ reduz o tempo de difusão $a^2S_{s,m}/K_m$.
+Condutividade hidráulica da matriz $K_m$ em m/s. O controle usa uma escala logarítmica e mostra a condutividade em notação científica. Por exemplo, `1.00e-05` equivale a $10^{-5}$ m/s. Aumentar $K_m$ reduz o tempo de difusão $a^2S_{s,m}/K_m$.
 
 <!-- ssm -->
-Armazenamento específico da matriz $S_{s,m}$ em m⁻¹, expresso como logaritmo decimal. Multiplicar pela espessura resulta em $S_m=bS_{s,m}$. Valores maiores aumentam o armazenamento e o tempo de difusão, mantendo os demais parâmetros constantes.
+Armazenamento específico da matriz $S_{s,m}$ em m⁻¹. Multiplicar pela espessura resulta em $S_m=bS_{s,m}$. Valores maiores aumentam o armazenamento e o tempo de difusão, mantendo os demais parâmetros constantes.
 
 <!-- Q -->
 Vazão constante de extração em L/s, convertida para m³/s no cálculo. O rebaixamento e a derivada aumentam proporcionalmente a $Q$.
@@ -17,10 +17,10 @@ Espessura saturada em m. O poço penetra todo o aquífero. Determina $T=Kb$, $S_
 Dimensão total do bloco $2a$ em m. Use o diâmetro da esfera ou a espessura da placa. Dobrá-la quadruplica o tempo de difusão com $K_m$ e $S_{s,m}$ constantes.
 
 <!-- K -->
-Condutividade efetiva da rede conectada em m/s, expressa como logaritmo decimal. Determina $T=Kb$. Com $Q$ e $b$ constantes, aumentar $K$ reduz o patamar radial sem efeitos de limites.
+Condutividade efetiva da rede conectada em m/s. Determina $T=Kb$. Com $Q$ e $b$ constantes, aumentar $K$ reduz o patamar radial sem efeitos de limites.
 
 <!-- ssf -->
-Armazenamento específico das fraturas em m⁻¹, expresso como logaritmo decimal. O coeficiente é $S_{\rm fr}=bS_{s,f}$. Afeta a resposta inicial antes que a drenagem da matriz se torne importante.
+Armazenamento específico das fraturas em m⁻¹. O coeficiente é $S_{\rm fr}=bS_{s,f}$. Afeta a resposta inicial antes que a drenagem da matriz se torne importante.
 
 <!-- blocks -->
 Geometria equivalente de difusão da matriz. Esferas usam o raio $a$ e placas a meia-espessura $a$. Nos dois casos a rede conduz o fluxo regional.
@@ -104,10 +104,10 @@ Mostra ou oculta o rebaixamento. Altera apenas o gráfico.
 Mostra ou oculta a derivada logarítmica e o patamar radial de referência. O cálculo não muda.
 
 <!-- vf_T -->
-Transmissividade do aquífero em m²/s, em logaritmo decimal. Controla a amplitude e os tempos da resposta.
+Transmissividade do aquífero em m²/s. Controla a amplitude e os tempos da resposta.
 
 <!-- vf_S -->
-Coeficiente de armazenamento adimensional, em logaritmo decimal. Seu aumento atrasa a resposta com transmissividade e geometria constantes.
+Coeficiente de armazenamento adimensional. Seu aumento atrasa a resposta com transmissividade e geometria constantes.
 
 <!-- vf_b -->
 Espessura saturada em m. Transmissividade e armazenamento são entradas independentes: a espessura altera a condutividade exibida T/b, mas não a resposta com T e S fixos.

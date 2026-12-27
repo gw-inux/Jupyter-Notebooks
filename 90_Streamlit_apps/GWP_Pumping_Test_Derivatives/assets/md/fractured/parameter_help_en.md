@@ -2,10 +2,10 @@
 Dimensionless resistance at the matrix–fracture interface. A larger value delays matrix drainage. Zero allows unrestricted exchange. This differs from well skin $S_F$.
 
 <!-- km -->
-Matrix hydraulic conductivity $K_m$ in m/s. The slider shows its base-10 logarithm, so −5 means $10^{-5}$ m/s. Increasing $K_m$ reduces the diffusion time $a^2S_{s,m}/K_m$.
+Matrix hydraulic conductivity $K_m$ in m/s. The slider uses a logarithmic scale and shows conductivity in scientific notation. For example, `1.00e-05` means $10^{-5}$ m/s. Increasing $K_m$ reduces the diffusion time $a^2S_{s,m}/K_m$.
 
 <!-- ssm -->
-Matrix specific storage $S_{s,m}$ in m⁻¹, entered as a base-10 logarithm. Multiplying by thickness gives $S_m=bS_{s,m}$. Larger values increase storage and diffusion time when other inputs stay fixed.
+Matrix specific storage $S_{s,m}$ in m⁻¹. Multiplying by thickness gives $S_m=bS_{s,m}$. Larger values increase storage and diffusion time when other inputs stay fixed.
 
 <!-- Q -->
 Constant extraction rate in L/s, converted to m³/s for calculation. Increasing $Q$ scales both drawdown and derivative in direct proportion.
@@ -17,10 +17,10 @@ Saturated aquifer thickness in m. The well fully penetrates the aquifer. It dete
 Full block dimension $2a$ in m. Use sphere diameter or slab thickness. Doubling this dimension multiplies the diffusion time by four at fixed $K_m$ and $S_{s,m}$.
 
 <!-- K -->
-Effective conductivity of the connected fracture network in m/s, entered as a base-10 logarithm. It sets $T=Kb$. At fixed $Q$ and $b$, increasing $K$ lowers the unbounded radial-flow plateau.
+Effective conductivity of the connected fracture network in m/s. It sets $T=Kb$. At fixed $Q$ and $b$, increasing $K$ lowers the unbounded radial-flow plateau.
 
 <!-- ssf -->
-Fracture specific storage in m⁻¹, entered as a base-10 logarithm. The fracture storativity is $S_{\rm fr}=bS_{s,f}$. It affects the early response before matrix drainage becomes important.
+Fracture specific storage in m⁻¹. The fracture storativity is $S_{\rm fr}=bS_{s,f}$. It affects the early response before matrix drainage becomes important.
 
 <!-- blocks -->
 Equivalent diffusion geometry of the matrix. Spheres use radius $a$ and slabs use half-thickness $a$. The network carries regional flow in both cases.
@@ -104,10 +104,10 @@ Show or hide drawdown. This changes only the plot.
 Show or hide the logarithmic derivative and radial-flow reference plateau. The calculation is unchanged.
 
 <!-- vf_T -->
-Aquifer transmissivity in m²/s, entered as a base-10 logarithm. It controls response amplitude and timing.
+Aquifer transmissivity in m²/s. It controls response amplitude and timing.
 
 <!-- vf_S -->
-Dimensionless aquifer storativity, entered as a base-10 logarithm. Increasing it delays the response at fixed transmissivity and geometry.
+Dimensionless aquifer storativity. Increasing it delays the response at fixed transmissivity and geometry.
 
 <!-- vf_b -->
 Saturated thickness in m. Transmissivity and storativity are independent inputs here; changing thickness changes the displayed conductivity T/b, not the response at fixed T and S.

@@ -2,10 +2,10 @@
 Résistance sans dimension à l’interface matrice–fracture. Une valeur élevée retarde le drainage matriciel. Zéro permet un échange sans résistance. Le skin du puits $S_F$ agit à une autre interface.
 
 <!-- km -->
-Conductivité hydraulique matricielle $K_m$ en m/s. Le curseur affiche son logarithme décimal, donc −5 signifie $10^{-5}$ m/s. Augmenter $K_m$ réduit le temps de diffusion $a^2S_{s,m}/K_m$.
+Conductivité hydraulique matricielle $K_m$ en m/s. Le curseur utilise une échelle logarithmique et affiche la conductivité en notation scientifique. Par exemple, `1.00e-05` correspond à $10^{-5}$ m/s. Augmenter $K_m$ réduit le temps de diffusion $a^2S_{s,m}/K_m$.
 
 <!-- ssm -->
-Emmagasinement spécifique matriciel $S_{s,m}$ en m⁻¹, saisi en logarithme décimal. Le coefficient d’emmagasinement est $S_m=bS_{s,m}$. Une valeur élevée augmente le stockage et le temps de diffusion si les autres paramètres sont fixes.
+Emmagasinement spécifique matriciel $S_{s,m}$ en m⁻¹. Le coefficient d’emmagasinement est $S_m=bS_{s,m}$. Une valeur élevée augmente le stockage et le temps de diffusion si les autres paramètres sont fixes.
 
 <!-- Q -->
 Débit constant de prélèvement en L/s, converti en m³/s pour le calcul. Rabattement et dérivée augmentent proportionnellement à $Q$.
@@ -17,10 +17,10 @@ Débit constant de prélèvement en L/s, converti en m³/s pour le calcul. Rabat
 Dimension totale du bloc $2a$ en m. Utiliser le diamètre de la sphère ou l’épaisseur de la plaque. La doubler quadruple le temps de diffusion à $K_m$ et $S_{s,m}$ constants.
 
 <!-- K -->
-Conductivité effective du réseau connecté en m/s, saisie en logarithme décimal. Elle détermine $T=Kb$. À $Q$ et $b$ fixes, augmenter $K$ abaisse le palier radial sans influence des limites.
+Conductivité effective du réseau connecté en m/s. Elle détermine $T=Kb$. À $Q$ et $b$ fixes, augmenter $K$ abaisse le palier radial sans influence des limites.
 
 <!-- ssf -->
-Emmagasinement spécifique des fractures en m⁻¹, saisi en logarithme décimal. Le coefficient est $S_{\rm fr}=bS_{s,f}$. Il influence la réponse initiale avant que le drainage matriciel devienne important.
+Emmagasinement spécifique des fractures en m⁻¹. Le coefficient est $S_{\rm fr}=bS_{s,f}$. Il influence la réponse initiale avant que le drainage matriciel devienne important.
 
 <!-- blocks -->
 Géométrie équivalente de diffusion matricielle. Les sphères utilisent le rayon $a$, les plaques la demi-épaisseur $a$. Le réseau conduit l’écoulement régional dans les deux cas.
@@ -104,10 +104,10 @@ Affiche ou masque le rabattement. Seul le graphique change.
 Affiche ou masque la dérivée logarithmique et le palier radial de référence. Le calcul reste identique.
 
 <!-- vf_T -->
-Transmissivité de l’aquifère en m²/s, saisie en logarithme décimal. Elle agit sur l’amplitude et les temps de réponse.
+Transmissivité de l’aquifère en m²/s. Elle agit sur l’amplitude et les temps de réponse.
 
 <!-- vf_S -->
-Coefficient d’emmagasinement sans dimension, en logarithme décimal. Son augmentation retarde la réponse à transmissivité et géométrie constantes.
+Coefficient d’emmagasinement sans dimension. Son augmentation retarde la réponse à transmissivité et géométrie constantes.
 
 <!-- vf_b -->
 Épaisseur saturée en m. Transmissivité et emmagasinement sont saisis indépendamment : l’épaisseur change la conductivité affichée T/b, mais pas la réponse à T et S constants.

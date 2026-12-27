@@ -2,10 +2,10 @@
 Dimensionsloser Widerstand an der Grenzfläche zwischen Matrix und Kluft. Größere Werte verzögern die Matrixentwässerung. Null bedeutet ungehinderten Austausch. Der Brunnenskin $S_F$ wirkt an einer anderen Stelle.
 
 <!-- km -->
-Hydraulische Durchlässigkeit der Matrix $K_m$ in m/s. Der Regler zeigt den Zehnerlogarithmus, also bedeutet −5 einen Wert von $10^{-5}$ m/s. Größeres $K_m$ verkürzt die Diffusionszeit $a^2S_{s,m}/K_m$.
+Hydraulische Durchlässigkeit der Matrix $K_m$ in m/s. Der Regler hat eine logarithmische Skala und zeigt die Durchlässigkeit in wissenschaftlicher Schreibweise an. Beispielsweise entspricht `1.00e-05` einem Wert von $10^{-5}$ m/s. Größeres $K_m$ verkürzt die Diffusionszeit $a^2S_{s,m}/K_m$.
 
 <!-- ssm -->
-Spezifischer Speicherkoeffizient der Matrix $S_{s,m}$ in m⁻¹, als Zehnerlogarithmus eingegeben. Es gilt $S_m=bS_{s,m}$. Größere Werte erhöhen bei sonst gleichen Parametern das Speichervermögen und die Diffusionszeit.
+Spezifischer Speicherkoeffizient der Matrix $S_{s,m}$ in m⁻¹. Es gilt $S_m=bS_{s,m}$. Größere Werte erhöhen bei sonst gleichen Parametern das Speichervermögen und die Diffusionszeit.
 
 <!-- Q -->
 Konstante Förderrate in L/s, für die Berechnung in m³/s umgerechnet. Absenkung und Ableitung nehmen proportional zu $Q$ zu.
@@ -17,10 +17,10 @@ Gesättigte Mächtigkeit in m. Der Brunnen erschließt den Grundwasserleiter vol
 Volle Blockgröße $2a$ in m. Für Kugeln den Durchmesser, für Platten die Dicke eingeben. Verdoppeln vervierfacht die Diffusionszeit bei festem $K_m$ und $S_{s,m}$.
 
 <!-- K -->
-Effektive Durchlässigkeit des verbundenen Kluftnetzes in m/s, als Zehnerlogarithmus eingegeben. Sie bestimmt $T=Kb$. Bei festem $Q$ und $b$ senkt größeres $K$ das radiale Plateau ohne Randeinfluss.
+Effektive Durchlässigkeit des verbundenen Kluftnetzes in m/s. Sie bestimmt $T=Kb$. Bei festem $Q$ und $b$ senkt größeres $K$ das radiale Plateau ohne Randeinfluss.
 
 <!-- ssf -->
-Spezifischer Kluftspeicherkoeffizient in m⁻¹, als Zehnerlogarithmus eingegeben. Es gilt $S_{\rm fr}=bS_{s,f}$. Er beeinflusst die frühe Reaktion vor Einsetzen eines wesentlichen Matrixzustroms.
+Spezifischer Kluftspeicherkoeffizient in m⁻¹. Es gilt $S_{\rm fr}=bS_{s,f}$. Er beeinflusst die frühe Reaktion vor Einsetzen eines wesentlichen Matrixzustroms.
 
 <!-- blocks -->
 Äquivalente Diffusionsgeometrie der Matrix. Kugeln verwenden den Radius $a$, Platten die halbe Dicke $a$. In beiden Fällen trägt das Kluftnetz die regionale Strömung.
@@ -104,10 +104,10 @@ Absenkung ein- oder ausblenden. Dies ändert nur die Darstellung.
 Logarithmische Ableitung und Referenzplateau der radialen Strömung ein- oder ausblenden. Die Berechnung bleibt gleich.
 
 <!-- vf_T -->
-Transmissivität des Aquifers in m²/s als Zehnerlogarithmus. Sie beeinflusst Amplitude und zeitlichen Verlauf.
+Transmissivität des Aquifers in m²/s. Sie beeinflusst Amplitude und zeitlichen Verlauf.
 
 <!-- vf_S -->
-Dimensionsloser Speicherkoeffizient als Zehnerlogarithmus. Höhere Werte verzögern die Reaktion bei gleicher Transmissivität und Geometrie.
+Dimensionsloser Speicherkoeffizient. Höhere Werte verzögern die Reaktion bei gleicher Transmissivität und Geometrie.
 
 <!-- vf_b -->
 Gesättigte Mächtigkeit in m. Transmissivität und Speicherkoeffizient werden hier unabhängig eingegeben. Die Mächtigkeit ändert die angezeigte Durchlässigkeit T/b, bei festem T und S aber nicht die Reaktion.

@@ -12,7 +12,7 @@ from applied_derivative_utils import theis_response
 from fracture_diagrams import vertical_diagram
 from fracture_text import labels_for, read_lesson
 from fracture_plots import response_figure
-from lesson_ui import topic_tabs
+from lesson_ui import physical_log_slider, topic_tabs
 from vertical_boundary import vertical_boundary_response, boundary_plan
 
 
@@ -82,8 +82,10 @@ def render(study=None):
     display = c3.expander(":red[**" + common("Comparison and plot") + "**]", expanded=True)
     with hydraulic:
         Q = st.number_input(common("Pumping rate") + " $Q$ [L/s]", .01, 100., 2., .1, key=key("Q"), help=help_text("Q")) / 1000
-        T = 10. ** st.slider(r"$\log_{10} T$ [m²/s]", -5., 0., -2., .1, key=key("T"), help=help_text("vf_T"))
-        S = 10. ** st.slider(r"$\log_{10} S$ [–]", -6., -.3, -3., .1, key=key("S"), help=help_text("vf_S"))
+        T = physical_log_slider(local("Transmissivity") + " $T$ [m²/s]", 1e-5, 1., 1e-2,
+                                key=key("T_value"), help=help_text("vf_T"))
+        S = physical_log_slider(local("Storativity") + " $S$ [–]", 1e-6, 10. ** -.3, 1e-3,
+                                key=key("S_value"), help=help_text("vf_S"))
         b = st.number_input(common("Thickness") + " $b$ [m]", .1, 500., 10., .1, key=key("b"), help=help_text("vf_b"))
         L = st.number_input(local("Half-length") + " L′ [m]", .1, 100., 5., .1, key=key("L"), disabled=study and st.session_state.get(key("vary"), "Fracture half-length") == "Fracture half-length", help=help_text("vf_length"))
     with observation:

@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import streamlit as st
 
-from lesson_ui import topic_tabs
+from lesson_ui import physical_log_slider, topic_tabs
 from fracture_plots import response_figure
 from applied_derivative_utils import conceptual_model_response, theis_response
 from fractured_aquifer import NETWORK, network_response
@@ -129,15 +129,19 @@ def _experiment():
     system, well, display = st.columns(3, gap="medium")
     with system.expander(":red[**" + tr("Aquifer and matrix") + "**]", expanded=True):
         thick = st.number_input(tr("Thickness") + " $b$ [m]", .1, 500., 10., .1, key="fa_b", help=_help("b"))
-        K = 10. ** st.slider(r"$\log_{10} K$ [m/s]", -6., -1., -2., .1, key="fa_kf", help=_help("K"))
-        ssf = 10. ** st.slider(r"$\log_{10} S_{s,f}$ [1/m]", -9., -3., -6., .1, key="fa_ssf", help=_help("ssf"))
+        K = physical_log_slider(tr("Conductivity") + " $K$ [m/s]", 1e-6, 1e-1, 1e-2,
+                                key="fa_kf_value", help=_help("K"))
+        ssf = physical_log_slider(tr("Specific storage") + " $S_{s,f}$ [1/m]", 1e-9, 1e-3, 1e-6,
+                                  key="fa_ssf_value", help=_help("ssf"))
         sphere = st.radio(tr("Matrix blocks"), ["Spheres", "Slabs"], format_func=tr,
                           key="fa_blocks", horizontal=True, help=_help("blocks")) == "Spheres"
         size = st.number_input(tr("Block dimension") + " $2a$ [m]", .01, 50., .5, .01, key="fa_size", help=_help("size"))
         f_skin = st.select_slider(tr("Fracture skin") + " $s_f$ [–]", [0., .1, 1., 10., 100., 1000.],
                                   value=10., key="fa_sf", help=_help("f_skin"))
-        km = 10. ** st.slider(r"$\log_{10} K_m$ [m/s]", -9., -3., -5., .1, key="fa_km", help=_help("km"))
-        ssm = 10. ** st.slider(r"$\log_{10} S_{s,m}$ [1/m]", -6., -1., -2., .1, key="fa_ssm", help=_help("ssm"))
+        km = physical_log_slider(tr("Matrix conductivity") + " $K_m$ [m/s]", 1e-9, 1e-3, 1e-5,
+                                 key="fa_km_value", help=_help("km"))
+        ssm = physical_log_slider(tr("Specific storage") + " $S_{s,m}$ [1/m]", 1e-6, 1e-1, 1e-2,
+                                  key="fa_ssm_value", help=_help("ssm"))
     # Create containers in visual order, but read the location before setting well controls.
     well_controls = well.expander(":red[**" + tr("Pumping well and boundaries") + "**]", expanded=True)
     display_controls = display.expander(":red[**" + tr("Observation and plot") + "**]", expanded=True)

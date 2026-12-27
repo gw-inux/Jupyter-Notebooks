@@ -2,10 +2,10 @@
 Resistencia adimensional en la interfaz matriz–fractura. Un valor mayor retrasa el drenaje de la matriz. Cero permite el intercambio sin resistencia. El skin del pozo $S_F$ actúa en otra interfaz.
 
 <!-- km -->
-Conductividad hidráulica de la matriz $K_m$ en m/s. El control muestra el logaritmo decimal, por lo que −5 equivale a $10^{-5}$ m/s. Aumentar $K_m$ reduce el tiempo de difusión $a^2S_{s,m}/K_m$.
+Conductividad hidráulica de la matriz $K_m$ en m/s. El control usa una escala logarítmica y muestra la conductividad en notación científica. Por ejemplo, `1.00e-05` equivale a $10^{-5}$ m/s. Aumentar $K_m$ reduce el tiempo de difusión $a^2S_{s,m}/K_m$.
 
 <!-- ssm -->
-Almacenamiento específico de la matriz $S_{s,m}$ en m⁻¹, expresado como logaritmo decimal. El coeficiente de almacenamiento es $S_m=bS_{s,m}$. Valores mayores aumentan el almacenamiento y el tiempo de difusión si los demás parámetros se mantienen fijos.
+Almacenamiento específico de la matriz $S_{s,m}$ en m⁻¹. El coeficiente de almacenamiento es $S_m=bS_{s,m}$. Valores mayores aumentan el almacenamiento y el tiempo de difusión si los demás parámetros se mantienen fijos.
 
 <!-- Q -->
 Caudal constante de extracción en L/s, convertido a m³/s para calcular. El descenso y la derivada aumentan proporcionalmente a $Q$.
@@ -17,10 +17,10 @@ Espesor saturado en m. El pozo penetra todo el acuífero. Determina $T=Kb$, $S_{
 Dimensión total del bloque $2a$ en m. Use el diámetro de la esfera o el espesor de la placa. Duplicarla cuadruplica el tiempo de difusión a $K_m$ y $S_{s,m}$ fijos.
 
 <!-- K -->
-Conductividad efectiva de la red conectada en m/s, expresada como logaritmo decimal. Determina $T=Kb$. A $Q$ y $b$ fijos, aumentar $K$ reduce la meseta radial sin efectos de límites.
+Conductividad efectiva de la red conectada en m/s. Determina $T=Kb$. A $Q$ y $b$ fijos, aumentar $K$ reduce la meseta radial sin efectos de límites.
 
 <!-- ssf -->
-Almacenamiento específico de las fracturas en m⁻¹, expresado como logaritmo decimal. El coeficiente es $S_{\rm fr}=bS_{s,f}$. Afecta a la respuesta inicial antes de que el drenaje de la matriz sea importante.
+Almacenamiento específico de las fracturas en m⁻¹. El coeficiente es $S_{\rm fr}=bS_{s,f}$. Afecta a la respuesta inicial antes de que el drenaje de la matriz sea importante.
 
 <!-- blocks -->
 Geometría equivalente de difusión de la matriz. Las esferas usan el radio $a$ y las placas el semiespesor $a$. En ambos casos la red conduce el flujo regional.
@@ -104,10 +104,10 @@ Muestra u oculta el descenso. Solo cambia el gráfico.
 Muestra u oculta la derivada logarítmica y la meseta radial de referencia. El cálculo no cambia.
 
 <!-- vf_T -->
-Transmisividad del acuífero en m²/s, como logaritmo decimal. Controla la amplitud y los tiempos de respuesta.
+Transmisividad del acuífero en m²/s. Controla la amplitud y los tiempos de respuesta.
 
 <!-- vf_S -->
-Coeficiente de almacenamiento adimensional, en logaritmo decimal. Al aumentarlo se retrasa la respuesta con transmisividad y geometría constantes.
+Coeficiente de almacenamiento adimensional. Al aumentarlo se retrasa la respuesta con transmisividad y geometría constantes.
 
 <!-- vf_b -->
 Espesor saturado en m. Transmisividad y almacenamiento son entradas independientes: el espesor cambia la conductividad mostrada T/b, no la respuesta con T y S constantes.

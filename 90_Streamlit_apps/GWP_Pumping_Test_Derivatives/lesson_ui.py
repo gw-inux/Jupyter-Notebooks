@@ -1,7 +1,8 @@
-"""Shared, scoped topic navigation; numerical and plot settings stay on each page."""
+"""Shared lesson controls. Parameter ranges and defaults stay on each page."""
 import re
 from pathlib import Path
 
+import numpy as np
 import streamlit as st
 
 # 1. Chapter colours: active text, pale background and inactive border.
@@ -43,6 +44,21 @@ def topic_tabs(label, options, *, key, color, format_func=str, default=None):
         format_func=lambda value: re.sub(r"^(\d{2}):\s*", r"\1  ", format_func(value)),
         on_change=retain,
     ) or current
+
+
+def physical_log_slider(label, minimum, maximum, default, *, key, help):
+    """Display physical values over 100 log intervals, retaining full precision."""
+    # String choices keep even adjacent values near 1e-9 distinct in Streamlit.
+    # Look up the original float instead of converting the rounded label back.
+    grid = np.geomspace(minimum, maximum, 101).tolist()
+    values = {f"{v:.2e}": v for v in grid}
+    # Matrix K and vertical-fracture S have defaults between grid points.
+    # Keep these selectable without displacing either neighbour or limit.
+    initial = f"{default:.2e}"
+    values[initial] = default
+    selected = st.select_slider(label, sorted(values, key=values.get), value=initial,
+                                key=key, help=help)
+    return values[selected]
 
 
 def action_button(label, *, key, required=False, disabled=False):

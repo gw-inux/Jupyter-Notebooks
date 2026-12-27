@@ -2,10 +2,10 @@
 Resistenza adimensionale all’interfaccia matrice–frattura. Valori maggiori ritardano il drenaggio della matrice. Zero consente lo scambio senza resistenza. Lo skin del pozzo $S_F$ agisce altrove.
 
 <!-- km -->
-Conducibilità idraulica della matrice $K_m$ in m/s. Il cursore mostra il logaritmo in base 10, quindi −5 indica $10^{-5}$ m/s. Un aumento di $K_m$ riduce il tempo di diffusione $a^2S_{s,m}/K_m$.
+Conducibilità idraulica della matrice $K_m$ in m/s. Il cursore usa una scala logaritmica e mostra la conducibilità in notazione scientifica. Ad esempio, `1.00e-05` indica $10^{-5}$ m/s. Un aumento di $K_m$ riduce il tempo di diffusione $a^2S_{s,m}/K_m$.
 
 <!-- ssm -->
-Immagazzinamento specifico della matrice $S_{s,m}$ in m⁻¹, espresso come logaritmo decimale. Moltiplicando per lo spessore si ottiene $S_m=bS_{s,m}$. Valori maggiori aumentano immagazzinamento e tempo di diffusione, a parità degli altri parametri.
+Immagazzinamento specifico della matrice $S_{s,m}$ in m⁻¹. Moltiplicando per lo spessore si ottiene $S_m=bS_{s,m}$. Valori maggiori aumentano immagazzinamento e tempo di diffusione, a parità degli altri parametri.
 
 <!-- Q -->
 Portata costante di estrazione in L/s, convertita in m³/s per il calcolo. Abbassamento e derivata aumentano proporzionalmente a $Q$.
@@ -17,10 +17,10 @@ Spessore saturo in m. Il pozzo penetra l’intero acquifero. Determina $T=Kb$, $
 Dimensione totale del blocco $2a$ in m. Usare il diametro della sfera o lo spessore della lastra. Raddoppiarla quadruplica il tempo di diffusione a $K_m$ e $S_{s,m}$ fissi.
 
 <!-- K -->
-Conducibilità efficace della rete connessa in m/s, espressa come logaritmo decimale. Determina $T=Kb$. A $Q$ e $b$ fissi, aumentare $K$ abbassa il plateau radiale senza effetti dei limiti.
+Conducibilità efficace della rete connessa in m/s. Determina $T=Kb$. A $Q$ e $b$ fissi, aumentare $K$ abbassa il plateau radiale senza effetti dei limiti.
 
 <!-- ssf -->
-Immagazzinamento specifico delle fratture in m⁻¹, espresso come logaritmo decimale. Il coefficiente è $S_{\rm fr}=bS_{s,f}$. Influenza la risposta iniziale prima che il drenaggio della matrice diventi rilevante.
+Immagazzinamento specifico delle fratture in m⁻¹. Il coefficiente è $S_{\rm fr}=bS_{s,f}$. Influenza la risposta iniziale prima che il drenaggio della matrice diventi rilevante.
 
 <!-- blocks -->
 Geometria equivalente di diffusione della matrice. Le sfere usano il raggio $a$, le lastre il semispessore $a$. In entrambi i casi il flusso regionale passa nella rete.
@@ -104,10 +104,10 @@ Mostra o nasconde l’abbassamento. Cambia solo il grafico.
 Mostra o nasconde la derivata logaritmica e il plateau radiale di riferimento. Il calcolo non cambia.
 
 <!-- vf_T -->
-Trasmissività dell’acquifero in m²/s, come logaritmo in base 10. Influenza ampiezza e tempi della risposta.
+Trasmissività dell’acquifero in m²/s. Influenza ampiezza e tempi della risposta.
 
 <!-- vf_S -->
-Coefficiente di immagazzinamento adimensionale, in logaritmo decimale. Aumentandolo si ritarda la risposta a trasmissività e geometria costanti.
+Coefficiente di immagazzinamento adimensionale. Aumentandolo si ritarda la risposta a trasmissività e geometria costanti.
 
 <!-- vf_b -->
 Spessore saturo in m. Trasmissività e immagazzinamento sono input indipendenti: lo spessore cambia la conducibilità visualizzata T/b, non la risposta a T e S costanti.
